@@ -102,18 +102,49 @@ that touches the site, and can also be triggered manually from the Actions tab.
 Add these repository secrets under `Settings > Secrets and variables > Actions`:
 
 - `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare account ID (32-character hex).
-- `CLOUDFLARE_API_TOKEN` — an API token with `Account > Workers Scripts > Edit`
-  permission (create at `dash.cloudflare.com/profile/api-tokens`).
+- `CLOUDFLARE_API_TOKEN` — an API token with the Worker permissions listed below.
 - `CLOUDFLARE_PROJECT_NAME` — *(optional)* Worker name to deploy to. Defaults to
   `vela-browser` when the secret is not set.
 
-Set them from the CLI if you prefer:
+#### Creating the API token
+
+Create the token at <https://dash.cloudflare.com/profile/api-tokens> and grant
+these permissions:
+
+| Scope | Resource | Permission |
+| --- | --- | --- |
+| Account | Workers Scripts | Edit |
+| Account | Account Settings | Read |
+| User | User Details | Read |
+
+`Workers Scripts > Edit` is the permission that actually uploads the Worker.
+`Account Settings > Read` and `User Details > Read` let Wrangler validate the
+token and resolve the account ID.
+
+A token scoped only to **Cloudflare Pages** will not work — deploying a Worker
+fails with `Authentication error [code: 10000]`.
+
+Set the secrets from the CLI if you prefer:
 
 ```powershell
 gh secret set CLOUDFLARE_ACCOUNT_ID --repo fatkulnurk/com.dibumi.vela.website
 gh secret set CLOUDFLARE_API_TOKEN --repo fatkulnurk/com.dibumi.vela.website
 gh secret set CLOUDFLARE_PROJECT_NAME --repo fatkulnurk/com.dibumi.vela.website --body "vela-browser"
 ```
+
+#### Troubleshooting
+
+If the deploy step fails with:
+
+```text
+A request to the Cloudflare API (/accounts/.../workers/services/...) failed.
+Please ensure it has the correct permissions for this operation.
+Authentication error [code: 10000]
+```
+
+the API token is missing the `Account > Workers Scripts > Edit` permission (or it
+expired). Create a new token with the permissions above, update the
+`CLOUDFLARE_API_TOKEN` secret, and re-run the workflow.
 
 ### Custom domain
 
