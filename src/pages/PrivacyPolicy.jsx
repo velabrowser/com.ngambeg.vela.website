@@ -64,17 +64,12 @@ export default function PrivacyPolicy({ onNavigate }) {
 
           <section>
             <h2 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-              2. Network Features (VPN, DNS, and Proxy)
+              2. Network Features (DNS and Proxy)
             </h2>
             <p>
               Vela includes optional network privacy features that you control:
             </p>
             <ul className="list-disc list-inside mt-2 space-y-1 text-slate-600">
-              <li>
-                <strong>VPN &amp; Network Shield</strong> &mdash; a WireGuard tunnel routed through
-                Cloudflare WARP. When enabled, your traffic passes through Cloudflare's network and
-                is subject to Cloudflare's privacy policy.
-              </li>
               <li>
                 <strong>Secure DNS</strong> &mdash; DNS-over-HTTPS queries sent to the resolver you
                 choose (for example Cloudflare, Google, AdGuard, Quad9, or a custom provider).
@@ -86,8 +81,8 @@ export default function PrivacyPolicy({ onNavigate }) {
             </ul>
             <p className="mt-2">
               We do not log, store, or inspect the websites you visit through these features. Any
-              third-party resolver, VPN endpoint, or proxy server you select processes your traffic
-              under its own terms and privacy policy.
+              third-party resolver or proxy server you select processes your traffic under its own
+              terms and privacy policy.
             </p>
           </section>
 
@@ -125,10 +120,6 @@ export default function PrivacyPolicy({ onNavigate }) {
                 <strong>Storage</strong> &mdash; to save downloaded files to your Downloads folder
                 and to export or import backups.
               </li>
-              <li>
-                <strong>VPN service</strong> &mdash; to run the Network Shield tunnel that you turn
-                on yourself.
-              </li>
             </ul>
           </section>
 
@@ -139,8 +130,8 @@ export default function PrivacyPolicy({ onNavigate }) {
             <p>
               Vela Browser contains <strong>no advertising SDKs</strong> and{' '}
               <strong>no third-party analytics</strong>. The app is built on Mozilla's GeckoView web
-              engine, and the optional Network Shield uses Cloudflare's WARP service. These
-              components are governed by their respective providers' policies.
+              engine, and the content blocking engine uses uBlock Origin with public filter lists.
+              These components are governed by their respective providers' policies.
             </p>
           </section>
 

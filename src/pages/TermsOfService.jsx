@@ -61,8 +61,8 @@ export default function TermsOfService({ onNavigate }) {
             </h2>
             <p>
               Vela Browser is a web browser built on Mozilla's GeckoView engine. It provides
-              features including content blocking, encrypted DNS, an optional WireGuard-based network
-              shield, an optional in-browser proxy, torrent transfers, and a download manager.
+              features including content blocking, encrypted DNS, an optional in-browser proxy,
+              torrent transfers, and a download manager.
             </p>
             <p className="mt-2">
               These features are provided as tools. We do not guarantee that any website will load
@@ -88,13 +88,19 @@ export default function TermsOfService({ onNavigate }) {
                 download or share any file.
               </li>
               <li>
-                The proxy, DNS, and VPN configurations you choose, and any third-party services you
+                The proxy and DNS configurations you choose, and any third-party services you
                 connect to.
               </li>
             </ul>
             <p className="mt-2">
               You must not use the application to infringe copyright, distribute malware, or engage
               in any activity that is illegal in your jurisdiction.
+            </p>
+            <p className="mt-2">
+              The torrent feature is a plain BitTorrent client. Vela does not host, index, search
+              for, or provide any torrent content, and it includes no torrent search engine or
+              tracker catalog. You add magnet links and .torrent files yourself, and transfers never
+              start on their own.
             </p>
           </section>
 
@@ -126,7 +132,7 @@ export default function TermsOfService({ onNavigate }) {
             </h2>
             <p>
               The application displays content from the open web and connects to third-party services
-              you enable, such as Cloudflare WARP, DNS resolvers, and filter list providers. Such
+              you enable, such as DNS resolvers and filter list providers. Such
               content and services are subject to the terms and privacy policies of their respective
               owners. We are not responsible for third-party content, availability, or practices.
             </p>
@@ -134,12 +140,12 @@ export default function TermsOfService({ onNavigate }) {
 
           <section>
             <h2 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-              6. VPN, DNS, and Proxy Disclaimer
+              6. DNS and Proxy Disclaimer
             </h2>
             <p>
               Network privacy features are provided as-is and may be blocked, throttled, or
               unavailable on some networks. No privacy tool can guarantee complete anonymity. You are
-              responsible for understanding the trust model of any resolver, proxy, or VPN endpoint
+              responsible for understanding the trust model of any resolver or proxy endpoint
               you choose to use.
             </p>
           </section>

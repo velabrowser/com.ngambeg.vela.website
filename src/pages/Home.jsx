@@ -7,7 +7,6 @@ import {
   Cookie,
   Lock,
   KeyRound,
-  Network,
   Globe,
   Route,
   Magnet,
@@ -30,11 +29,10 @@ import {
 import GooglePlayButton from '../components/GooglePlayButton';
 
 const WEIGHTS = {
-  contentBlock: 30,
-  secureDns: 25,
-  vpnShield: 25,
-  httpsOnly: 12,
-  proxy: 8,
+  contentBlock: 40,
+  secureDns: 35,
+  httpsOnly: 15,
+  proxy: 10,
 };
 
 function ProtectionToggle({ icon: Icon, label, detail, enabled, onToggle }) {
@@ -80,7 +78,6 @@ function ProtectionToggle({ icon: Icon, label, detail, enabled, onToggle }) {
 export default function Home({ onNavigate }) {
   const [contentBlock, setContentBlock] = useState(true);
   const [secureDns, setSecureDns] = useState(true);
-  const [vpnShield, setVpnShield] = useState(true);
   const [httpsOnly, setHttpsOnly] = useState(false);
   const [proxy, setProxy] = useState(false);
   const [requests, setRequests] = useState(80);
@@ -88,7 +85,6 @@ export default function Home({ onNavigate }) {
   const score =
     (contentBlock ? WEIGHTS.contentBlock : 0) +
     (secureDns ? WEIGHTS.secureDns : 0) +
-    (vpnShield ? WEIGHTS.vpnShield : 0) +
     (httpsOnly ? WEIGHTS.httpsOnly : 0) +
     (proxy ? WEIGHTS.proxy : 0);
 
@@ -99,7 +95,7 @@ export default function Home({ onNavigate }) {
     score >= 90
       ? 'Excellent. Ads, trackers, and DNS snooping are all covered on this page.'
       : score >= 65
-        ? 'Solid baseline. Turn on HTTPS-Only and the network shield for full coverage.'
+        ? 'Solid baseline. Turn on HTTPS-Only Mode and the in-browser proxy for full coverage.'
         : 'Minimal protection. Enable content blocking and secure DNS to stop trackers.';
 
   const features = [
@@ -122,22 +118,22 @@ export default function Home({ onNavigate }) {
         'DNS-over-HTTPS by default. Pick Cloudflare, Google, AdGuard, Quad9, or a custom resolver, and keep your queries away from your network provider.',
     },
     {
-      icon: Network,
-      title: 'VPN & Network Shield',
+      icon: EyeOff,
+      title: 'Private by Design',
       description:
-        'A WireGuard tunnel through Cloudflare WARP, with automatic fallback to a DNS Shield when UDP is blocked, so your connection never drops.',
+        'Isolated private tabs, HTTPS-Only mode, and per-site permissions. Clear history, cookies, cache, and site data on exit or on demand.',
     },
     {
       icon: Route,
       title: 'In-Browser Proxy',
       description:
-        'Route a single tab through HTTP, HTTPS, SOCKS4, or SOCKS5. It lives inside the browser, so it needs no VPN permission and never disconnects your other VPN apps.',
+        'Route a single tab through HTTP, HTTPS, SOCKS4, or SOCKS5. It lives inside the browser, so it never touches your device-wide network settings or disconnects another VPN app.',
     },
     {
       icon: Magnet,
       title: 'Torrents & Downloads',
       description:
-        'A built-in libtorrent4j engine for magnet links and .torrent files, plus a chunked download manager that writes straight to your Downloads folder.',
+        'A built-in libtorrent4j engine for magnet links and .torrent files you add yourself, plus a chunked download manager that writes straight to your Downloads folder.',
     },
   ];
 
@@ -187,7 +183,7 @@ export default function Home({ onNavigate }) {
 
         <p className="text-base sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
           Vela is a privacy-first Android browser with content blocking, encrypted DNS, and a
-          WireGuard network shield built right in. No accounts, no ads, no telemetry.
+          per-tab proxy built right in. No accounts, no ads, no telemetry.
         </p>
 
         {/* Hero CTAs */}
@@ -259,13 +255,6 @@ export default function Home({ onNavigate }) {
                 detail="DNS-over-HTTPS, encrypted queries"
                 enabled={secureDns}
                 onToggle={() => setSecureDns((v) => !v)}
-              />
-              <ProtectionToggle
-                icon={Network}
-                label="VPN & Network Shield"
-                detail="WireGuard tunnel via Cloudflare WARP"
-                enabled={vpnShield}
-                onToggle={() => setVpnShield((v) => !v)}
               />
               <ProtectionToggle
                 icon={KeyRound}
@@ -434,8 +423,8 @@ export default function Home({ onNavigate }) {
               Take back your browser
             </h3>
             <p className="text-sm sm:text-base text-cyan-50 mb-8 leading-relaxed">
-              Free on Android phones and tablets. Blocking, encrypted DNS, and the network shield are
-              on from day one.
+              Free on Android phones and tablets. Blocking, encrypted DNS, and private tabs are on
+              from day one.
             </p>
             <div className="flex justify-center">
               <GooglePlayButton variant="light" />
