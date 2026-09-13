@@ -104,6 +104,16 @@ Add these repository secrets under `Settings > Secrets and variables > Actions`:
 - `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare account ID (32-character hex).
 - `CLOUDFLARE_API_TOKEN` — an API token with `Account > Workers Scripts > Edit`
   permission (create at `dash.cloudflare.com/profile/api-tokens`).
+- `CLOUDFLARE_PROJECT_NAME` — *(optional)* Worker name to deploy to. Defaults to
+  `vela-browser` when the secret is not set.
+
+Set them from the CLI if you prefer:
+
+```powershell
+gh secret set CLOUDFLARE_ACCOUNT_ID --repo fatkulnurk/com.dibumi.vela.website
+gh secret set CLOUDFLARE_API_TOKEN --repo fatkulnurk/com.dibumi.vela.website
+gh secret set CLOUDFLARE_PROJECT_NAME --repo fatkulnurk/com.dibumi.vela.website --body "vela-browser"
+```
 
 ### Custom domain
 
