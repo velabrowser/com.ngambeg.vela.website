@@ -1,0 +1,158 @@
+# Vela Browser Website
+
+Marketing site and legal pages for **Vela Browser** (`com.dibumi.vela`), a
+privacy-first Android browser. Built with React + Vite + Tailwind CSS v4 and
+deployed as a **Cloudflare Worker** with static assets.
+
+## Stack
+
+- React 19 + Vite 6
+- Tailwind CSS v4 via `@tailwindcss/vite`
+- `lucide-react` icons
+- Client-side routing with the History API (no router dependency)
+- Cloudflare Workers Static Assets (`wrangler`)
+
+## Requirements
+
+- Node.js 22 or newer
+- npm 10 or newer
+- A Cloudflare account (only for deploying)
+
+## Install
+
+```powershell
+npm install
+```
+
+## Run Locally
+
+Start the dev server with hot reload:
+
+```powershell
+npm run dev
+```
+
+Vite prints a local URL (default <http://localhost:5173>). Open it in a browser.
+
+Available routes:
+
+| Route | Page |
+| --- | --- |
+| `/` | Landing page |
+| `/p/privacy-policy` | Privacy Policy |
+| `/p/terms-of-service` | Terms of Service |
+
+The `/p/...` paths match `LegalDocuments.kt` in the Android app, so links opened
+from the app resolve correctly.
+
+## Build
+
+```powershell
+npm run build
+```
+
+Output goes to `dist/` (`index.html`, hashed assets under `assets/`,
+`vela_logo.png`, and `_headers`).
+
+Preview the production build locally:
+
+```powershell
+npm run preview
+```
+
+## Deploy to Cloudflare Workers
+
+The Worker config lives in `wrangler.jsonc`:
+
+```jsonc
+{
+  "name": "vela-browser",
+  "compatibility_date": "2026-09-13",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
+```
+
+`not_found_handling: single-page-application` makes unknown paths fall back to
+`index.html`, so client-side routes work on refresh.
+
+### Manual deploy
+
+Authenticate once, then build and deploy:
+
+```powershell
+npx wrangler login
+npm run deploy
+```
+
+`npm run deploy` runs `vite build` first, then `wrangler deploy`. To validate the
+config without uploading:
+
+```powershell
+npx wrangler deploy --dry-run
+```
+
+### Automated deploy (GitHub Actions)
+
+`.github/workflows/deploy-worker.yml` builds and deploys on every push to `main`
+that touches the site, and can also be triggered manually from the Actions tab.
+
+Add these repository secrets under `Settings > Secrets and variables > Actions`:
+
+- `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare account ID (32-character hex).
+- `CLOUDFLARE_API_TOKEN` — an API token with `Account > Workers Scripts > Edit`
+  permission (create at `dash.cloudflare.com/profile/api-tokens`).
+
+### Custom domain
+
+To serve the site at `vela.dibumi.com`, add a route or custom domain to the
+Worker in the Cloudflare dashboard (`Workers & Pages > vela-browser > Settings >
+Domains & Routes`). No code change is required.
+
+## Project Structure
+
+```text
+.
+├─ index.html                      # HTML entry, meta tags, fonts
+├─ vite.config.js                  # React + Tailwind plugins
+├─ wrangler.jsonc                  # Cloudflare Worker config
+├─ public/
+│  ├─ vela_logo.png                # App logo (also favicon)
+│  └─ _headers                     # Security and cache headers
+├─ src/
+│  ├─ main.jsx                     # React entry
+│  ├─ App.jsx                      # Route switch
+│  ├─ index.css                    # Theme tokens, glass utilities
+│  ├─ components/
+│  │  ├─ Navbar.jsx
+│  │  ├─ Footer.jsx
+│  │  └─ GooglePlayButton.jsx
+│  └─ pages/
+│     ├─ Home.jsx                  # Landing page + Shield Simulator
+│     ├─ PrivacyPolicy.jsx
+│     └─ TermsOfService.jsx
+└─ .github/workflows/deploy-worker.yml
+```
+
+## Updating Content
+
+- **Play Store link** — the URL is defined as `PLAY_STORE_URL` in
+  `src/components/Navbar.jsx`, `src/components/Footer.jsx`, and
+  `src/components/GooglePlayButton.jsx`. Update all three if the package ID
+  changes.
+- **Features and copy** — edit the `features`, `extras`, and `trustPoints`
+  arrays in `src/pages/Home.jsx`.
+- **Brand colors** — the palette is defined in the `@theme` block in
+  `src/index.css` (`--color-vela-navy`, `--color-vela-cyan`, `--color-vela-blue`,
+  plus the `--color-primary-*` scale).
+- **Logo** — replace `public/vela_logo.png`. The source file is
+  `assets/branding/vela_logo.png` in the `vela-browser` Android repository.
+- **Legal text** — edit the section blocks in `src/pages/PrivacyPolicy.jsx` and
+  `src/pages/TermsOfService.jsx`, and bump the effective date.
+
+## Notes
+
+- `dist/` and `node_modules/` are gitignored.
+- This site does not serve `app-ads.txt` because the app has no advertising SDK.
