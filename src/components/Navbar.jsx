@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.dibumi.vela';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ngambeg.vela';
 
 export default function Navbar({ currentPath = '/', onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
