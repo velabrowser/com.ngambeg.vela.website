@@ -160,6 +160,8 @@ Domains & Routes`). No code change is required.
 ├─ vite.config.ts                  # Vue + Tailwind plugins
 ├─ tsconfig.json                   # TypeScript config
 ├─ wrangler.jsonc                  # Cloudflare Worker config
+├─ scripts/
+│  └─ seo.mjs                      # Per-route title/canonical for /p/ pages
 ├─ public/
 │  ├─ vela_logo.png                # App logo (also favicon)
 │  └─ _headers                     # Security and cache headers
@@ -168,6 +170,7 @@ Domains & Routes`). No code change is required.
 │  ├─ App.vue                      # Root layout
 │  ├─ env.d.ts                     # Vite/Vue type shims
 │  ├─ index.css                    # Theme tokens, glass utilities
+│  ├─ i18n.ts                      # EN/ID messages + SEO meta
 │  ├─ router/
 │  │  └─ index.ts                  # vue-router routes
 │  ├─ components/
@@ -175,7 +178,7 @@ Domains & Routes`). No code change is required.
 │  │  ├─ Footer.vue
 │  │  └─ GooglePlayButton.vue
 │  └─ pages/
-│     ├─ Home.vue                  # Landing page + Shield Simulator
+│     ├─ Home.vue                  # Landing page
 │     ├─ PrivacyPolicy.vue
 │     └─ TermsOfService.vue
 └─ .github/workflows/deploy-worker.yml
@@ -183,19 +186,23 @@ Domains & Routes`). No code change is required.
 
 ## Updating Content
 
-- **Play Store link** — the URL is defined as `PLAY_STORE_URL` in
-  `src/components/Navbar.vue`, `src/components/Footer.vue`, and
-  `src/components/GooglePlayButton.vue`. Update all three if the package ID
-  changes.
-- **Features and copy** — edit the `features`, `extras`, and `trustPoints`
-  arrays in `src/pages/Home.vue`.
+- **Play Store link** — the URL is defined as `PLAY_STORE_URL` in `src/i18n.ts`
+  and imported by the Navbar, Footer, and Google Play button. Update it in one
+  place if the package ID changes.
+- **Features and copy** — all UI strings (home, nav, footer, legal) live in
+  `src/i18n.ts` under `messages.en` and `messages.id`. Edit both languages.
+- **Language** — the EN/ID toggle is in the Navbar. The choice is stored under
+  the `vela-lang` localStorage key, and English is the default.
 - **Brand colors** — the palette is defined in the `@theme` block in
   `src/index.css` (`--color-vela-navy`, `--color-vela-cyan`, `--color-vela-blue`,
   plus the `--color-primary-*` scale).
 - **Logo** — replace `public/vela_logo.png`. The source file is
   `assets/branding/vela_logo.png` in the `vela-browser` Android repository.
-- **Legal text** — edit the section blocks in `src/pages/PrivacyPolicy.vue` and
-  `src/pages/TermsOfService.vue`, and bump the effective date.
+- **Legal text** — the sections live in `src/i18n.ts` (`privacy.*` and
+  `terms.*`) and render in `src/pages/PrivacyPolicy.vue` /
+  `src/pages/TermsOfService.vue`. Bump `LAST_UPDATED` when the text changes.
+- **Per-route SEO** — `scripts/seo.mjs` writes a static `index.html` for each
+  legal route so the title and canonical stay correct for crawlers.
 
 ## Notes
 
