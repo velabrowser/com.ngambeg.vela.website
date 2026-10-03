@@ -1,15 +1,15 @@
 # Vela Browser Website
 
 Marketing site and legal pages for **Vela Browser** (`com.ngambeg.vela`), a
-privacy-first Android browser. Built with React + Vite + Tailwind CSS v4 and
-deployed as a **Cloudflare Worker** with static assets.
+privacy-first Android browser. Built with Vue 3 + TypeScript + Vite + Tailwind CSS
+v4 and deployed as a **Cloudflare Worker** with static assets.
 
 ## Stack
 
-- React 19 + Vite 6
+- Vue 3 + TypeScript + Vite 6
 - Tailwind CSS v4 via `@tailwindcss/vite`
-- `lucide-react` icons
-- Client-side routing with the History API (no router dependency)
+- `lucide-vue-next` icons
+- Client-side routing with `vue-router`
 - Cloudflare Workers Static Assets (`wrangler`)
 
 ## Requirements
@@ -87,7 +87,7 @@ npx wrangler login
 npm run deploy
 ```
 
-`npm run deploy` runs `vite build` first, then `wrangler deploy`. To validate the
+`npm run deploy` runs `vue-tsc --noEmit && vite build` first, then `wrangler deploy`. To validate the
 config without uploading:
 
 ```powershell
@@ -157,41 +157,45 @@ Domains & Routes`). No code change is required.
 ```text
 .
 ├─ index.html                      # HTML entry, meta tags, fonts
-├─ vite.config.js                  # React + Tailwind plugins
+├─ vite.config.ts                  # Vue + Tailwind plugins
+├─ tsconfig.json                   # TypeScript config
 ├─ wrangler.jsonc                  # Cloudflare Worker config
 ├─ public/
 │  ├─ vela_logo.png                # App logo (also favicon)
 │  └─ _headers                     # Security and cache headers
 ├─ src/
-│  ├─ main.jsx                     # React entry
-│  ├─ App.jsx                      # Route switch
+│  ├─ main.ts                      # Vue entry
+│  ├─ App.vue                      # Root layout
+│  ├─ env.d.ts                     # Vite/Vue type shims
 │  ├─ index.css                    # Theme tokens, glass utilities
+│  ├─ router/
+│  │  └─ index.ts                  # vue-router routes
 │  ├─ components/
-│  │  ├─ Navbar.jsx
-│  │  ├─ Footer.jsx
-│  │  └─ GooglePlayButton.jsx
+│  │  ├─ Navbar.vue
+│  │  ├─ Footer.vue
+│  │  └─ GooglePlayButton.vue
 │  └─ pages/
-│     ├─ Home.jsx                  # Landing page + Shield Simulator
-│     ├─ PrivacyPolicy.jsx
-│     └─ TermsOfService.jsx
+│     ├─ Home.vue                  # Landing page + Shield Simulator
+│     ├─ PrivacyPolicy.vue
+│     └─ TermsOfService.vue
 └─ .github/workflows/deploy-worker.yml
 ```
 
 ## Updating Content
 
 - **Play Store link** — the URL is defined as `PLAY_STORE_URL` in
-  `src/components/Navbar.jsx`, `src/components/Footer.jsx`, and
-  `src/components/GooglePlayButton.jsx`. Update all three if the package ID
+  `src/components/Navbar.vue`, `src/components/Footer.vue`, and
+  `src/components/GooglePlayButton.vue`. Update all three if the package ID
   changes.
 - **Features and copy** — edit the `features`, `extras`, and `trustPoints`
-  arrays in `src/pages/Home.jsx`.
+  arrays in `src/pages/Home.vue`.
 - **Brand colors** — the palette is defined in the `@theme` block in
   `src/index.css` (`--color-vela-navy`, `--color-vela-cyan`, `--color-vela-blue`,
   plus the `--color-primary-*` scale).
 - **Logo** — replace `public/vela_logo.png`. The source file is
   `assets/branding/vela_logo.png` in the `vela-browser` Android repository.
-- **Legal text** — edit the section blocks in `src/pages/PrivacyPolicy.jsx` and
-  `src/pages/TermsOfService.jsx`, and bump the effective date.
+- **Legal text** — edit the section blocks in `src/pages/PrivacyPolicy.vue` and
+  `src/pages/TermsOfService.vue`, and bump the effective date.
 
 ## Notes
 
