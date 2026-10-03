@@ -1,6 +1,6 @@
 import React from 'react';
 
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.dibumi.vela';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ngambeg.vela';
 
 export default function Footer({ onNavigate }) {
   return (
@@ -51,24 +51,24 @@ export default function Footer({ onNavigate }) {
               Terms of Service
             </button>
             <a
-              href="https://www.dibumi.com"
+              href="https://www.ngambeg.com"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-cyan-600 transition-colors"
             >
-              dibumi.com
+              ngambeg.com
             </a>
             <a
-              href="mailto:support@dibumi.com"
+              href="mailto:support@ngambeg.com"
               className="hover:text-cyan-600 transition-colors"
             >
-              support@dibumi.com
+              support@ngambeg.com
             </a>
           </div>
         </div>
 
         <div className="pt-6 text-center text-xs text-slate-500">
-          <p>&copy; 2026 Ngambeg Cyber Media (dibumi.com). All rights reserved.</p>
+          <p>&copy; 2026 Ngambeg Cyber Media (ngambeg.com). All rights reserved.</p>
         </div>
       </div>
     </footer>

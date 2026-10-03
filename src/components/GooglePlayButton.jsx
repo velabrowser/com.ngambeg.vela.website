@@ -1,6 +1,6 @@
 import React from 'react';
 
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.dibumi.vela';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ngambeg.vela';
 
 export default function GooglePlayButton({ variant = 'dark', className = '' }) {
   const isDark = variant === 'dark';

@@ -28,7 +28,7 @@ export default function TermsOfService({ onNavigate }) {
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
             <strong>Application:</strong> Vela Browser &bull;{' '}
-            <strong>Developer:</strong> Ngambeg Cyber Media (dibumi.com) &bull;{' '}
+            <strong>Developer:</strong> Ngambeg Cyber Media (ngambeg.com) &bull;{' '}
             <strong>Effective Date:</strong> September 13, 2026
           </p>
         </header>
@@ -184,20 +184,20 @@ export default function TermsOfService({ onNavigate }) {
             <p className="mt-1">
               <strong>Email:</strong>{' '}
               <a
-                href="mailto:support@dibumi.com"
+                href="mailto:support@ngambeg.com"
                 className="text-cyan-700 underline font-medium"
               >
-                support@dibumi.com
+                support@ngambeg.com
               </a>
               <br />
               <strong>Website:</strong>{' '}
               <a
-                href="https://www.dibumi.com"
+                href="https://www.ngambeg.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-cyan-700 underline font-medium"
               >
-                https://www.dibumi.com
+                https://www.ngambeg.com
               </a>
               <br />
               <strong>Developer:</strong> Ngambeg Cyber Media

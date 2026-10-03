@@ -1,6 +1,6 @@
 # Vela Browser Website
 
-Marketing site and legal pages for **Vela Browser** (`com.dibumi.vela`), a
+Marketing site and legal pages for **Vela Browser** (`com.ngambeg.vela`), a
 privacy-first Android browser. Built with React + Vite + Tailwind CSS v4 and
 deployed as a **Cloudflare Worker** with static assets.
 
@@ -127,9 +127,9 @@ fails with `Authentication error [code: 10000]`.
 Set the secrets from the CLI if you prefer:
 
 ```powershell
-gh secret set CLOUDFLARE_ACCOUNT_ID --repo fatkulnurk/com.dibumi.vela.website
-gh secret set CLOUDFLARE_API_TOKEN --repo fatkulnurk/com.dibumi.vela.website
-gh secret set CLOUDFLARE_PROJECT_NAME --repo fatkulnurk/com.dibumi.vela.website --body "vela-browser"
+gh secret set CLOUDFLARE_ACCOUNT_ID --repo fatkulnurk/com.ngambeg.vela.website
+gh secret set CLOUDFLARE_API_TOKEN --repo fatkulnurk/com.ngambeg.vela.website
+gh secret set CLOUDFLARE_PROJECT_NAME --repo fatkulnurk/com.ngambeg.vela.website --body "vela-browser"
 ```
 
 #### Troubleshooting
@@ -148,7 +148,7 @@ expired). Create a new token with the permissions above, update the
 
 ### Custom domain
 
-To serve the site at `vela.dibumi.com`, add a route or custom domain to the
+To serve the site at `vela.ngambeg.com`, add a route or custom domain to the
 Worker in the Cloudflare dashboard (`Workers & Pages > vela-browser > Settings >
 Domains & Routes`). No code change is required.
 

@@ -28,7 +28,7 @@ export default function PrivacyPolicy({ onNavigate }) {
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
             <strong>Application:</strong> Vela Browser &bull;{' '}
-            <strong>Developer:</strong> Ngambeg Cyber Media (dibumi.com) &bull;{' '}
+            <strong>Developer:</strong> Ngambeg Cyber Media (ngambeg.com) &bull;{' '}
             <strong>Effective Date:</strong> September 13, 2026
           </p>
         </header>
@@ -165,10 +165,10 @@ export default function PrivacyPolicy({ onNavigate }) {
               We may update this Privacy Policy from time to time. Any changes will be published on
               this page (
               <a
-                href="https://vela.dibumi.com/p/privacy-policy"
+                href="https://vela.ngambeg.com/p/privacy-policy"
                 className="text-cyan-700 underline font-medium break-all"
               >
-                https://vela.dibumi.com/p/privacy-policy
+                https://vela.ngambeg.com/p/privacy-policy
               </a>
               ) with a revised effective date.
             </p>
@@ -185,20 +185,20 @@ export default function PrivacyPolicy({ onNavigate }) {
             <p className="mt-1">
               <strong>Email:</strong>{' '}
               <a
-                href="mailto:support@dibumi.com"
+                href="mailto:support@ngambeg.com"
                 className="text-cyan-700 underline font-medium"
               >
-                support@dibumi.com
+                support@ngambeg.com
               </a>
               <br />
               <strong>Website:</strong>{' '}
               <a
-                href="https://www.dibumi.com"
+                href="https://www.ngambeg.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-cyan-700 underline font-medium"
               >
-                https://www.dibumi.com
+                https://www.ngambeg.com
               </a>
               <br />
               <strong>Developer:</strong> Ngambeg Cyber Media
