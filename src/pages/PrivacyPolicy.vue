@@ -1,200 +1,124 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
+import { ArrowLeft, ExternalLink, Mail } from 'lucide-vue-next'
+import {
+  useI18n,
+  APP_NAME,
+  PACKAGE_NAME,
+  DEVELOPER_NAME,
+  SUPPORT_EMAIL,
+  PLAY_DEVELOPER_URL,
+  LAST_UPDATED,
+} from '../i18n'
+
+interface SectionLink {
+  href: string
+  label: string
+  icon?: 'mail'
+}
+
+interface Section {
+  title: string
+  body: string
+  items?: string[]
+  links?: SectionLink[]
+}
+
+const router = useRouter()
+const { t } = useI18n()
+
+const sections = computed<Section[]>(() => [
+  { title: t('privacy.s1Title'), body: t('privacy.s1Body') },
+  { title: t('privacy.s2Title'), body: t('privacy.s2Body') },
+  { title: t('privacy.s3Title'), body: t('privacy.s3Body') },
+  {
+    title: t('privacy.s4Title'),
+    body: t('privacy.s4Body'),
+    items: [
+      t('privacy.s4Item1'),
+      t('privacy.s4Item2'),
+      t('privacy.s4Item3'),
+      t('privacy.s4Item4'),
+      t('privacy.s4Item5'),
+      t('privacy.s4Item6'),
+      t('privacy.s4Item7'),
+    ],
+  },
+  { title: t('privacy.s5Title'), body: t('privacy.s5Body') },
+  { title: t('privacy.s6Title'), body: t('privacy.s6Body') },
+  { title: t('privacy.s7Title'), body: t('privacy.s7Body') },
+  { title: t('privacy.s8Title'), body: t('privacy.s8Body') },
+  { title: t('privacy.s9Title'), body: t('privacy.s9Body') },
+  { title: t('privacy.s10Title'), body: t('privacy.s10Body') },
+  {
+    title: t('privacy.s11Title'),
+    body: t('privacy.s11Body'),
+    links: [
+      { href: `mailto:${SUPPORT_EMAIL}`, label: SUPPORT_EMAIL, icon: 'mail' },
+      { href: PLAY_DEVELOPER_URL, label: t('legal.playPage') },
+    ],
+  },
+])
+</script>
+
 <template>
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-    <RouterLink
-      to="/"
-      class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-700 hover:text-cyan-800 mb-8 cursor-pointer"
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <button
+      @click="router.push('/')"
+      class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-700 hover:text-cyan-800 transition-colors mb-8 cursor-pointer"
     >
       <ArrowLeft class="w-4 h-4" />
-      <span>Back to Home</span>
-    </RouterLink>
+      {{ t('legal.back') }}
+    </button>
 
-    <div class="glass-card rounded-3xl p-6 sm:p-12 shadow-sm border border-slate-200/90">
-      <header class="border-b border-slate-200/80 pb-6 mb-8">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-8 h-8 rounded-lg overflow-hidden border border-slate-200 bg-vela-navy">
-            <img src="/vela_logo.png" alt="Vela Browser Icon" class="w-full h-full object-cover" />
-          </div>
-          <span class="text-xs font-bold uppercase tracking-wider text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-md">
-            Legal &amp; Privacy
-          </span>
+    <div class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-700 mb-3">
+      {{ t('legal.eyebrow') }}
+    </div>
+    <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+      {{ t('privacy.title') }}
+    </h1>
+
+    <div class="rounded-2xl border border-slate-200 bg-white/70 p-4 sm:p-5 mb-8">
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <strong class="text-slate-900">{{ t('legal.application') }}:</strong> {{ APP_NAME }} &bull;
+        <strong class="text-slate-900">{{ t('legal.package') }}:</strong> {{ PACKAGE_NAME }} &bull;
+        <strong class="text-slate-900">{{ t('legal.developer') }}:</strong> {{ DEVELOPER_NAME }}
+        (ngambeg.com) &bull;
+        <strong class="text-slate-900">{{ t('legal.updated') }}:</strong> {{ LAST_UPDATED }} &bull;
+        <strong class="text-slate-900">{{ t('legal.contact') }}:</strong>
+        <a :href="`mailto:${SUPPORT_EMAIL}`" class="text-cyan-700 underline font-medium">{{
+          SUPPORT_EMAIL
+        }}</a>
+      </p>
+    </div>
+
+    <p class="text-slate-600 leading-relaxed mb-10">{{ t('privacy.summary') }}</p>
+
+    <div class="space-y-8">
+      <section v-for="(section, index) in sections" :key="index">
+        <h2 class="text-lg font-bold text-slate-900 mb-2">
+          {{ index + 1 }}. {{ section.title }}
+        </h2>
+        <p class="text-slate-600 leading-relaxed">{{ section.body }}</p>
+        <ul v-if="section.items" class="list-disc list-inside mt-3 space-y-1 text-sm text-slate-600">
+          <li v-for="item in section.items" :key="item">{{ item }}</li>
+        </ul>
+        <div v-if="section.links" class="flex flex-wrap gap-x-5 gap-y-2 mt-3">
+          <a
+            v-for="link in section.links"
+            :key="link.href"
+            :href="link.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-700 hover:text-cyan-800 transition-colors"
+          >
+            {{ link.label }}
+            <Mail v-if="link.icon === 'mail'" class="w-3.5 h-3.5" />
+            <ExternalLink v-else class="w-3.5 h-3.5" />
+          </a>
         </div>
-
-        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-          Privacy Policy
-        </h1>
-        <p class="text-xs sm:text-sm text-slate-500">
-          <strong>Application:</strong> Vela Browser &bull;
-          <strong>Developer:</strong> Ngambeg Cyber Media (ngambeg.com) &bull;
-          <strong>Effective Date:</strong> September 13, 2026
-        </p>
-      </header>
-
-      <!-- Notice summary -->
-      <div class="flex items-start gap-3 p-4 sm:p-5 rounded-2xl bg-cyan-50/70 border border-cyan-500/20 text-cyan-950 text-sm leading-relaxed mb-8">
-        <ShieldCheck class="w-5 h-5 text-cyan-600 shrink-0 mt-0.5" />
-        <div>
-          <strong>Summary:</strong> Vela Browser is a privacy-first web browser. Your bookmarks,
-          history, tabs, downloads, and settings are stored on your device. We do not operate an
-          account system, we do not run analytics, and we do not collect or sell your browsing
-          data.
-        </div>
-      </div>
-
-      <div class="space-y-6 text-sm sm:text-base text-slate-700 leading-relaxed">
-        <section>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-            1. Information Collection and Storage
-          </h2>
-          <p>
-            Vela Browser stores the data you create while browsing locally on your device. This
-            includes bookmarks, browsing history, open tabs, downloads, torrent records, saved
-            filter lists, proxy and DNS profiles, and application settings. This data is held in
-            the app's private storage (a local database and preferences store) and is not
-            transmitted to us.
-          </p>
-          <p class="mt-2">
-            We do not require registration, login credentials, an email address, or access to any
-            of your existing accounts.
-          </p>
-        </section>
-
-        <section>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-            2. Network Features (DNS and Proxy)
-          </h2>
-          <p>
-            Vela includes optional network privacy features that you control:
-          </p>
-          <ul class="list-disc list-inside mt-2 space-y-1 text-slate-600">
-            <li>
-              <strong>Secure DNS</strong> &mdash; DNS-over-HTTPS queries sent to the resolver you
-              choose (for example Cloudflare, Google, AdGuard, Quad9, or a custom provider).
-            </li>
-            <li>
-              <strong>In-Browser Proxy</strong> &mdash; optional per-tab routing through a proxy
-              server that you configure yourself.
-            </li>
-          </ul>
-          <p class="mt-2">
-            We do not log, store, or inspect the websites you visit through these features. Any
-            third-party resolver or proxy server you select processes your traffic under its own
-            terms and privacy policy.
-          </p>
-        </section>
-
-        <section>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-            3. Content Blocking and Filter Lists
-          </h2>
-          <p>
-            Vela blocks ads and trackers using uBlock Origin together with public filter lists.
-            Filter lists are downloaded from their public distribution sources and cached on your
-            device. The websites you visit are matched against these lists locally; your browsing
-            activity is never sent to us for filtering.
-          </p>
-        </section>
-
-        <section>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-            4. Device Permissions
-          </h2>
-          <p>
-            Vela requests permissions only when a feature needs them, and you may deny any request:
-          </p>
-          <ul class="list-disc list-inside mt-2 space-y-1 text-slate-600">
-            <li>
-              <strong>Camera</strong> &mdash; to scan QR codes into the address bar.
-            </li>
-            <li>
-              <strong>Location</strong> &mdash; only if you allow a website to request your
-              location.
-            </li>
-            <li>
-              <strong>Notifications</strong> &mdash; for download and torrent progress.
-            </li>
-            <li>
-              <strong>Storage</strong> &mdash; to save downloaded files to your Downloads folder
-              and to export or import backups.
-            </li>
-          </ul>
-        </section>
-
-        <section>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-            5. Third-Party Services and Advertising
-          </h2>
-          <p>
-            Vela Browser contains <strong>no advertising SDKs</strong> and
-            <strong>no third-party analytics</strong>. The app is built on Mozilla's GeckoView web
-            engine, and the content blocking engine uses uBlock Origin with public filter lists.
-            These components are governed by their respective providers' policies.
-          </p>
-        </section>
-
-        <section>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-            6. Children's Privacy
-          </h2>
-          <p>
-            Vela Browser is not directed at children under the age of 13. We do not knowingly
-            collect personal information from children. Because browsing data stays on your device,
-            parents and guardians remain in control of what is stored locally.
-          </p>
-        </section>
-
-        <section>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-            7. Security of Your Data
-          </h2>
-          <p>
-            Your browsing data never leaves your device unless you export a backup yourself.
-            Security therefore depends on the physical security and access controls of your device.
-            We recommend keeping your device lock screen enabled.
-          </p>
-        </section>
-
-        <section>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-            8. Changes to This Privacy Policy
-          </h2>
-          <p>
-            We may update this Privacy Policy from time to time. Any changes will be published on
-            this page (<a
-              href="https://vela.ngambeg.com/p/privacy-policy"
-              class="text-cyan-700 underline font-medium break-all"
-            >https://vela.ngambeg.com/p/privacy-policy</a>) with a revised effective date.
-          </p>
-        </section>
-
-        <section>
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">
-            9. Contact Information
-          </h2>
-          <p>
-            If you have questions, feedback, or concerns regarding this Privacy Policy, please
-            contact us at:
-          </p>
-          <p class="mt-1">
-            <strong>Email:</strong> <a
-              href="mailto:support@ngambeg.com"
-              class="text-cyan-700 underline font-medium"
-            >support@ngambeg.com</a>
-            <br />
-            <strong>Website:</strong> <a
-              href="https://www.ngambeg.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-cyan-700 underline font-medium"
-            >https://www.ngambeg.com</a>
-            <br />
-            <strong>Developer:</strong> Ngambeg Cyber Media
-          </p>
-        </section>
-      </div>
+      </section>
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { ShieldCheck, ArrowLeft } from 'lucide-vue-next';
-</script>
