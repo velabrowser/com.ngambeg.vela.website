@@ -219,6 +219,13 @@ import {
   SlidersHorizontal,
   ArrowDown,
   Blocks,
+  LayoutGrid,
+  Puzzle,
+  Languages,
+  Keyboard,
+  Search,
+  ShieldCheck,
+  Play,
 } from 'lucide-vue-next'
 import GooglePlayButton from '../components/GooglePlayButton.vue'
 import { useI18n } from '../i18n'
@@ -228,8 +235,8 @@ const { t } = useI18n()
 const features = computed<Array<{ icon: Component; title: string; description: string }>>(() => [
   {
     icon: Globe,
-    title: t('home.feature.gecko.title'),
-    description: t('home.feature.gecko.body'),
+    title: t('home.feature.engine.title'),
+    description: t('home.feature.engine.body'),
   },
   {
     icon: Shield,
@@ -252,6 +259,26 @@ const features = computed<Array<{ icon: Component; title: string; description: s
     description: t('home.feature.private.body'),
   },
   {
+    icon: LayoutGrid,
+    title: t('home.feature.quickaccess.title'),
+    description: t('home.feature.quickaccess.body'),
+  },
+  {
+    icon: Puzzle,
+    title: t('home.feature.addons.title'),
+    description: t('home.feature.addons.body'),
+  },
+  {
+    icon: Languages,
+    title: t('home.feature.translate.title'),
+    description: t('home.feature.translate.body'),
+  },
+  {
+    icon: Keyboard,
+    title: t('home.feature.autofill.title'),
+    description: t('home.feature.autofill.body'),
+  },
+  {
     icon: Magnet,
     title: t('home.feature.torrents.title'),
     description: t('home.feature.torrents.body'),
@@ -267,5 +294,9 @@ const extras = computed<Array<{ icon: Component; label: string }>>(() => [
   { icon: Inbox, label: t('home.extra.bookmarks') },
   { icon: HardDriveDownload, label: t('home.extra.backup') },
   { icon: SlidersHorizontal, label: t('home.extra.trusted') },
+  { icon: Search, label: t('home.extra.find') },
+  { icon: ShieldCheck, label: t('home.extra.sitecontrols') },
+  { icon: Play, label: t('home.extra.media') },
+  { icon: Languages, label: t('home.extra.languages') },
 ])
 </script>

@@ -43,16 +43,16 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.hero.eyebrow': 'Vela Browser · Android',
     'home.hero.title': 'A browser that keeps your browsing on your device',
     'home.hero.body':
-      'Vela is built on GeckoView, the engine behind Firefox for Android. uBlock Origin, encrypted DNS, and a per-tab proxy ship inside the app. There is no account, no ad profile, and no analytics.',
+      'A modern web engine, uBlock Origin, encrypted DNS, and a per-tab proxy ship inside the app. There is no account, no ad profile, and no analytics.',
     'home.hero.ctaSecondary': 'See what is inside',
 
     'home.features.eyebrow': 'What is inside',
     'home.features.title': 'Protection and tools, without the setup',
     'home.features.body':
       'These features are part of the install, not add-ons you have to find.',
-    'home.feature.gecko.title': 'GeckoView engine',
-    'home.feature.gecko.body':
-      'The same Gecko engine Firefox uses on Android. Pages render to current web standards with hardware-accelerated scrolling.',
+    'home.feature.engine.title': 'Modern web engine',
+    'home.feature.engine.body':
+      'Pages render to current web standards with hardware-accelerated scrolling, so browsing stays fast and smooth.',
     'home.feature.blocking.title': 'uBlock Origin built in',
     'home.feature.blocking.body':
       'The official uBlock Origin extension ships with the app and is active on first launch. Filter lists update in the background, and a single tap trusts a site that breaks.',
@@ -68,6 +68,18 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.feature.torrents.title': 'Downloads and torrents',
     'home.feature.torrents.body':
       'A chunked download manager writes to your Downloads folder. A libtorrent4j client handles magnet links and .torrent files you add yourself, behind a first-run consent screen.',
+    'home.feature.quickaccess.title': 'Quick-access home',
+    'home.feature.quickaccess.body':
+      'The home screen groups the sites people actually open into categories like AI, news, shopping, finance, and learning. Your top sites stay pinned in the order you set.',
+    'home.feature.addons.title': 'Add-ons store',
+    'home.feature.addons.body':
+      'Browse a public catalog of add-ons or install a trusted .xpi file yourself. Every install shows the permissions it requests before anything runs.',
+    'home.feature.translate.title': 'Page translation',
+    'home.feature.translate.body':
+      'Translate pages with on-device language models that download only when you ask. Choose always translate, offer, or never per language and per site.',
+    'home.feature.autofill.title': 'Autofill',
+    'home.feature.autofill.body':
+      'Save logins, addresses, and payment methods and fill forms with a tap. Everything stays in the app private storage on your device.',
 
     'home.network.eyebrow': 'Network privacy',
     'home.network.title': 'What leaves your device, and what does not',
@@ -100,6 +112,10 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.extra.bookmarks': 'Bookmarks and history',
     'home.extra.backup': 'Backup and restore',
     'home.extra.trusted': 'Trusted sites',
+    'home.extra.find': 'Find in page',
+    'home.extra.sitecontrols': 'Site controls',
+    'home.extra.media': 'Media and playback',
+    'home.extra.languages': '11 languages',
 
     'home.cta.title': 'Free on Android',
     'home.cta.body':
@@ -145,7 +161,7 @@ const messages: Record<Lang, Record<string, string>> = {
       'Foreground service (data sync), to keep an active torrent transfer running with a visible notification.',
     'privacy.s5Title': 'Advertising & Third-Party Services',
     'privacy.s5Body':
-      'Vela Browser contains no advertising SDKs and no third-party analytics. The app is built on Mozilla GeckoView engine and bundles the official uBlock Origin extension with public filter lists. These components are governed by their respective providers policies. We do not sell or share your data.',
+      'Vela Browser contains no advertising SDKs and no third-party analytics. The app bundles the official uBlock Origin extension with public filter lists. These components are governed by their respective providers policies. We do not sell or share your data.',
     'privacy.s6Title': 'Browsing & Network Features',
     'privacy.s6Body':
       'Vela includes optional network features that you control. Secure DNS sends DNS-over-HTTPS queries to the resolver you pick, such as Cloudflare, Google, AdGuard, Quad9, or a custom provider. The in-browser proxy routes traffic through a server you configure. Content blocking matches requests against filter lists downloaded from their public sources and cached on your device. Torrent transfers start only after you add a link or file and accept the disclaimer. We do not log, store, or inspect the sites you visit through these features. A resolver or proxy server you choose processes your traffic under its own terms and privacy policy.',
@@ -173,10 +189,10 @@ const messages: Record<Lang, Record<string, string>> = {
       'By downloading, installing, or using Vela Browser (package com.ngambeg.vela), published by Ngambeg Cyber Media, you agree to these Terms of Service. If you do not agree, do not use the app.',
     'terms.s2Title': 'Nature of the Application',
     'terms.s2Body':
-      'Vela Browser is a general-purpose web browser built on Mozilla GeckoView engine. It provides content blocking through uBlock Origin, encrypted DNS, an optional in-browser proxy, a download manager, and a consent-gated BitTorrent client. These features are tools. We do not guarantee that every website loads correctly, that blocking is complete, or that a network feature works on every network.',
+      'Vela Browser is a general-purpose web browser. It provides content blocking through uBlock Origin, encrypted DNS, an optional in-browser proxy, a download manager, and a consent-gated BitTorrent client. These features are tools. We do not guarantee that every website loads correctly, that blocking is complete, or that a network feature works on every network.',
     'terms.s3Title': 'License & Restrictions',
     'terms.s3Body':
-      'We grant you a personal, non-commercial, non-exclusive, non-transferable license to use Vela Browser. You may not reverse engineer, decompile, modify, redistribute, or resell the app except as permitted by law. The app bundles third-party components under their own licenses, including GeckoView and uBlock Origin.',
+      'We grant you a personal, non-commercial, non-exclusive, non-transferable license to use Vela Browser. You may not reverse engineer, decompile, modify, redistribute, or resell the app except as permitted by law. The app bundles third-party components under their own licenses, including uBlock Origin.',
     'terms.s4Title': 'Acceptable Use',
     'terms.s4Body':
       'You agree to use Vela Browser lawfully and to follow the laws that apply to you. You are responsible for the sites you visit, the files you download or share, and the proxy or DNS endpoints you configure. Do not use the app to infringe copyright, distribute malware, or interfere with services it connects to. Vela hosts no torrent content, offers no search or index, and starts no transfer on its own.',
@@ -226,16 +242,16 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.hero.eyebrow': 'Vela Browser · Android',
     'home.hero.title': 'Browser yang menyimpan aktivitas penjelajahanmu di perangkat',
     'home.hero.body':
-      'Vela dibangun di atas GeckoView, mesin di balik Firefox untuk Android. uBlock Origin, DNS terenkripsi, dan proxy per tab sudah ada di dalam aplikasi. Tidak ada akun, tidak ada profil iklan, dan tidak ada analitik.',
+      'Mesin web modern, uBlock Origin, DNS terenkripsi, dan proxy per tab sudah ada di dalam aplikasi. Tidak ada akun, tidak ada profil iklan, dan tidak ada analitik.',
     'home.hero.ctaSecondary': 'Lihat isinya',
 
     'home.features.eyebrow': 'Isi aplikasi',
     'home.features.title': 'Perlindungan dan alat, tanpa perlu diatur dulu',
     'home.features.body':
       'Fitur-fitur ini sudah termasuk saat dipasang, bukan tambahan yang harus kamu cari sendiri.',
-    'home.feature.gecko.title': 'Mesin GeckoView',
-    'home.feature.gecko.body':
-      'Mesin Gecko yang sama dipakai Firefox di Android. Halaman mengikuti standar web terkini dengan pengguliran berakselerasi perangkat keras.',
+    'home.feature.engine.title': 'Mesin web modern',
+    'home.feature.engine.body':
+      'Halaman mengikuti standar web terkini dengan pengguliran berakselerasi perangkat keras, sehingga penjelajahan tetap cepat dan lancar.',
     'home.feature.blocking.title': 'uBlock Origin bawaan',
     'home.feature.blocking.body':
       'Ekstensi resmi uBlock Origin sudah ada di aplikasi dan aktif sejak pertama dibuka. Daftar filter diperbarui di latar belakang, dan satu ketukan mempercayai situs yang rusak.',
@@ -251,6 +267,18 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.feature.torrents.title': 'Unduhan dan torrent',
     'home.feature.torrents.body':
       'Pengelola unduhan terpotong menyimpan file ke folder Unduhan. Klien libtorrent4j menangani magnet link dan file .torrent yang kamu tambahkan sendiri, di balik layar persetujuan saat pertama dipakai.',
+    'home.feature.quickaccess.title': 'Beranda akses cepat',
+    'home.feature.quickaccess.body':
+      'Beranda mengelompokkan situs yang sering dibuka ke dalam kategori seperti AI, berita, belanja, keuangan, dan pembelajaran. Situs utama tetap tersemat sesuai urutanmu.',
+    'home.feature.addons.title': 'Toko add-on',
+    'home.feature.addons.body':
+      'Jelajahi katalog add-on publik atau pasang sendiri file .xpi yang kamu percaya. Setiap pemasangan menampilkan izin yang diminta sebelum berjalan.',
+    'home.feature.translate.title': 'Terjemahan halaman',
+    'home.feature.translate.body':
+      'Terjemahkan halaman dengan model bahasa di perangkat yang diunduh hanya saat kamu minta. Pilih selalu terjemahkan, tawarkan, atau jangan pernah per bahasa dan per situs.',
+    'home.feature.autofill.title': 'Isi otomatis',
+    'home.feature.autofill.body':
+      'Simpan login, alamat, dan metode pembayaran lalu isi formulir dengan satu ketukan. Semuanya tetap di penyimpanan privat aplikasi di perangkatmu.',
 
     'home.network.eyebrow': 'Privasi jaringan',
     'home.network.title': 'Apa yang keluar dari perangkatmu, dan apa yang tidak',
@@ -283,6 +311,10 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.extra.bookmarks': 'Markah dan riwayat',
     'home.extra.backup': 'Cadangkan dan pulihkan',
     'home.extra.trusted': 'Situs tepercaya',
+    'home.extra.find': 'Cari di halaman',
+    'home.extra.sitecontrols': 'Kontrol situs',
+    'home.extra.media': 'Media dan pemutaran',
+    'home.extra.languages': '11 bahasa',
 
     'home.cta.title': 'Gratis di Android',
     'home.cta.body':
@@ -328,7 +360,7 @@ const messages: Record<Lang, Record<string, string>> = {
       'Layanan latar depan (data sync), untuk menjaga transfer torrent yang aktif tetap berjalan dengan notifikasi yang terlihat.',
     'privacy.s5Title': 'Periklanan & Layanan Pihak Ketiga',
     'privacy.s5Body':
-      'Vela Browser tidak berisi SDK iklan dan tidak memakai analitik pihak ketiga. Aplikasi dibangun di atas mesin GeckoView milik Mozilla dan menyertakan ekstensi resmi uBlock Origin dengan daftar filter publik. Komponen tersebut diatur oleh kebijakan penyedianya masing-masing. Kami tidak menjual atau membagikan datamu.',
+      'Vela Browser tidak berisi SDK iklan dan tidak memakai analitik pihak ketiga. Aplikasi menyertakan ekstensi resmi uBlock Origin dengan daftar filter publik. Komponen tersebut diatur oleh kebijakan penyedianya masing-masing. Kami tidak menjual atau membagikan datamu.',
     'privacy.s6Title': 'Fitur Penjelajahan & Jaringan',
     'privacy.s6Body':
       'Vela menyertakan fitur jaringan opsional yang kamu kendalikan. DNS aman mengirim kueri DNS-over-HTTPS ke resolver yang kamu pilih, seperti Cloudflare, Google, AdGuard, Quad9, atau penyedia kustom. Proxy dalam browser mengarahkan lalu lintas melalui server yang kamu atur. Pemblokiran konten mencocokkan permintaan dengan daftar filter yang diunduh dari sumber publiknya dan di-cache di perangkatmu. Transfer torrent baru dimulai setelah kamu menambahkan tautan atau file dan menyetujui penafian. Kami tidak mencatat, menyimpan, atau memeriksa situs yang kamu buka melalui fitur ini. Resolver atau server proxy yang kamu pilih memproses lalu lintasmu sesuai syarat dan kebijakan privasinya sendiri.',
@@ -356,10 +388,10 @@ const messages: Record<Lang, Record<string, string>> = {
       'Dengan mengunduh, memasang, atau menggunakan Vela Browser (package com.ngambeg.vela) yang diterbitkan Ngambeg Cyber Media, kamu menyetujui Syarat & Ketentuan ini. Jika tidak setuju, jangan gunakan aplikasi ini.',
     'terms.s2Title': 'Sifat Aplikasi',
     'terms.s2Body':
-      'Vela Browser adalah browser web umum yang dibangun di atas mesin GeckoView milik Mozilla. Aplikasi menyediakan pemblokiran konten melalui uBlock Origin, DNS terenkripsi, proxy dalam browser yang opsional, pengelola unduhan, dan klien BitTorrent dengan persetujuan. Fitur-fitur ini adalah alat. Kami tidak menjamin setiap situs memuat dengan benar, pemblokiran berjalan lengkap, atau fitur jaringan bekerja di semua jaringan.',
+      'Vela Browser adalah browser web umum. Aplikasi menyediakan pemblokiran konten melalui uBlock Origin, DNS terenkripsi, proxy dalam browser yang opsional, pengelola unduhan, dan klien BitTorrent dengan persetujuan. Fitur-fitur ini adalah alat. Kami tidak menjamin setiap situs memuat dengan benar, pemblokiran berjalan lengkap, atau fitur jaringan bekerja di semua jaringan.',
     'terms.s3Title': 'Lisensi & Pembatasan',
     'terms.s3Body':
-      'Kami memberi kamu lisensi pribadi, non-komersial, non-eksklusif, dan tidak dapat dialihkan untuk menggunakan Vela Browser. Kamu tidak boleh membongkar, mendekompilasi, mengubah, mendistribusikan ulang, atau menjual kembali aplikasi kecuali diizinkan hukum. Aplikasi menyertakan komponen pihak ketiga dengan lisensinya masing-masing, termasuk GeckoView dan uBlock Origin.',
+      'Kami memberi kamu lisensi pribadi, non-komersial, non-eksklusif, dan tidak dapat dialihkan untuk menggunakan Vela Browser. Kamu tidak boleh membongkar, mendekompilasi, mengubah, mendistribusikan ulang, atau menjual kembali aplikasi kecuali diizinkan hukum. Aplikasi menyertakan komponen pihak ketiga dengan lisensinya masing-masing, termasuk uBlock Origin.',
     'terms.s4Title': 'Penggunaan yang Dapat Diterima',
     'terms.s4Body':
       'Kamu setuju menggunakan Vela Browser secara sah dan mengikuti hukum yang berlaku bagimu. Kamu bertanggung jawab atas situs yang kamu buka, file yang kamu unduh atau bagikan, serta endpoint proxy atau DNS yang kamu atur. Jangan memakai aplikasi untuk melanggar hak cipta, menyebarkan malware, atau mengganggu layanan yang terhubung. Vela tidak menghosting konten torrent, tidak menyediakan pencarian atau indeks, dan tidak memulai transfer sendiri.',
