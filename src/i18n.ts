@@ -47,12 +47,11 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.hero.ctaSecondary': 'See what is inside',
 
     'home.features.eyebrow': 'What is inside',
-    'home.features.title': 'Protection and tools, without the setup',
-    'home.features.body':
-      'These features are part of the install, not add-ons you have to find.',
+    'home.features.title': 'Protection and tools, included',
+    'home.features.body': 'These are part of the install, not separate add-ons.',
     'home.feature.engine.title': 'Modern web engine',
     'home.feature.engine.body':
-      'Pages render to current web standards with hardware-accelerated scrolling, so browsing stays fast and smooth.',
+      'Pages render to current web standards with hardware-accelerated scrolling.',
     'home.feature.blocking.title': 'uBlock Origin built in',
     'home.feature.blocking.body':
       'The official uBlock Origin extension ships with the app and is active on first launch. Filter lists update in the background, and a single tap trusts a site that breaks.',
@@ -70,7 +69,7 @@ const messages: Record<Lang, Record<string, string>> = {
       'A chunked download manager writes to your Downloads folder. A libtorrent4j client handles magnet links and .torrent files you add yourself, behind a first-run consent screen.',
     'home.feature.quickaccess.title': 'Quick-access home',
     'home.feature.quickaccess.body':
-      'The home screen groups the sites people actually open into categories like AI, news, shopping, finance, and learning. Your top sites stay pinned in the order you set.',
+      'The home screen groups common sites into categories such as AI, news, shopping, finance, and learning. Your top sites stay pinned in the order you set.',
     'home.feature.addons.title': 'Add-ons store',
     'home.feature.addons.body':
       'Browse a public catalog of add-ons or install a trusted .xpi file yourself. Every install shows the permissions it requests before anything runs.',
@@ -79,12 +78,12 @@ const messages: Record<Lang, Record<string, string>> = {
       'Translate pages with on-device language models that download only when you ask. Choose always translate, offer, or never per language and per site.',
     'home.feature.autofill.title': 'Autofill',
     'home.feature.autofill.body':
-      'Save logins, addresses, and payment methods and fill forms with a tap. Everything stays in the app private storage on your device.',
+      'Save logins, addresses, and payment methods and fill forms on websites. Everything stays in the app private storage on your device.',
 
     'home.network.eyebrow': 'Network privacy',
     'home.network.title': 'What leaves your device, and what does not',
     'home.network.body':
-      'Two features shape how Vela talks to the network. Both are optional and both are yours to configure.',
+      'Two features shape how Vela talks to the network. Both are optional and under your control.',
     'home.network.dns.title': 'Secure DNS',
     'home.network.dns.body':
       'When a resolver is selected, domain lookups are sent to that resolver over HTTPS. Your network provider sees an encrypted connection instead of each domain name. Vela does not log the sites you visit.',
@@ -246,12 +245,11 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.hero.ctaSecondary': 'Lihat isinya',
 
     'home.features.eyebrow': 'Isi aplikasi',
-    'home.features.title': 'Perlindungan dan alat, tanpa perlu diatur dulu',
-    'home.features.body':
-      'Fitur-fitur ini sudah termasuk saat dipasang, bukan tambahan yang harus kamu cari sendiri.',
+    'home.features.title': 'Perlindungan dan alat, sudah termasuk',
+    'home.features.body': 'Fitur-fitur ini sudah ada di dalam aplikasi.',
     'home.feature.engine.title': 'Mesin web modern',
     'home.feature.engine.body':
-      'Halaman mengikuti standar web terkini dengan pengguliran berakselerasi perangkat keras, sehingga penjelajahan tetap cepat dan lancar.',
+      'Halaman mengikuti standar web terkini dengan pengguliran berakselerasi perangkat keras.',
     'home.feature.blocking.title': 'uBlock Origin bawaan',
     'home.feature.blocking.body':
       'Ekstensi resmi uBlock Origin sudah ada di aplikasi dan aktif sejak pertama dibuka. Daftar filter diperbarui di latar belakang, dan satu ketukan mempercayai situs yang rusak.',
@@ -269,7 +267,7 @@ const messages: Record<Lang, Record<string, string>> = {
       'Pengelola unduhan terpotong menyimpan file ke folder Unduhan. Klien libtorrent4j menangani magnet link dan file .torrent yang kamu tambahkan sendiri, di balik layar persetujuan saat pertama dipakai.',
     'home.feature.quickaccess.title': 'Beranda akses cepat',
     'home.feature.quickaccess.body':
-      'Beranda mengelompokkan situs yang sering dibuka ke dalam kategori seperti AI, berita, belanja, keuangan, dan pembelajaran. Situs utama tetap tersemat sesuai urutanmu.',
+      'Beranda mengelompokkan situs umum ke dalam kategori seperti AI, berita, belanja, keuangan, dan pembelajaran. Situs utama tetap tersemat sesuai urutanmu.',
     'home.feature.addons.title': 'Toko add-on',
     'home.feature.addons.body':
       'Jelajahi katalog add-on publik atau pasang sendiri file .xpi yang kamu percaya. Setiap pemasangan menampilkan izin yang diminta sebelum berjalan.',
@@ -278,12 +276,12 @@ const messages: Record<Lang, Record<string, string>> = {
       'Terjemahkan halaman dengan model bahasa di perangkat yang diunduh hanya saat kamu minta. Pilih selalu terjemahkan, tawarkan, atau jangan pernah per bahasa dan per situs.',
     'home.feature.autofill.title': 'Isi otomatis',
     'home.feature.autofill.body':
-      'Simpan login, alamat, dan metode pembayaran lalu isi formulir dengan satu ketukan. Semuanya tetap di penyimpanan privat aplikasi di perangkatmu.',
+      'Simpan login, alamat, dan metode pembayaran lalu isi formulir di situs web. Semuanya tetap di penyimpanan privat aplikasi di perangkatmu.',
 
     'home.network.eyebrow': 'Privasi jaringan',
     'home.network.title': 'Apa yang keluar dari perangkatmu, dan apa yang tidak',
     'home.network.body':
-      'Dua fitur menentukan cara Vela berkomunikasi dengan jaringan. Keduanya opsional dan kamu yang mengaturnya.',
+      'Dua fitur menentukan cara Vela berkomunikasi dengan jaringan. Keduanya opsional dan bisa kamu atur.',
     'home.network.dns.title': 'DNS aman',
     'home.network.dns.body':
       'Saat resolver dipilih, pencarian domain dikirim ke resolver itu melalui HTTPS. Penyedia jaringamu melihat koneksi terenkripsi, bukan setiap nama domain. Vela tidak mencatat situs yang kamu buka.',

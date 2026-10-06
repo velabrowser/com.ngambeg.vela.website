@@ -1,5 +1,5 @@
 <template>
-  <footer class="border-t border-slate-200/80 bg-white/70 backdrop-blur-md pt-12 pb-8 mt-auto">
+  <footer class="border-t border-slate-200 bg-white pt-12 pb-8 mt-auto">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div
         class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-100"
