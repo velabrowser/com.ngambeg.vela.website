@@ -1,10 +1,5 @@
 <template>
   <div class="relative">
-    <!-- Ambient background glow -->
-    <div
-      class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[480px] bg-radial from-cyan-500/12 via-blue-400/6 to-transparent pointer-events-none -z-10"
-    />
-
     <!-- Hero -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-14 text-center">
       <div
@@ -52,7 +47,7 @@
         <div
           v-for="(feat, index) in features"
           :key="index"
-          class="glass-card rounded-2xl p-6 sm:p-7 shadow-xs hover:shadow-lg hover:shadow-cyan-600/5 hover:-translate-y-1 transition-all duration-200 border border-slate-200/80 group"
+          class="surface rounded-2xl p-6 sm:p-7 transition-colors hover:border-cyan-500/50 group"
         >
           <div
             class="w-12 h-12 rounded-xl bg-cyan-50 border border-cyan-500/20 text-cyan-600 flex items-center justify-center mb-5 group-hover:bg-cyan-600 group-hover:text-white transition-colors duration-200"
@@ -68,7 +63,7 @@
     <!-- Network privacy -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
       <div
-        class="glass-card rounded-3xl p-6 sm:p-12 border border-slate-200/90 shadow-sm grid grid-cols-1 lg:grid-cols-2 gap-10 items-start"
+        class="surface rounded-3xl p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start"
       >
         <div>
           <span class="text-xs font-extrabold uppercase tracking-widest text-cyan-700 mb-2 block">
@@ -81,14 +76,14 @@
             {{ t('home.network.body') }}
           </p>
           <p
-            class="text-sm text-slate-600 leading-relaxed bg-cyan-50/70 border border-cyan-500/20 rounded-2xl p-4"
+            class="text-sm text-slate-600 leading-relaxed bg-cyan-50 border border-cyan-500/20 rounded-2xl p-4"
           >
             {{ t('home.network.note') }}
           </p>
         </div>
 
         <div class="space-y-4">
-          <div class="rounded-2xl border border-slate-200 bg-white/70 p-5">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <div class="flex items-center gap-3 mb-2">
               <span
                 class="w-9 h-9 rounded-xl bg-cyan-50 border border-cyan-500/20 text-cyan-600 flex items-center justify-center shrink-0"
@@ -100,7 +95,7 @@
             <p class="text-sm text-slate-600 leading-relaxed">{{ t('home.network.dns.body') }}</p>
           </div>
 
-          <div class="rounded-2xl border border-slate-200 bg-white/70 p-5">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <div class="flex items-center gap-3 mb-2">
               <span
                 class="w-9 h-9 rounded-xl bg-cyan-50 border border-cyan-500/20 text-cyan-600 flex items-center justify-center shrink-0"
@@ -127,7 +122,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="glass-card rounded-2xl p-6 sm:p-7 border border-slate-200/80">
+        <div class="surface rounded-2xl p-6 sm:p-7">
           <div class="flex items-center gap-3 mb-3">
             <span
               class="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-500/20 text-cyan-600 flex items-center justify-center shrink-0"
@@ -143,7 +138,7 @@
           </p>
         </div>
 
-        <div class="glass-card rounded-2xl p-6 sm:p-7 border border-slate-200/80">
+        <div class="surface rounded-2xl p-6 sm:p-7">
           <div class="flex items-center gap-3 mb-3">
             <span
               class="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-500/20 text-cyan-600 flex items-center justify-center shrink-0"
@@ -181,14 +176,12 @@
 
     <!-- Bottom CTA -->
     <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 mb-12">
-      <div
-        class="rounded-3xl gradient-brand text-white p-8 sm:p-14 text-center shadow-xl shadow-cyan-700/20 relative overflow-hidden"
-      >
-        <div class="relative z-10 max-w-2xl mx-auto">
+      <div class="rounded-3xl bg-vela-navy text-white p-8 sm:p-14 text-center">
+        <div class="max-w-2xl mx-auto">
           <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-4 text-white">
             {{ t('home.cta.title') }}
           </h3>
-          <p class="text-sm sm:text-base text-cyan-50 mb-8 leading-relaxed">
+          <p class="text-sm sm:text-base text-slate-300 mb-8 leading-relaxed">
             {{ t('home.cta.body') }}
           </p>
           <div class="flex justify-center">

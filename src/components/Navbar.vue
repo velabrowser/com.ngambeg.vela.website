@@ -1,5 +1,5 @@
 <template>
-  <header class="sticky top-0 z-50 glass-nav transition-all duration-200">
+  <header class="sticky top-0 z-50 nav-bar">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between gap-4">
       <!-- Brand Logo & Title -->
       <RouterLink
@@ -44,7 +44,7 @@
         </RouterLink>
 
         <!-- Language toggle -->
-        <div class="flex items-center rounded-xl border border-slate-200 bg-white/70 p-0.5">
+        <div class="flex items-center rounded-xl border border-slate-200 bg-white p-0.5">
           <button
             v-for="code in langCodes"
             :key="code"
@@ -63,7 +63,7 @@
           :href="PLAY_STORE_URL"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white gradient-brand shadow-md shadow-cyan-600/20 hover:shadow-lg hover:shadow-cyan-600/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-cyan-600 hover:bg-cyan-700 transition-colors"
         >
           <span>{{ t('nav.getApp') }}</span>
           <ArrowUpRight class="w-3.5 h-3.5" />
@@ -94,7 +94,7 @@
     <!-- Mobile Drawer -->
     <div
       v-if="mobileMenuOpen"
-      class="md:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-xl px-4 py-5 shadow-xl animate-fade-up"
+      class="md:hidden border-t border-slate-200 bg-white px-4 py-5 animate-fade-up"
     >
       <div class="flex flex-col gap-2">
         <RouterLink
@@ -117,7 +117,7 @@
             :href="PLAY_STORE_URL"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white gradient-brand shadow-md shadow-cyan-600/25 active:scale-[0.98] transition-all"
+            class="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white bg-cyan-600 hover:bg-cyan-700 transition-colors"
           >
             <span>{{ t('gp.googlePlay') }}</span>
             <ArrowUpRight class="w-4 h-4" />
