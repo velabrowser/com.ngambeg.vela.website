@@ -127,9 +127,9 @@ fails with `Authentication error [code: 10000]`.
 Set the secrets from the CLI if you prefer:
 
 ```powershell
-gh secret set CLOUDFLARE_ACCOUNT_ID --repo fatkulnurk/com.ngambeg.vela.website
-gh secret set CLOUDFLARE_API_TOKEN --repo fatkulnurk/com.ngambeg.vela.website
-gh secret set CLOUDFLARE_PROJECT_NAME --repo fatkulnurk/com.ngambeg.vela.website --body "vela-browser"
+gh secret set CLOUDFLARE_ACCOUNT_ID --repo velabrowser/com.ngambeg.vela.website
+gh secret set CLOUDFLARE_API_TOKEN --repo velabrowser/com.ngambeg.vela.website
+gh secret set CLOUDFLARE_PROJECT_NAME --repo velabrowser/com.ngambeg.vela.website --body "vela-browser"
 ```
 
 #### Troubleshooting
