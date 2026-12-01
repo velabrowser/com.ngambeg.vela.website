@@ -28,25 +28,6 @@ const shots = [
   '/screenshots/06-settings.webp',
 ]
 
-const marquee = computed(() =>
-  [
-    'home.row.blocking.title',
-    'home.row.dns.title',
-    'home.slide.privacy.title',
-    'home.more.quickaccess.title',
-    'home.slide.hub.title',
-    'home.more.downloads.title',
-    'home.more.torrents.title',
-    'home.more.addons.title',
-    'home.more.translate.title',
-    'home.more.reader.title',
-    'home.more.autofill.title',
-    'home.more.qr.title',
-    'home.slide.settings.title',
-    'home.more.media.title',
-  ].map(t),
-)
-
 // Bento cards: pill label, one paragraph, illustration fading into the bottom edge.
 const bento = computed(() => [
   {
@@ -245,23 +226,7 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 2. Marquee strip -->
-    <div aria-hidden="true" class="overflow-hidden py-6">
-      <div class="marquee-track flex w-max">
-        <div v-for="g in 2" :key="g" class="flex shrink-0 items-center gap-10 pr-10">
-          <span
-            v-for="f in marquee"
-            :key="f"
-            class="flex items-center gap-10 whitespace-nowrap font-display text-sm font-medium text-slate-400"
-          >
-            {{ f }}
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-gradient"></span>
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Feature story: sticky numbered index left, tinted panels right, scroll-spy -->
+    <!-- 2. Feature story: sticky numbered index left, tinted panels right, scroll-spy -->
     <section id="features" class="section max-w-6xl mx-auto px-5 sm:px-8">
       <div class="mb-12 sm:mb-16">
         <span class="mono-label text-slate-400 block mb-3">01</span>
@@ -339,7 +304,7 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 4. Bento: pill label, one line of copy, illustration fading into the edge -->
+    <!-- 3. Bento: pill label, one line of copy, illustration fading into the edge -->
     <section class="section max-w-6xl mx-auto px-5 sm:px-8">
       <div class="mb-12 sm:mb-16">
         <span class="mono-label text-slate-400 block mb-3">02</span>
@@ -381,7 +346,7 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 5. Comparison -->
+    <!-- 4. Comparison -->
     <section class="section max-w-4xl mx-auto px-5 sm:px-8">
       <div class="mb-10 sm:mb-14">
         <span class="mono-label text-slate-400 block mb-3">03</span>
@@ -417,7 +382,7 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 6. Steps -->
+    <!-- 5. Steps -->
     <section class="section max-w-6xl mx-auto px-5 sm:px-8">
       <div class="mb-12 sm:mb-16">
         <span class="mono-label text-slate-400 block mb-3">04</span>
@@ -434,7 +399,7 @@ onBeforeUnmount(() => {
       </ol>
     </section>
 
-    <!-- 7. Network note + FAQ -->
+    <!-- 6. Network note + FAQ -->
     <section id="faq" class="section max-w-3xl mx-auto px-5 sm:px-8">
       <div class="mb-12 sm:mb-16">
         <span class="mono-label text-slate-400 block mb-3">05</span>
@@ -473,13 +438,13 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 8. CTA: brand wash panel, closing the page -->
-    <section class="section px-5 sm:px-8">
-      <div class="reveal max-w-6xl mx-auto rounded-[40px] bg-brand-gradient text-white text-center px-6 py-24 sm:py-32 shadow-float">
+    <!-- 7. CTA: brand wash panel, closing the page -->
+    <section class="section bg-brand-gradient text-white text-center px-6">
+      <div class="reveal max-w-2xl mx-auto">
         <h2 class="font-display font-semibold text-4xl sm:text-6xl leading-[1.05] tracking-tight">
           {{ t('home.cta.title') }}
         </h2>
-        <p class="mt-5 text-sm sm:text-base text-white/85 max-w-xl mx-auto leading-relaxed">
+        <p class="mt-5 text-sm sm:text-base text-white/85 leading-relaxed">
           {{ t('home.cta.body') }}
         </p>
         <div class="mt-9 flex justify-center">

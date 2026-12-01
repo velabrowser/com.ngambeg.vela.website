@@ -108,19 +108,6 @@ body {
     0 18px 40px -10px rgba(0, 0, 0, 0.28);
 }
 
-/* Marquee: content is duplicated once in the template, so -50% loops seamlessly. */
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: vela-marquee 40s linear infinite;
-}
-
-@keyframes vela-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* Small mono index / label, the "01" style. */
 .mono-label {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -151,9 +138,6 @@ body {
   .reveal {
     opacity: 1;
     transform: none;
-    animation: none;
-  }
-  .marquee-track {
     animation: none;
   }
   .card,
