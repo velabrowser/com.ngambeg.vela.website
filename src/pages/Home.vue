@@ -1,295 +1,302 @@
-<template>
-  <div class="relative">
-    <!-- Hero -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-14 text-center">
-      <div
-        class="inline-flex items-center gap-2 text-xs font-bold text-cyan-700 tracking-widest uppercase mb-6"
-      >
-        <img src="/vela_logo.png" alt="Vela Browser" class="w-5 h-5 rounded-md" />
-        <span>{{ t('home.hero.eyebrow') }}</span>
-      </div>
-
-      <h1
-        class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12] max-w-4xl mx-auto mb-6"
-      >
-        {{ t('home.hero.title') }}
-      </h1>
-
-      <p class="text-base sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-        {{ t('home.hero.body') }}
-      </p>
-
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <GooglePlayButton variant="dark" class="w-full sm:w-auto justify-center" />
-        <a
-          href="#inside"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm shadow-sm border border-slate-200 transition-all hover:border-slate-300"
-        >
-          <span>{{ t('home.hero.ctaSecondary') }}</span>
-          <ArrowDown class="w-4 h-4 text-cyan-600" />
-        </a>
-      </div>
-    </section>
-
-    <!-- Features -->
-    <section id="inside" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-      <div class="max-w-2xl mb-12">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-cyan-700 mb-2 block">
-          {{ t('home.features.eyebrow') }}
-        </span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
-          {{ t('home.features.title') }}
-        </h2>
-        <p class="text-slate-600 text-sm sm:text-base">{{ t('home.features.body') }}</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div
-          v-for="(feat, index) in features"
-          :key="index"
-          class="surface rounded-2xl p-6 sm:p-7 transition-colors hover:border-cyan-500/50 group"
-        >
-          <div
-            class="w-12 h-12 rounded-xl bg-cyan-50 border border-cyan-500/20 text-cyan-600 flex items-center justify-center mb-5 group-hover:bg-cyan-600 group-hover:text-white transition-colors duration-200"
-          >
-            <component :is="feat.icon" class="w-6 h-6" />
-          </div>
-          <h3 class="font-bold text-lg text-slate-900 mb-2">{{ feat.title }}</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">{{ feat.description }}</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Network privacy -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-      <div
-        class="surface rounded-3xl p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start"
-      >
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-cyan-700 mb-2 block">
-            {{ t('home.network.eyebrow') }}
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
-            {{ t('home.network.title') }}
-          </h2>
-          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
-            {{ t('home.network.body') }}
-          </p>
-          <p
-            class="text-sm text-slate-600 leading-relaxed bg-cyan-50 border border-cyan-500/20 rounded-2xl p-4"
-          >
-            {{ t('home.network.note') }}
-          </p>
-        </div>
-
-        <div class="space-y-4">
-          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-            <div class="flex items-center gap-3 mb-2">
-              <span
-                class="w-9 h-9 rounded-xl bg-cyan-50 border border-cyan-500/20 text-cyan-600 flex items-center justify-center shrink-0"
-              >
-                <Lock class="w-4.5 h-4.5" />
-              </span>
-              <h3 class="font-bold text-slate-900">{{ t('home.network.dns.title') }}</h3>
-            </div>
-            <p class="text-sm text-slate-600 leading-relaxed">{{ t('home.network.dns.body') }}</p>
-          </div>
-
-          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-            <div class="flex items-center gap-3 mb-2">
-              <span
-                class="w-9 h-9 rounded-xl bg-cyan-50 border border-cyan-500/20 text-cyan-600 flex items-center justify-center shrink-0"
-              >
-                <Route class="w-4.5 h-4.5" />
-              </span>
-              <h3 class="font-bold text-slate-900">{{ t('home.network.proxy.title') }}</h3>
-            </div>
-            <p class="text-sm text-slate-600 leading-relaxed">{{ t('home.network.proxy.body') }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Downloads and torrents -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-      <div class="max-w-2xl mb-10">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-cyan-700 mb-2 block">
-          {{ t('home.transfers.eyebrow') }}
-        </span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          {{ t('home.transfers.title') }}
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="surface rounded-2xl p-6 sm:p-7">
-          <div class="flex items-center gap-3 mb-3">
-            <span
-              class="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-500/20 text-cyan-600 flex items-center justify-center shrink-0"
-            >
-              <HardDriveDownload class="w-5 h-5" />
-            </span>
-            <h3 class="font-bold text-lg text-slate-900">
-              {{ t('home.transfers.downloads.title') }}
-            </h3>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            {{ t('home.transfers.downloads.body') }}
-          </p>
-        </div>
-
-        <div class="surface rounded-2xl p-6 sm:p-7">
-          <div class="flex items-center gap-3 mb-3">
-            <span
-              class="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-500/20 text-cyan-600 flex items-center justify-center shrink-0"
-            >
-              <Magnet class="w-5 h-5" />
-            </span>
-            <h3 class="font-bold text-lg text-slate-900">
-              {{ t('home.transfers.torrents.title') }}
-            </h3>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            {{ t('home.transfers.torrents.body') }}
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Also included -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
-      <div class="flex items-center gap-2 mb-5">
-        <Blocks class="w-4 h-4 text-cyan-600" />
-        <span class="text-sm font-bold text-slate-900">{{ t('home.extras.title') }}</span>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <span
-          v-for="extra in extras"
-          :key="extra.label"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 shadow-xs"
-        >
-          <component :is="extra.icon" class="w-4 h-4 text-cyan-600" />
-          {{ extra.label }}
-        </span>
-      </div>
-    </section>
-
-    <!-- Bottom CTA -->
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 mb-12">
-      <div class="rounded-3xl bg-vela-navy text-white p-8 sm:p-14 text-center">
-        <div class="max-w-2xl mx-auto">
-          <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-4 text-white">
-            {{ t('home.cta.title') }}
-          </h3>
-          <p class="text-sm sm:text-base text-slate-300 mb-8 leading-relaxed">
-            {{ t('home.cta.body') }}
-          </p>
-          <div class="flex justify-center">
-            <GooglePlayButton variant="light" />
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-</template>
-
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import type { Component } from 'vue'
 import {
   Shield,
   Lock,
   Route,
-  Magnet,
-  HardDriveDownload,
-  Globe,
   EyeOff,
-  BookOpen,
-  PictureInPicture2,
-  QrCode,
-  Radio,
-  Inbox,
-  SlidersHorizontal,
-  ArrowDown,
-  Blocks,
   LayoutGrid,
-  Puzzle,
+  BookOpen,
   Languages,
   Keyboard,
-  Search,
-  ShieldCheck,
+  HardDriveDownload,
+  Magnet,
+  Puzzle,
+  QrCode,
+  SunMoon,
   Play,
+  Plus,
+  Check,
+  X,
 } from 'lucide-vue-next'
 import GooglePlayButton from '../components/GooglePlayButton.vue'
 import { useI18n } from '../i18n'
 
 const { t } = useI18n()
 
-const features = computed<Array<{ icon: Component; title: string; description: string }>>(() => [
-  {
-    icon: Globe,
-    title: t('home.feature.engine.title'),
-    description: t('home.feature.engine.body'),
-  },
-  {
-    icon: Shield,
-    title: t('home.feature.blocking.title'),
-    description: t('home.feature.blocking.body'),
-  },
-  {
-    icon: Lock,
-    title: t('home.feature.dns.title'),
-    description: t('home.feature.dns.body'),
-  },
-  {
-    icon: Route,
-    title: t('home.feature.proxy.title'),
-    description: t('home.feature.proxy.body'),
-  },
-  {
-    icon: EyeOff,
-    title: t('home.feature.private.title'),
-    description: t('home.feature.private.body'),
-  },
-  {
-    icon: LayoutGrid,
-    title: t('home.feature.quickaccess.title'),
-    description: t('home.feature.quickaccess.body'),
-  },
-  {
-    icon: Puzzle,
-    title: t('home.feature.addons.title'),
-    description: t('home.feature.addons.body'),
-  },
-  {
-    icon: Languages,
-    title: t('home.feature.translate.title'),
-    description: t('home.feature.translate.body'),
-  },
-  {
-    icon: Keyboard,
-    title: t('home.feature.autofill.title'),
-    description: t('home.feature.autofill.body'),
-  },
-  {
-    icon: Magnet,
-    title: t('home.feature.torrents.title'),
-    description: t('home.feature.torrents.body'),
-  },
+const shots = [
+  '/screenshots/01-home.webp',
+  '/screenshots/02-hub.webp',
+  '/screenshots/03-privacy-secure-dns.webp',
+  '/screenshots/04-secure-dns.webp',
+  '/screenshots/05-content-blocking.webp',
+  '/screenshots/06-settings.webp',
+]
+
+const rows = [
+  { img: '/illustrations/02-adblock.svg', title: 'home.row.blocking.title', body: 'home.row.blocking.body' },
+  { img: '/illustrations/03-dns.svg', title: 'home.row.dns.title', body: 'home.row.dns.body' },
+  { img: '/illustrations/04-private.svg', title: 'home.row.private.title', body: 'home.row.private.body' },
+]
+
+const more = computed(() => [
+  { icon: LayoutGrid, img: '/illustrations/05-quickaccess.svg', title: t('home.more.quickaccess.title'), body: t('home.more.quickaccess.body') },
+  { icon: BookOpen, img: '/illustrations/06-reader.svg', title: t('home.more.reader.title'), body: t('home.more.reader.body') },
+  { icon: Languages, img: '/illustrations/07-translate.svg', title: t('home.more.translate.title'), body: t('home.more.translate.body') },
+  { icon: Keyboard, img: '/illustrations/08-autofill.svg', title: t('home.more.autofill.title'), body: t('home.more.autofill.body') },
+  { icon: HardDriveDownload, img: '/illustrations/09-downloads.svg', title: t('home.more.downloads.title'), body: t('home.more.downloads.body') },
+  { icon: Magnet, img: '/illustrations/10-torrent.svg', title: t('home.more.torrents.title'), body: t('home.more.torrents.body') },
+  { icon: Puzzle, img: '/illustrations/11-addons.svg', title: t('home.more.addons.title'), body: t('home.more.addons.body') },
+  { icon: QrCode, img: '/illustrations/12-qr.svg', title: t('home.more.qr.title'), body: t('home.more.qr.body') },
+  { icon: SunMoon, img: '/illustrations/13-theme.svg', title: t('home.more.theme.title'), body: t('home.more.theme.body') },
 ])
 
-const extras = computed<Array<{ icon: Component; label: string }>>(() => [
-  { icon: BookOpen, label: t('home.extra.reader') },
-  { icon: EyeOff, label: t('home.extra.private') },
-  { icon: PictureInPicture2, label: t('home.extra.pip') },
-  { icon: Radio, label: t('home.extra.audio') },
-  { icon: QrCode, label: t('home.extra.qr') },
-  { icon: Inbox, label: t('home.extra.bookmarks') },
-  { icon: HardDriveDownload, label: t('home.extra.backup') },
-  { icon: SlidersHorizontal, label: t('home.extra.trusted') },
-  { icon: Search, label: t('home.extra.find') },
-  { icon: ShieldCheck, label: t('home.extra.sitecontrols') },
-  { icon: Play, label: t('home.extra.media') },
-  { icon: Languages, label: t('home.extra.languages') },
+const compare = computed(() => [
+  { us: t('home.compare.r1.us'), them: t('home.compare.r1.them') },
+  { us: t('home.compare.r2.us'), them: t('home.compare.r2.them') },
+  { us: t('home.compare.r3.us'), them: t('home.compare.r3.them') },
+  { us: t('home.compare.r4.us'), them: t('home.compare.r4.them') },
 ])
+
+const steps = computed(() => [
+  { title: t('home.steps.1.title'), body: t('home.steps.1.body') },
+  { title: t('home.steps.2.title'), body: t('home.steps.2.body') },
+  { title: t('home.steps.3.title'), body: t('home.steps.3.body') },
+])
+
+const faqs = computed(() => [
+  { q: t('home.faq.1.q'), a: t('home.faq.1.a') },
+  { q: t('home.faq.2.q'), a: t('home.faq.2.a') },
+  { q: t('home.faq.3.q'), a: t('home.faq.3.a') },
+  { q: t('home.faq.4.q'), a: t('home.faq.4.a') },
+])
+
+const openFaq = ref(-1)
+
+function toggleFaq(i: number) {
+  openFaq.value = openFaq.value === i ? -1 : i
+}
+
+// Reveal-on-scroll: add .is-in once when an element enters the viewport.
+onMounted(() => {
+  const els = document.querySelectorAll('.reveal')
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in')
+          io.unobserve(e.target)
+        }
+      }
+    },
+    { threshold: 0.15 },
+  )
+  els.forEach((el) => io.observe(el))
+})
 </script>
+
+<template>
+  <div>
+    <!-- 1. Hero -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-10 text-center">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-5">
+        {{ t('home.hero.title') }}
+      </h1>
+      <p class="text-base sm:text-lg text-vela-muted max-w-2xl mx-auto mb-8 leading-relaxed">
+        {{ t('home.hero.body') }}
+      </p>
+      <div class="flex justify-center mb-4">
+        <GooglePlayButton />
+      </div>
+
+      <div class="reveal rounded-2xl border border-vela-line bg-white p-2 sm:p-3 shadow-sm mt-10">
+        <img
+          src="/screenshots/01-home.webp"
+          :alt="t('home.shots.title')"
+          class="mx-auto h-[320px] sm:h-[480px] w-auto rounded-xl"
+          width="720"
+          height="1280"
+          loading="eager"
+        />
+      </div>
+
+      <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-6 text-sm font-semibold text-vela-muted">
+        <li v-for="n in 4" :key="n" class="inline-flex items-center gap-1.5">
+          <Check class="w-4 h-4 text-vela-blue" />
+          {{ t(`home.facts.${n}`) }}
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2. Three feature rows: illustration alternating with text -->
+    <section id="features" class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+      <div class="max-w-xl mb-12">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">{{ t('home.rows.title') }}</h2>
+        <p class="text-vela-muted text-sm sm:text-base">{{ t('home.rows.sub') }}</p>
+      </div>
+
+      <div class="space-y-14">
+        <div
+          v-for="(row, i) in rows"
+          :key="row.title"
+          class="reveal grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12 items-center"
+        >
+          <img
+            :src="row.img"
+            alt=""
+            class="w-44 sm:w-56 mx-auto"
+            :class="i % 2 === 1 ? 'sm:order-2' : ''"
+            width="240"
+            height="240"
+            loading="lazy"
+          />
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold mb-2">{{ t(row.title) }}</h3>
+            <p class="text-vela-muted text-sm sm:text-base leading-relaxed">{{ t(row.body) }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Everything else: icon grid, no card borders -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-16 border-t border-vela-line">
+      <div class="max-w-xl mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">{{ t('home.more.title') }}</h2>
+        <p class="text-vela-muted text-sm sm:text-base">{{ t('home.more.sub') }}</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
+        <div v-for="item in more" :key="item.title" class="reveal flex gap-4">
+          <span
+            class="w-11 h-11 shrink-0 rounded-xl bg-white border border-vela-line text-vela-blue flex items-center justify-center"
+          >
+            <component :is="item.icon" class="w-5 h-5" />
+          </span>
+          <div>
+            <h3 class="font-bold text-sm sm:text-base mb-1">{{ item.title }}</h3>
+            <p class="text-vela-muted text-sm leading-relaxed">{{ item.body }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Screenshot rail -->
+    <section class="py-16 border-t border-vela-line">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">{{ t('home.shots.title') }}</h2>
+        <p class="text-vela-muted text-sm sm:text-base">{{ t('home.shots.sub') }}</p>
+      </div>
+      <div class="reveal overflow-x-auto snap-x snap-mandatory px-4 sm:px-6 pb-4">
+        <div class="flex gap-4 w-max mx-auto">
+          <img
+            v-for="(shot, i) in shots"
+            :key="shot"
+            :src="shot"
+            :alt="`${t('home.shots.title')} ${i + 1}`"
+            class="h-[360px] sm:h-[480px] w-auto rounded-xl border border-vela-line snap-center"
+            width="720"
+            height="1280"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Comparison -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-16 border-t border-vela-line">
+      <div class="reveal grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-8 items-center mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">{{ t('home.compare.title') }}</h2>
+        <img src="/illustrations/14-compare.svg" alt="" class="w-32 sm:w-40 justify-self-center sm:justify-self-end" width="240" height="240" loading="lazy" />
+      </div>
+
+      <div class="reveal overflow-x-auto">
+        <table class="w-full text-sm sm:text-base min-w-[560px]">
+          <thead>
+            <tr class="text-left">
+              <th class="py-3 pr-4 font-extrabold text-vela-blue">{{ t('home.compare.us') }}</th>
+              <th class="py-3 font-bold text-vela-muted">{{ t('home.compare.them') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(row, i) in compare" :key="i" class="border-t border-vela-line">
+              <td class="py-3 pr-4">
+                <span class="inline-flex items-start gap-2">
+                  <Check class="w-4 h-4 text-vela-blue mt-1 shrink-0" />
+                  {{ row.us }}
+                </span>
+              </td>
+              <td class="py-3 text-vela-muted">
+                <span class="inline-flex items-start gap-2">
+                  <X class="w-4 h-4 mt-1 shrink-0 text-slate-400" />
+                  {{ row.them }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Switching steps -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-16 border-t border-vela-line">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-10">{{ t('home.steps.title') }}</h2>
+      <ol class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <li v-for="(step, i) in steps" :key="i" class="reveal">
+          <span
+            class="inline-flex w-9 h-9 rounded-full bg-vela-blue text-white font-bold items-center justify-center mb-3"
+          >
+            {{ i + 1 }}
+          </span>
+          <h3 class="font-bold mb-1">{{ step.title }}</h3>
+          <p class="text-vela-muted text-sm leading-relaxed">{{ step.body }}</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 7. Network privacy note + FAQ -->
+    <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 py-16 border-t border-vela-line">
+      <div class="reveal mb-14">
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-3">{{ t('home.network.title') }}</h2>
+        <p class="text-vela-muted text-sm sm:text-base leading-relaxed">{{ t('home.network.body') }}</p>
+        <p class="text-vela-muted text-sm sm:text-base leading-relaxed mt-3">{{ t('home.network.note') }}</p>
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-4">{{ t('home.faq.title') }}</h2>
+      <div class="reveal divide-y divide-vela-line border-y border-vela-line">
+        <div v-for="(faq, i) in faqs" :key="i">
+          <button
+            class="w-full flex items-center justify-between gap-4 py-4 text-left font-bold text-sm sm:text-base cursor-pointer"
+            :aria-expanded="openFaq === i"
+            @click="toggleFaq(i)"
+          >
+            {{ faq.q }}
+            <Plus
+              class="w-4 h-4 shrink-0 text-vela-muted transition-transform duration-200"
+              :class="openFaq === i ? 'rotate-45' : ''"
+            />
+          </button>
+          <p
+            v-show="openFaq === i"
+            class="pb-4 -mt-1 text-vela-muted text-sm leading-relaxed"
+          >
+            {{ faq.a }}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CTA -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="reveal rounded-3xl bg-vela-navy text-white p-10 sm:p-16 text-center">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">{{ t('home.cta.title') }}</h2>
+        <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-8 leading-relaxed">
+          {{ t('home.cta.body') }}
+        </p>
+        <div class="flex justify-center">
+          <GooglePlayButton variant="light" />
+        </div>
+      </div>
+    </section>
+  </div>
+</template>

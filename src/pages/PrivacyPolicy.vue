@@ -66,13 +66,13 @@ const sections = computed<Section[]>(() => [
   <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
     <button
       @click="router.push('/')"
-      class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-700 hover:text-cyan-800 transition-colors mb-8 cursor-pointer"
+      class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors mb-8 cursor-pointer"
     >
       <ArrowLeft class="w-4 h-4" />
       {{ t('legal.back') }}
     </button>
 
-    <div class="font-mono text-xs uppercase tracking-[0.2em] text-cyan-700 mb-3">
+    <div class="font-mono text-xs uppercase tracking-[0.2em] text-blue-600 mb-3">
       {{ t('legal.eyebrow') }}
     </div>
     <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
@@ -87,7 +87,7 @@ const sections = computed<Section[]>(() => [
         (ngambeg.com) &bull;
         <strong class="text-slate-900">{{ t('legal.updated') }}:</strong> {{ LAST_UPDATED }} &bull;
         <strong class="text-slate-900">{{ t('legal.contact') }}:</strong>
-        <a :href="`mailto:${SUPPORT_EMAIL}`" class="text-cyan-700 underline font-medium">{{
+        <a :href="`mailto:${SUPPORT_EMAIL}`" class="text-blue-600 underline font-medium">{{
           SUPPORT_EMAIL
         }}</a>
       </p>
@@ -111,7 +111,7 @@ const sections = computed<Section[]>(() => [
             :href="link.href"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-700 hover:text-cyan-800 transition-colors"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
           >
             {{ link.label }}
             <Mail v-if="link.icon === 'mail'" class="w-3.5 h-3.5" />

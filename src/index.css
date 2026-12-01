@@ -2,44 +2,43 @@
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --color-primary-50: #ecfeff;
-  --color-primary-100: #cffafe;
-  --color-primary-500: #06b6d4;
-  --color-primary-600: #0891b2;
-  --color-primary-700: #0e7490;
-  --color-vela-navy: #0b1220;
-  --color-vela-cyan: #22d3ee;
-  --color-vela-blue: #1a73e8;
+  --color-vela-blue: #2563EB;
+  --color-vela-cyan: #22D3EE;
+  --color-vela-navy: #0B1220;
+  --color-vela-bg: #F8F9FA;
+  --color-vela-line: #E2E8F0;
+  --color-vela-ink: #0F172A;
+  --color-vela-muted: #475569;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #f8fafc;
+  background-color: var(--color-vela-bg);
+  color: var(--color-vela-ink);
   overflow-x: hidden;
 }
 
-/* Solid surfaces (no glassmorphism, no gradients) */
-.nav-bar {
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+/* Reveal on scroll: one keyframe, applied by an IntersectionObserver in Home. */
+.reveal {
+  opacity: 0;
+  transform: translateY(8px);
 }
 
-.surface {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+.reveal.is-in {
+  animation: vela-reveal 0.3s ease-out forwards;
 }
 
-@keyframes vela-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
+@keyframes vela-reveal {
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-.animate-fade-up {
-  animation: vela-fade-up 0.2s ease-out;
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }

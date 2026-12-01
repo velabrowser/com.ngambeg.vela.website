@@ -8,7 +8,7 @@
         @click="mobileMenuOpen = false"
       >
         <div
-          class="relative w-10 h-10 rounded-xl overflow-hidden shadow-sm border border-cyan-500/20 group-hover:scale-105 transition-transform duration-200 bg-vela-navy"
+          class="relative w-10 h-10 rounded-xl overflow-hidden shadow-sm border border-blue-500/20 group-hover:scale-105 transition-transform duration-200 bg-vela-navy"
         >
           <img src="/vela_logo.png" alt="Vela Browser" class="w-full h-full object-cover" />
         </div>
@@ -18,7 +18,7 @@
           >
             {{ t('brand.name') }}
           </span>
-          <span class="text-[11px] text-cyan-600 font-semibold tracking-wide uppercase">
+          <span class="text-[11px] text-blue-500 font-semibold tracking-wide uppercase">
             {{ t('brand.tagline') }}
           </span>
         </div>
@@ -32,14 +32,14 @@
           :to="item.path"
           :class="`text-sm font-semibold transition-colors cursor-pointer relative py-1 ${
             route.path === item.path
-              ? 'text-cyan-700 font-bold'
-              : 'text-slate-600 hover:text-cyan-600'
+              ? 'text-blue-600 font-bold'
+              : 'text-slate-600 hover:text-blue-500'
           }`"
         >
           {{ item.label }}
           <span
             v-if="route.path === item.path"
-            class="absolute bottom-0 left-0 right-0 h-0.5 bg-cyan-600 rounded-full"
+            class="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 rounded-full"
           />
         </RouterLink>
 
@@ -52,7 +52,7 @@
             :aria-pressed="lang === code"
             class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide transition-colors cursor-pointer"
             :class="
-              lang === code ? 'bg-cyan-600 text-white' : 'text-slate-500 hover:text-slate-900'
+              lang === code ? 'bg-blue-600 text-white' : 'text-slate-500 hover:text-slate-900'
             "
           >
             {{ code }}
@@ -63,7 +63,7 @@
           :href="PLAY_STORE_URL"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-cyan-600 hover:bg-cyan-700 transition-colors"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors"
         >
           <span>{{ t('nav.getApp') }}</span>
           <ArrowUpRight class="w-3.5 h-3.5" />
@@ -77,7 +77,7 @@
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700"
           aria-label="Toggle language"
         >
-          <Languages class="w-4 h-4 text-cyan-600" />
+          <Languages class="w-4 h-4 text-blue-500" />
           {{ lang.toUpperCase() }}
         </button>
         <button
@@ -103,13 +103,13 @@
           :to="item.path"
           :class="`flex items-center justify-between px-4 py-3 rounded-xl text-left font-semibold text-sm transition-colors ${
             route.path === item.path
-              ? 'bg-cyan-50 text-cyan-700'
+              ? 'bg-blue-50 text-blue-600'
               : 'text-slate-700 hover:bg-slate-50'
           }`"
           @click="mobileMenuOpen = false"
         >
           <span>{{ item.label }}</span>
-          <span v-if="route.path === item.path" class="w-2 h-2 rounded-full bg-cyan-600" />
+          <span v-if="route.path === item.path" class="w-2 h-2 rounded-full bg-blue-600" />
         </RouterLink>
 
         <div class="pt-3 mt-2 border-t border-slate-100">
@@ -117,7 +117,7 @@
             :href="PLAY_STORE_URL"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white bg-cyan-600 hover:bg-cyan-700 transition-colors"
+            class="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors"
           >
             <span>{{ t('gp.googlePlay') }}</span>
             <ArrowUpRight class="w-4 h-4" />
@@ -141,8 +141,8 @@ const mobileMenuOpen = ref(false)
 const langCodes: Lang[] = ['en', 'id']
 
 const navItems = computed(() => [
-  { label: t('nav.home'), path: '/' },
+  { label: t('nav.features'), path: '/#features' },
   { label: t('nav.privacy'), path: '/p/privacy-policy' },
-  { label: t('nav.terms'), path: '/p/terms-of-service' },
+  { label: t('nav.faq'), path: '/#faq' },
 ])
 </script>

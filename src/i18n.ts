@@ -116,6 +116,89 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.extra.media': 'Media and playback',
     'home.extra.languages': '11 languages',
 
+    'home.shots.title': 'Screenshots',
+    'home.shots.sub': 'Swipe through the app, light theme.',
+
+    'nav.features': 'Features',
+    'nav.faq': 'FAQ',
+    'nav.download': 'Download',
+
+    'home.facts.1': 'No account',
+    'home.facts.2': 'No ad SDK',
+    'home.facts.3': 'No analytics',
+    'home.facts.4': 'Android 8.0+',
+
+    'home.rows.title': 'Protection, built in',
+    'home.rows.sub': 'These ship with the install. Nothing to enable.',
+    'home.row.blocking.title': 'Ads and trackers never load',
+    'home.row.blocking.body':
+      'uBlock Origin ships inside the app and is active on first launch. Filter lists update on their own.',
+    'home.row.dns.title': 'Encrypted DNS',
+    'home.row.dns.body':
+      'Domain lookups go out over DNS-over-HTTPS to Cloudflare, Google, AdGuard, Quad9, or your own endpoint.',
+    'home.row.private.title': 'Private tabs',
+    'home.row.private.body':
+      'Each private tab gets its own session. Close it and its cookies and history are gone. HTTPS-only is one toggle.',
+
+    'home.more.title': 'Everything else it does',
+    'home.more.sub': 'All of it included, all of it local.',
+    'home.more.quickaccess.title': 'Quick-access home',
+    'home.more.quickaccess.body': 'Top sites and AI, news, shopping, finance, learning categories.',
+    'home.more.reader.title': 'Reader mode',
+    'home.more.reader.body': 'Clean text, adjustable size, day and night themes.',
+    'home.more.translate.title': 'Page translation',
+    'home.more.translate.body': 'On-device models, per language and per site.',
+    'home.more.autofill.title': 'Autofill',
+    'home.more.autofill.body': 'Logins, addresses, and payment methods stay on the device.',
+    'home.more.downloads.title': 'Download manager',
+    'home.more.downloads.body': 'Chunked, live progress, pause and cancel.',
+    'home.more.torrents.title': 'Torrents',
+    'home.more.torrents.body': 'Magnet and .torrent, behind a consent screen.',
+    'home.more.addons.title': 'Add-ons',
+    'home.more.addons.body': 'Public catalog or your own trusted .xpi.',
+    'home.more.qr.title': 'QR scanner',
+    'home.more.qr.body': 'Point the camera, the link opens.',
+    'home.more.theme.title': 'Themes and languages',
+    'home.more.theme.body': 'Light and dark, eleven interface languages.',
+    'home.more.media.title': 'Media center',
+    'home.more.media.body': 'Picture-in-picture and background audio.',
+    'home.more.misc.title': 'And the rest',
+    'home.more.misc.body':
+      'History, bookmarks, find in page, site controls, backup and restore, search engines.',
+
+    'home.compare.title': 'Vela, next to the browser you use now',
+    'home.compare.us': 'Vela',
+    'home.compare.them': 'Default browsers',
+    'home.compare.r1.us': 'Ads blocked before they load',
+    'home.compare.r1.them': 'Ads rendered, some blocked by extensions',
+    'home.compare.r2.us': 'DNS encrypted by default once enabled',
+    'home.compare.r2.them': 'Plain-text DNS to your provider',
+    'home.compare.r3.us': 'No account, no profile',
+    'home.compare.r3.them': 'Signed in, synced, profiled',
+    'home.compare.r4.us': 'No analytics, no ad SDK',
+    'home.compare.r4.them': 'Varies, rarely disclosed',
+
+    'home.steps.title': 'Switching takes a minute',
+    'home.steps.1.title': 'Install from Google Play',
+    'home.steps.1.body': 'Free, about 20 MB, Android 8.0 or later.',
+    'home.steps.2.title': 'Bring your bookmarks',
+    'home.steps.2.body': 'Import bookmarks from your old browser, or export from Vela anytime.',
+    'home.steps.3.title': 'Check the defaults',
+    'home.steps.3.body': 'Blocking and private tabs are already on. Secure DNS asks once, then stays.',
+
+    'home.faq.title': 'Questions people ask',
+    'home.faq.1.q': 'Is Vela free?',
+    'home.faq.1.a': 'Yes. No purchase, no subscription, no ads inside the app.',
+    'home.faq.2.q': 'Does Vela record the sites I visit?',
+    'home.faq.2.a':
+      'No. History, tabs, and downloads stay in app-private storage on your device. We receive none of it.',
+    'home.faq.3.q': 'Why do torrents need a consent screen?',
+    'home.faq.3.a':
+      'Torrent transfers use bandwidth and have legal weight. Vela starts none on its own and ships no search or index. You add the link, you accept the disclaimer, then it runs.',
+    'home.faq.4.q': 'What does the in-browser proxy do?',
+    'home.faq.4.a':
+      'It routes browser traffic through an HTTP, HTTPS, SOCKS4, or SOCKS5 proxy you configure. It never touches device-wide network settings and never disconnects a VPN app.',
+
     'home.cta.title': 'Free on Android',
     'home.cta.body':
       'Vela runs on Android 8.0 and later. Content blocking, encrypted DNS, and private tabs work from the first launch.',
@@ -313,6 +396,89 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.extra.sitecontrols': 'Kontrol situs',
     'home.extra.media': 'Media dan pemutaran',
     'home.extra.languages': '11 bahasa',
+
+    'home.shots.title': 'Tangkapan layar',
+    'home.shots.sub': 'Geser untuk melihat aplikasi, tema terang.',
+
+    'nav.features': 'Fitur',
+    'nav.faq': 'FAQ',
+    'nav.download': 'Unduh',
+
+    'home.facts.1': 'Tanpa akun',
+    'home.facts.2': 'Tanpa SDK iklan',
+    'home.facts.3': 'Tanpa analitik',
+    'home.facts.4': 'Android 8.0+',
+
+    'home.rows.title': 'Perlindungan, sudah di dalam',
+    'home.rows.sub': 'Semua ini ada sejak aplikasi dipasang. Tidak perlu diaktifkan.',
+    'home.row.blocking.title': 'Iklan dan pelacak tidak pernah dimuat',
+    'home.row.blocking.body':
+      'uBlock Origin sudah ada di aplikasi dan aktif sejak pertama dibuka. Daftar filter memperbarui dirinya sendiri.',
+    'home.row.dns.title': 'DNS terenkripsi',
+    'home.row.dns.body':
+      'Pencarian domain dikirim lewat DNS-over-HTTPS ke Cloudflare, Google, AdGuard, Quad9, atau endpoint milikmu.',
+    'home.row.private.title': 'Tab privat',
+    'home.row.private.body':
+      'Setiap tab privat punya sesi sendiri. Tutup tabnya, cookie dan riwayat ikut hilang. HTTPS-only tinggal satu tombol.',
+
+    'home.more.title': 'Yang lainnya',
+    'home.more.sub': 'Semua termasuk, semuanya lokal.',
+    'home.more.quickaccess.title': 'Beranda akses cepat',
+    'home.more.quickaccess.body': 'Situs teratas plus kategori AI, berita, belanja, keuangan, belajar.',
+    'home.more.reader.title': 'Mode baca',
+    'home.more.reader.body': 'Teks bersih, ukuran bisa diatur, tema siang dan malam.',
+    'home.more.translate.title': 'Terjemahan halaman',
+    'home.more.translate.body': 'Model di perangkat, diatur per bahasa dan per situs.',
+    'home.more.autofill.title': 'Isi otomatis',
+    'home.more.autofill.body': 'Login, alamat, dan kartu pembayaran tetap di perangkat.',
+    'home.more.downloads.title': 'Pengelola unduhan',
+    'home.more.downloads.body': 'Terpotong, progres langsung, jeda dan batal.',
+    'home.more.torrents.title': 'Torrent',
+    'home.more.torrents.body': 'Magnet dan .torrent, di balik layar persetujuan.',
+    'home.more.addons.title': 'Add-on',
+    'home.more.addons.body': 'Katalog publik atau file .xpi milikmu sendiri.',
+    'home.more.qr.title': 'Pemindai QR',
+    'home.more.qr.body': 'Arahkan kamera, tautannya terbuka.',
+    'home.more.theme.title': 'Tema dan bahasa',
+    'home.more.theme.body': 'Terang dan gelap, sebelas bahasa antarmuka.',
+    'home.more.media.title': 'Pusat media',
+    'home.more.media.body': 'Picture-in-picture dan audio latar.',
+    'home.more.misc.title': 'Dan sisanya',
+    'home.more.misc.body':
+      'Riwayat, markah, cari di halaman, kontrol situs, cadangkan dan pulihkan, mesin pencari.',
+
+    'home.compare.title': 'Vela, di samping browser yang kamu pakai sekarang',
+    'home.compare.us': 'Vela',
+    'home.compare.them': 'Browser bawaan',
+    'home.compare.r1.us': 'Iklan diblokir sebelum dimuat',
+    'home.compare.r1.them': 'Iklan tampil, sebagian diblokir ekstensi',
+    'home.compare.r2.us': 'DNS terenkripsi begitu diaktifkan',
+    'home.compare.r2.them': 'DNS polos ke penyedia jaringan',
+    'home.compare.r3.us': 'Tanpa akun, tanpa profil',
+    'home.compare.r3.them': 'Login, sinkron, diprofilkan',
+    'home.compare.r4.us': 'Tanpa analitik, tanpa SDK iklan',
+    'home.compare.r4.them': 'Bervariasi, jarang dijelaskan',
+
+    'home.steps.title': 'Pindah browser cukup semenit',
+    'home.steps.1.title': 'Pasang dari Google Play',
+    'home.steps.1.body': 'Gratis, sekitar 20 MB, Android 8.0 ke atas.',
+    'home.steps.2.title': 'Pindahkan markahmu',
+    'home.steps.2.body': 'Impor markah dari browser lama, atau ekspor dari Vela kapan saja.',
+    'home.steps.3.title': 'Cek pengaturan awal',
+    'home.steps.3.body': 'Pemblokiran dan tab privat sudah aktif. DNS aman menanyakan sekali, lalu tetap.',
+
+    'home.faq.title': 'Pertanyaan yang sering muncul',
+    'home.faq.1.q': 'Apakah Vela gratis?',
+    'home.faq.1.a': 'Ya. Tanpa pembelian, tanpa langganan, tanpa iklan di dalam aplikasi.',
+    'home.faq.2.q': 'Apakah Vela mencatat situs yang saya buka?',
+    'home.faq.2.a':
+      'Tidak. Riwayat, tab, dan unduhan tersimpan di penyimpanan privat aplikasi di perangkatmu. Kami tidak menerimanya.',
+    'home.faq.3.q': 'Kenapa torrent butuh layar persetujuan?',
+    'home.faq.3.a':
+      'Transfer torrent memakai kuota dan berat hukumnya. Vela tidak memulai apa pun sendiri dan tidak menyediakan pencarian atau indeks. Kamu menambahkan tautannya, menyetujui penafian, baru berjalan.',
+    'home.faq.4.q': 'Apa yang dilakukan proxy dalam browser?',
+    'home.faq.4.a':
+      'Ia mengarahkan lalu lintas browser melalui proxy HTTP, HTTPS, SOCKS4, atau SOCKS5 yang kamu atur. Tidak mengubah pengaturan jaringan perangkat dan tidak memutus aplikasi VPN.',
 
     'home.cta.title': 'Gratis di Android',
     'home.cta.body':

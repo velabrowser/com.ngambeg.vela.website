@@ -23,26 +23,26 @@
         <div
           class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium text-slate-600"
         >
-          <RouterLink to="/" class="hover:text-cyan-600 transition-colors cursor-pointer">
+          <RouterLink to="/" class="hover:text-blue-500 transition-colors cursor-pointer">
             {{ t('footer.home') }}
           </RouterLink>
           <a
             :href="PLAY_STORE_URL"
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-cyan-600 transition-colors"
+            class="hover:text-blue-500 transition-colors"
           >
             {{ t('footer.play') }}
           </a>
           <RouterLink
             to="/p/privacy-policy"
-            class="hover:text-cyan-600 transition-colors cursor-pointer"
+            class="hover:text-blue-500 transition-colors cursor-pointer"
           >
             {{ t('nav.privacy') }}
           </RouterLink>
           <RouterLink
             to="/p/terms-of-service"
-            class="hover:text-cyan-600 transition-colors cursor-pointer"
+            class="hover:text-blue-500 transition-colors cursor-pointer"
           >
             {{ t('nav.terms') }}
           </RouterLink>
@@ -50,11 +50,11 @@
             :href="DEVELOPER_URL"
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-cyan-600 transition-colors"
+            class="hover:text-blue-500 transition-colors"
           >
             {{ t('footer.website') }}
           </a>
-          <a :href="`mailto:${SUPPORT_EMAIL}`" class="hover:text-cyan-600 transition-colors">
+          <a :href="`mailto:${SUPPORT_EMAIL}`" class="hover:text-blue-500 transition-colors">
             {{ SUPPORT_EMAIL }}
           </a>
         </div>
