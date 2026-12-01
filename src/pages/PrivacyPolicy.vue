@@ -79,7 +79,7 @@ const sections = computed<Section[]>(() => [
       {{ t('privacy.title') }}
     </h1>
 
-    <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 mb-8">
+    <div class="rounded-2xl bg-white shadow-soft p-4 sm:p-5 mb-8">
       <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
         <strong class="text-slate-900">{{ t('legal.application') }}:</strong> {{ APP_NAME }} &bull;
         <strong class="text-slate-900">{{ t('legal.package') }}:</strong> {{ PACKAGE_NAME }} &bull;

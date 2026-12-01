@@ -2,7 +2,7 @@
   <header class="fixed top-4 sm:top-6 inset-x-0 z-50 px-3 sm:px-6">
     <!-- Floating pill, Dia style: white, blurred, hairline border, soft shadow. -->
     <div
-      class="mx-auto max-w-3xl h-14 rounded-full bg-white/90 backdrop-blur-xl border border-black/8 shadow-soft flex items-center justify-between gap-3 pl-2.5 pr-2"
+      class="mx-auto max-w-3xl h-14 rounded-full bg-white/85 backdrop-blur-xl shadow-soft flex items-center justify-between gap-3 pl-2.5 pr-2"
     >
       <RouterLink
         to="/"
@@ -28,7 +28,7 @@
       </nav>
 
       <div class="flex items-center gap-1.5">
-        <div class="hidden sm:flex items-center rounded-full border border-black/8 p-0.5">
+        <div class="hidden sm:flex items-center rounded-full bg-slate-900/[0.05] p-0.5">
           <button
             v-for="code in langCodes"
             :key="code"
@@ -53,7 +53,7 @@
 
         <button
           @click="toggle()"
-          class="sm:hidden inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-black/8 text-xs font-bold text-slate-700 cursor-pointer"
+          class="sm:hidden inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-slate-900/[0.05] text-xs font-bold text-slate-700 cursor-pointer"
           aria-label="Toggle language"
         >
           <Languages class="w-4 h-4 text-blue-600" />
@@ -74,7 +74,7 @@
     <!-- Mobile drawer: a second pill under the first. -->
     <div
       v-if="mobileMenuOpen"
-      class="md:hidden mx-auto max-w-3xl mt-2 rounded-3xl bg-white/95 backdrop-blur-xl border border-black/8 shadow-soft p-2 animate-fade-up"
+      class="md:hidden mx-auto max-w-3xl mt-2 rounded-3xl bg-white/90 backdrop-blur-xl shadow-soft p-2 animate-fade-up"
     >
       <RouterLink
         v-for="item in navItems"
@@ -87,7 +87,7 @@
         <span>{{ item.label }}</span>
         <ArrowUpRight v-if="isActive(item)" class="w-4 h-4 text-blue-600" />
       </RouterLink>
-      <div class="pt-2 mt-1 border-t border-black/5">
+      <div class="mt-2">
         <a
           :href="PLAY_STORE_URL"
           target="_blank"

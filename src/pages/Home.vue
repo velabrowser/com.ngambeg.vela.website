@@ -181,7 +181,7 @@ onBeforeUnmount(() => {
   <div>
     <!-- 1. Hero: full-bleed brand wash, white type, screenshot card crossing the edge -->
     <section
-      class="relative overflow-hidden pt-32 sm:pt-40 bg-[linear-gradient(135deg,#2563EB_0%,#1d8fe0_55%,#22D3EE_100%)] text-white"
+      class="relative overflow-hidden min-h-screen pt-32 sm:pt-40 bg-[linear-gradient(135deg,#2563EB_0%,#1d8fe0_55%,#22D3EE_100%)] text-white"
     >
       <div
         aria-hidden="true"
@@ -190,7 +190,7 @@ onBeforeUnmount(() => {
 
       <div class="relative max-w-4xl mx-auto px-6 text-center">
         <span
-          class="inline-flex items-center gap-2 h-8 px-3.5 rounded-full bg-white/15 border border-white/25 text-xs font-semibold tracking-wide backdrop-blur"
+          class="inline-flex items-center gap-2 h-8 px-3.5 rounded-full bg-white/15 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3)] text-xs font-semibold tracking-wide backdrop-blur"
         >
           <img src="/vela_logo.png" alt="" class="w-4 h-4 rounded" />
           {{ t('home.hero.eyebrow') }}
@@ -273,7 +273,7 @@ onBeforeUnmount(() => {
               >
                 <span
                   class="absolute left-0 top-[16%] bottom-[16%] w-[3px] rounded-full transition-all duration-300"
-                  :class="activeRow === i ? 'bg-slate-900' : 'bg-slate-900/10'"
+                  :class="activeRow === i ? 'bg-brand-gradient' : 'bg-slate-900/10'"
                 />
                 <span class="mono-label block mb-2 transition-colors" :class="activeRow === i ? 'text-slate-900' : 'text-slate-400'">
                   0{{ i + 1 }}
@@ -327,7 +327,7 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 3. Bento: label pill, one line of copy, illustration fading into the edge -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-32 sm:mt-44">
+    <section class="section max-w-6xl mx-auto px-4 sm:px-6">
       <h2 class="sr-only">{{ t('home.more.title') }}</h2>
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
         <div
@@ -362,7 +362,7 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 4. Screenshot rail -->
-    <section class="mt-32 sm:mt-44">
+    <section class="section">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 mb-8 text-center">
         <h2 class="font-display font-semibold text-3xl sm:text-4xl tracking-tight text-balance">{{ t('home.shots.title') }}</h2>
         <p class="mt-3 text-slate-500 text-sm sm:text-base">{{ t('home.shots.sub') }}</p>
@@ -396,19 +396,19 @@ onBeforeUnmount(() => {
       <!-- Scroll progress: 25% thumb travelling the remaining 75%. -->
       <div aria-hidden="true" class="relative mx-auto mt-1 h-1 w-24 rounded-full bg-slate-900/10">
         <div
-          class="absolute left-0 top-0 h-full w-1/4 rounded-full bg-slate-900 transition-transform duration-150 ease-out"
+          class="absolute left-0 top-0 h-full w-1/4 rounded-full bg-brand-gradient transition-transform duration-150 ease-out"
           :style="{ transform: `translateX(${railProgress * 300}%)` }"
         />
       </div>
     </section>
 
     <!-- 5. Comparison -->
-    <section class="max-w-4xl mx-auto px-4 sm:px-6 mt-32 sm:mt-44">
-      <h2 class="reveal font-display font-semibold text-3xl sm:text-4xl leading-tight tracking-tight text-balance text-center max-w-2xl mx-auto mb-12">
+    <section class="section max-w-4xl mx-auto px-4 sm:px-6">
+      <h2 class="reveal font-display font-semibold text-3xl sm:text-4xl leading-tight tracking-tight text-balance text-center max-w-2xl mx-auto mb-10 sm:mb-14">
         {{ t('home.compare.title') }}
       </h2>
       <div class="reveal overflow-x-auto">
-        <table class="w-full text-sm sm:text-base min-w-[560px]">
+        <table class="w-full text-sm sm:text-base min-w-[560px] border-separate border-spacing-y-2">
           <thead>
             <tr class="text-left">
               <th class="py-3 pr-4 font-display font-semibold text-blue-600 w-[55%]">{{ t('home.compare.us') }}</th>
@@ -416,14 +416,14 @@ onBeforeUnmount(() => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(row, i) in compare" :key="i" class="border-t border-slate-200">
-              <td class="py-4 pr-4">
+            <tr v-for="(row, i) in compare" :key="i">
+              <td class="py-4 pr-4 pl-5 rounded-l-2xl bg-slate-900/[0.035]">
                 <span class="inline-flex items-start gap-3">
                   <Check class="w-4 h-4 text-blue-600 mt-1 shrink-0" />
                   {{ row.us }}
                 </span>
               </td>
-              <td class="py-4 text-slate-500">
+              <td class="py-4 pr-5 rounded-r-2xl bg-slate-900/[0.035] text-slate-500">
                 <span class="inline-flex items-start gap-3">
                   <X class="w-4 h-4 mt-1 shrink-0 text-slate-300" />
                   {{ row.them }}
@@ -436,22 +436,26 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 6. Steps -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-32 sm:mt-44">
+    <section class="section max-w-6xl mx-auto px-4 sm:px-6">
       <h2 class="reveal font-display font-semibold text-3xl sm:text-4xl leading-tight tracking-tight text-balance text-center max-w-xl mx-auto mb-12 sm:mb-16">
         {{ t('home.steps.title') }}
       </h2>
-      <ol class="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8">
-        <li v-for="(step, i) in steps" :key="i" class="reveal">
-          <span class="mono-label text-slate-500 block mb-4">0{{ i + 1 }}</span>
-          <h3 class="font-display font-medium text-xl tracking-tight mb-2">{{ step.title }}</h3>
-          <p class="text-slate-500 text-sm leading-relaxed">{{ step.body }}</p>
+      <ol class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <li v-for="(step, i) in steps" :key="i" class="reveal card p-8 sm:p-10">
+          <span
+            class="inline-flex w-12 h-12 rounded-full bg-brand-gradient text-white font-display font-semibold items-center justify-center mb-6 shadow-lg shadow-blue-500/25"
+          >
+            0{{ i + 1 }}
+          </span>
+          <h3 class="font-display font-medium text-2xl tracking-tight mb-3">{{ step.title }}</h3>
+          <p class="text-slate-500 leading-relaxed">{{ step.body }}</p>
         </li>
       </ol>
     </section>
 
     <!-- 7. Network note + FAQ -->
-    <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 mt-32 sm:mt-44">
-      <div class="reveal text-center mb-16">
+    <section id="faq" class="section max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="reveal text-center mb-12 sm:mb-16">
         <h2 class="font-display font-semibold text-2xl sm:text-3xl leading-tight tracking-tight text-balance mb-4">
           {{ t('home.network.title') }}
         </h2>
@@ -460,10 +464,15 @@ onBeforeUnmount(() => {
       </div>
 
       <h2 class="sr-only">{{ t('home.faq.title') }}</h2>
-      <div class="reveal divide-y divide-slate-200 border-y border-slate-200">
-        <div v-for="(faq, i) in faqs" :key="i">
+      <div class="reveal space-y-2">
+        <div
+          v-for="(faq, i) in faqs"
+          :key="i"
+          class="rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_24px_-12px_rgba(0,0,0,0.12)] transition-shadow duration-300"
+          :class="openFaq === i ? 'shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_40px_-14px_rgba(0,0,0,0.22)]' : ''"
+        >
           <button
-            class="w-full flex items-center justify-between gap-6 py-5 text-left font-display font-medium text-base sm:text-lg tracking-tight cursor-pointer"
+            class="w-full flex items-center justify-between gap-6 px-6 py-5 text-left font-display font-medium text-base sm:text-lg tracking-tight cursor-pointer"
             :aria-expanded="openFaq === i"
             @click="toggleFaq(i)"
           >
@@ -475,7 +484,7 @@ onBeforeUnmount(() => {
           </button>
           <div class="grid transition-all duration-300" :class="openFaq === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'">
             <div class="min-h-0 overflow-hidden">
-              <p class="pb-5 text-slate-500 text-sm leading-relaxed max-w-[60ch]">{{ faq.a }}</p>
+              <p class="px-6 pb-5 text-slate-500 text-sm leading-relaxed max-w-[60ch]">{{ faq.a }}</p>
             </div>
           </div>
         </div>
@@ -483,13 +492,14 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 8. CTA: brand wash again, closing the page the way it opened -->
-    <section class="mt-32 sm:mt-44">
-      <div class="relative overflow-hidden bg-[linear-gradient(135deg,#2563EB_0%,#1d8fe0_55%,#22D3EE_100%)] text-white">
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_100%,rgba(255,255,255,0.18),transparent_70%)]"
-        />
-        <div class="relative max-w-3xl mx-auto px-6 py-24 sm:py-32 text-center">
+    <section
+      class="section relative overflow-hidden bg-[linear-gradient(135deg,#2563EB_0%,#1d8fe0_55%,#22D3EE_100%)] text-white"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_100%,rgba(255,255,255,0.18),transparent_70%)]"
+      />
+      <div class="relative max-w-3xl mx-auto px-6 text-center">
           <h2 class="reveal font-display font-semibold text-3xl sm:text-5xl leading-[1.08] tracking-tight text-balance">
             {{ t('home.cta.title') }}
           </h2>
@@ -499,7 +509,6 @@ onBeforeUnmount(() => {
           <div class="mt-9 flex justify-center">
             <GooglePlayButton light />
           </div>
-        </div>
       </div>
     </section>
   </div>

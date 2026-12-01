@@ -24,10 +24,38 @@ body {
   letter-spacing: -0.02em;
 }
 
+.bg-brand-gradient {
+  background-image: linear-gradient(135deg, #2563eb, #22d3ee);
+}
+
+/* Soft surface: gradient wash + shadow, no border. Lifts on hover. */
 .card {
-  background: #ffffff;
-  border: 1px solid var(--color-vela-line);
+  background: radial-gradient(120% 90% at 20% 0%, #eff6ff 0%, #ffffff 55%, #ecfeff 100%);
   border-radius: 24px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 12px 28px -12px rgba(0, 0, 0, 0.1),
+    0 28px 56px -28px rgba(0, 0, 0, 0.14);
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 18px 40px -10px rgba(0, 0, 0, 0.28);
+}
+
+/* Every section is at least one viewport tall, content vertically centered. */
+.section {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 5rem;
 }
 
 /* Layered, very soft shadow used on every floating surface (nav pill, panels, cards). */
@@ -52,7 +80,7 @@ body {
 
 /* Device frame around a store screenshot. */
 .phone {
-  background: #0b1220;
+  background: linear-gradient(160deg, #1e293b, #0b1220);
   padding: 7px;
   border-radius: 38px;
   box-shadow:
@@ -101,5 +129,10 @@ body {
     opacity: 1;
     transform: none;
     animation: none;
+  }
+  .card,
+  .card:hover {
+    transition: none;
+    transform: none;
   }
 }
