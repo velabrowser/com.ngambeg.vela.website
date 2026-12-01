@@ -1,5 +1,5 @@
 <template>
-  <header class="sticky top-0 z-50 nav-bar">
+  <header class="sticky top-0 z-50 nav-blur">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between gap-4">
       <!-- Brand Logo & Title -->
       <RouterLink
@@ -14,7 +14,7 @@
         </div>
         <div class="flex flex-col">
           <span
-            class="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight leading-tight"
+            class="font-display font-extrabold text-base sm:text-lg text-slate-900 tracking-tight leading-tight"
           >
             {{ t('brand.name') }}
           </span>
@@ -63,7 +63,7 @@
           :href="PLAY_STORE_URL"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-brand-gradient hover:brightness-110 transition-all"
         >
           <span>{{ t('nav.getApp') }}</span>
           <ArrowUpRight class="w-3.5 h-3.5" />
@@ -117,7 +117,7 @@
             :href="PLAY_STORE_URL"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+            class="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white bg-brand-gradient hover:brightness-110 transition-all"
           >
             <span>{{ t('gp.googlePlay') }}</span>
             <ArrowUpRight class="w-4 h-4" />

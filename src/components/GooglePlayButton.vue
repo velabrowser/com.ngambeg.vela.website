@@ -3,12 +3,7 @@
     :href="PLAY_STORE_URL"
     target="_blank"
     rel="noopener noreferrer"
-    :class="`inline-flex items-center gap-3 px-5 py-3 rounded-2xl transition-all duration-200 active:scale-95 select-none ${
-      isDark
-        ? 'bg-slate-900 hover:bg-slate-950 text-white shadow-lg shadow-slate-900/20 border border-slate-800'
-        : 'bg-white hover:bg-slate-50 text-slate-900 shadow-md shadow-slate-200/50 border border-slate-200'
-    } ${className}`"
-  >
+    :class="`inline-flex items-center gap-3 px-5 py-3 rounded-2xl transition-all duration-200 active:scale-95 select-none text-white bg-brand-gradient hover:brightness-110 shadow-lg shadow-blue-500/25 ${className}`"  >
     <div class="w-6 h-6 flex items-center justify-center shrink-0">
       <svg
         width="24"
@@ -47,21 +42,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useI18n, PLAY_STORE_URL } from '../i18n'
 
+defineProps<{ className?: string }>()
+
 const { t } = useI18n()
-
-const props = withDefaults(
-  defineProps<{
-    variant?: 'dark' | 'light'
-    className?: string
-  }>(),
-  {
-    variant: 'dark',
-    className: '',
-  },
-)
-
-const isDark = computed(() => props.variant === 'dark')
 </script>

@@ -99,8 +99,9 @@ onMounted(() => {
 <template>
   <div>
     <!-- 1. Hero -->
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-10 text-center">
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-5">
+    <section class="hero-glow pt-16 sm:pt-24 pb-10 text-center">
+     <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold leading-[1.08] mb-5 text-gradient">
         {{ t('home.hero.title') }}
       </h1>
       <p class="text-base sm:text-lg text-vela-muted max-w-2xl mx-auto mb-8 leading-relaxed">
@@ -110,7 +111,7 @@ onMounted(() => {
         <GooglePlayButton />
       </div>
 
-      <div class="reveal rounded-2xl border border-vela-line bg-white p-2 sm:p-3 shadow-sm mt-10">
+      <div class="reveal gradient-border rounded-3xl border border-vela-line bg-white p-2 sm:p-3 shadow-xl shadow-slate-200/70 mt-10">
         <img
           src="/screenshots/01-home.webp"
           :alt="t('home.shots.title')"
@@ -127,12 +128,13 @@ onMounted(() => {
           {{ t(`home.facts.${n}`) }}
         </li>
       </ul>
+     </div>
     </section>
 
     <!-- 2. Three feature rows: illustration alternating with text -->
     <section id="features" class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
       <div class="max-w-xl mb-12">
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">{{ t('home.rows.title') }}</h2>
+        <h2 class="text-2xl sm:text-3xl font-display font-extrabold mb-2">{{ t('home.rows.title') }}</h2>
         <p class="text-vela-muted text-sm sm:text-base">{{ t('home.rows.sub') }}</p>
       </div>
 
@@ -162,14 +164,14 @@ onMounted(() => {
     <!-- 3. Everything else: icon grid, no card borders -->
     <section class="max-w-5xl mx-auto px-4 sm:px-6 py-16 border-t border-vela-line">
       <div class="max-w-xl mb-10">
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">{{ t('home.more.title') }}</h2>
+        <h2 class="text-2xl sm:text-3xl font-display font-extrabold mb-2">{{ t('home.more.title') }}</h2>
         <p class="text-vela-muted text-sm sm:text-base">{{ t('home.more.sub') }}</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
         <div v-for="item in more" :key="item.title" class="reveal flex gap-4">
           <span
-            class="w-11 h-11 shrink-0 rounded-xl bg-white border border-vela-line text-vela-blue flex items-center justify-center"
+            class="w-11 h-11 shrink-0 rounded-xl bg-white border border-vela-line text-vela-blue flex items-center justify-center transition-colors hover:border-vela-cyan"
           >
             <component :is="item.icon" class="w-5 h-5" />
           </span>
@@ -184,7 +186,7 @@ onMounted(() => {
     <!-- 4. Screenshot rail -->
     <section class="py-16 border-t border-vela-line">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 mb-8">
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">{{ t('home.shots.title') }}</h2>
+        <h2 class="text-2xl sm:text-3xl font-display font-extrabold mb-2">{{ t('home.shots.title') }}</h2>
         <p class="text-vela-muted text-sm sm:text-base">{{ t('home.shots.sub') }}</p>
       </div>
       <div class="reveal overflow-x-auto snap-x snap-mandatory px-4 sm:px-6 pb-4">
@@ -206,7 +208,7 @@ onMounted(() => {
     <!-- 5. Comparison -->
     <section class="max-w-5xl mx-auto px-4 sm:px-6 py-16 border-t border-vela-line">
       <div class="reveal grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-8 items-center mb-10">
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">{{ t('home.compare.title') }}</h2>
+        <h2 class="text-2xl sm:text-3xl font-display font-extrabold">{{ t('home.compare.title') }}</h2>
         <img src="/illustrations/14-compare.svg" alt="" class="w-32 sm:w-40 justify-self-center sm:justify-self-end" width="240" height="240" loading="lazy" />
       </div>
 
@@ -240,11 +242,11 @@ onMounted(() => {
 
     <!-- 6. Switching steps -->
     <section class="max-w-5xl mx-auto px-4 sm:px-6 py-16 border-t border-vela-line">
-      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-10">{{ t('home.steps.title') }}</h2>
+      <h2 class="text-2xl sm:text-3xl font-display font-extrabold mb-10">{{ t('home.steps.title') }}</h2>
       <ol class="grid grid-cols-1 sm:grid-cols-3 gap-8">
         <li v-for="(step, i) in steps" :key="i" class="reveal">
           <span
-            class="inline-flex w-9 h-9 rounded-full bg-vela-blue text-white font-bold items-center justify-center mb-3"
+            class="inline-flex w-9 h-9 rounded-full bg-brand-gradient text-white font-bold items-center justify-center mb-3"
           >
             {{ i + 1 }}
           </span>
@@ -257,12 +259,12 @@ onMounted(() => {
     <!-- 7. Network privacy note + FAQ -->
     <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 py-16 border-t border-vela-line">
       <div class="reveal mb-14">
-        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-3">{{ t('home.network.title') }}</h2>
+        <h2 class="text-xl sm:text-2xl font-display font-extrabold mb-3">{{ t('home.network.title') }}</h2>
         <p class="text-vela-muted text-sm sm:text-base leading-relaxed">{{ t('home.network.body') }}</p>
         <p class="text-vela-muted text-sm sm:text-base leading-relaxed mt-3">{{ t('home.network.note') }}</p>
       </div>
 
-      <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-4">{{ t('home.faq.title') }}</h2>
+      <h2 class="text-xl sm:text-2xl font-display font-extrabold mb-4">{{ t('home.faq.title') }}</h2>
       <div class="reveal divide-y divide-vela-line border-y border-vela-line">
         <div v-for="(faq, i) in faqs" :key="i">
           <button
@@ -288,13 +290,13 @@ onMounted(() => {
 
     <!-- 8. CTA -->
     <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
-      <div class="reveal rounded-3xl bg-vela-navy text-white p-10 sm:p-16 text-center">
-        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">{{ t('home.cta.title') }}</h2>
+      <div class="reveal cta-panel rounded-3xl text-white p-10 sm:p-16 text-center shadow-2xl shadow-slate-300/60">
+        <h2 class="text-2xl sm:text-4xl font-display font-extrabold mb-3">{{ t('home.cta.title') }}</h2>
         <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-8 leading-relaxed">
           {{ t('home.cta.body') }}
         </p>
         <div class="flex justify-center">
-          <GooglePlayButton variant="light" />
+          <GooglePlayButton />
         </div>
       </div>
     </section>
