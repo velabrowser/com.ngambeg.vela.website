@@ -1,17 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
-import type { Component } from 'vue'
-import {
-  BookOpen,
-  Languages,
-  Keyboard,
-  QrCode,
-  Magnet,
-  LayoutGrid,
-  Check,
-  X,
-  Plus,
-} from 'lucide-vue-next'
+import { Check, X, Plus } from 'lucide-vue-next'
 import GooglePlayButton from '../components/GooglePlayButton.vue'
 import { useI18n } from '../i18n'
 
@@ -56,13 +45,13 @@ const bento = computed(() => [
   },
 ])
 
-const rest = computed<Array<{ icon: Component; title: string; body: string }>>(() => [
-  { icon: BookOpen, title: t('home.more.reader.title'), body: t('home.more.reader.body') },
-  { icon: Languages, title: t('home.more.translate.title'), body: t('home.more.translate.body') },
-  { icon: Magnet, title: t('home.more.torrents.title'), body: t('home.more.torrents.body') },
-  { icon: Keyboard, title: t('home.more.autofill.title'), body: t('home.more.autofill.body') },
-  { icon: QrCode, title: t('home.more.qr.title'), body: t('home.more.qr.body') },
-  { icon: LayoutGrid, title: t('home.more.misc.title'), body: t('home.more.misc.body') },
+const rest = computed(() => [
+  { ill: '/illustrations/06-reader.svg', title: t('home.more.reader.title'), body: t('home.more.reader.body') },
+  { ill: '/illustrations/07-translate.svg', title: t('home.more.translate.title'), body: t('home.more.translate.body') },
+  { ill: '/illustrations/10-torrent.svg', title: t('home.more.torrents.title'), body: t('home.more.torrents.body') },
+  { ill: '/illustrations/08-autofill.svg', title: t('home.more.autofill.title'), body: t('home.more.autofill.body') },
+  { ill: '/illustrations/12-qr.svg', title: t('home.more.qr.title'), body: t('home.more.qr.body') },
+  { ill: '/illustrations/01-hero.svg', title: t('home.more.misc.title'), body: t('home.more.misc.body') },
 ])
 
 const compare = computed(() => [
@@ -333,14 +322,20 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-6">
-        <div v-for="item in rest" :key="item.title" class="reveal flex gap-4">
-          <span class="w-10 h-10 shrink-0 rounded-full bg-slate-900/[0.06] text-slate-700 flex items-center justify-center">
-            <component :is="item.icon" class="w-4.5 h-4.5" />
-          </span>
-          <div>
-            <h3 class="font-semibold text-sm mb-0.5">{{ item.title }}</h3>
-            <p class="text-slate-500 text-sm leading-relaxed">{{ item.body }}</p>
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div
+          v-for="item in rest"
+          :key="item.title"
+          class="reveal card overflow-hidden flex flex-col min-h-[280px]"
+        >
+          <div class="p-6 sm:p-7 flex flex-col gap-3 shrink-0">
+            <span class="mono-label -ml-1 w-fit rounded-full bg-slate-900/[0.04] px-3 py-1 text-slate-600">
+              {{ item.title }}
+            </span>
+            <p class="text-sm leading-relaxed text-slate-500">{{ item.body }}</p>
+          </div>
+          <div class="mt-auto px-6 pt-2 fade-bottom">
+            <img :src="item.ill" alt="" class="mx-auto w-36 sm:w-44" width="240" height="240" loading="lazy" />
           </div>
         </div>
       </div>
