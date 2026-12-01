@@ -122,8 +122,15 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.shots.sub': 'Six screens, light theme.',
 
     'nav.features': 'Features',
-    'nav.faq': 'FAQ',
     'nav.download': 'Download',
+
+    'nav.apps': 'Apps',
+    'apps.wetonku.name': 'WetonKu',
+    'apps.wetonku.body': 'Javanese weton, primbon, and calendar, offline.',
+    'apps.pejuangcpns.name': 'Pejuang CPNS',
+    'apps.pejuangcpns.body': 'SKD practice for TWK, TIU, and TKP, with explanations.',
+    'apps.compound.name': 'Compound Interest Calculator',
+    'apps.compound.body': 'Compound and simple interest, goals, and saved simulations.',
 
     'home.facts.1': 'No account',
     'home.facts.2': 'No ad SDK',
@@ -411,8 +418,15 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.shots.sub': 'Enam layar, tema terang.',
 
     'nav.features': 'Fitur',
-    'nav.faq': 'FAQ',
     'nav.download': 'Unduh',
+
+    'nav.apps': 'Aplikasi',
+    'apps.wetonku.name': 'WetonKu',
+    'apps.wetonku.body': 'Weton, primbon, dan kalender Jawa, offline.',
+    'apps.pejuangcpns.name': 'Pejuang CPNS',
+    'apps.pejuangcpns.body': 'Latihan SKD TWK, TIU, dan TKP, dengan pembahasan.',
+    'apps.compound.name': 'Compound Interest Calculator',
+    'apps.compound.body': 'Bunga majemuk dan sederhana, target, serta simulasi tersimpan.',
 
     'home.facts.1': 'Tanpa akun',
     'home.facts.2': 'Tanpa SDK iklan',
