@@ -117,7 +117,7 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.extra.languages': '11 languages',
 
     'home.shots.title': 'Screenshots',
-    'home.shots.sub': 'Swipe through the app, light theme.',
+    'home.shots.sub': 'Six screens, light theme.',
 
     'nav.features': 'Features',
     'nav.faq': 'FAQ',
@@ -398,7 +398,7 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.extra.languages': '11 bahasa',
 
     'home.shots.title': 'Tangkapan layar',
-    'home.shots.sub': 'Geser untuk melihat aplikasi, tema terang.',
+    'home.shots.sub': 'Enam layar, tema terang.',
 
     'nav.features': 'Fitur',
     'nav.faq': 'FAQ',

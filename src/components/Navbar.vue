@@ -1,59 +1,41 @@
 <template>
-  <header class="sticky top-0 z-50 nav-blur">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between gap-4">
-      <!-- Brand Logo & Title -->
+  <header class="fixed top-4 sm:top-6 inset-x-0 z-50 px-3 sm:px-6">
+    <!-- Floating pill, Dia style: white, blurred, hairline border, soft shadow. -->
+    <div
+      class="mx-auto max-w-3xl h-14 rounded-full bg-white/90 backdrop-blur-xl border border-black/8 shadow-soft flex items-center justify-between gap-3 pl-2.5 pr-2"
+    >
       <RouterLink
         to="/"
-        class="flex items-center gap-3 text-left group cursor-pointer focus:outline-none shrink-0"
+        class="flex items-center gap-2.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full"
         @click="mobileMenuOpen = false"
       >
-        <div
-          class="relative w-10 h-10 rounded-xl overflow-hidden shadow-sm border border-blue-500/20 group-hover:scale-105 transition-transform duration-200 bg-vela-navy"
-        >
-          <img src="/vela_logo.png" alt="Vela Browser" class="w-full h-full object-cover" />
-        </div>
-        <div class="flex flex-col">
-          <span
-            class="font-display font-extrabold text-base sm:text-lg text-slate-900 tracking-tight leading-tight"
-          >
-            {{ t('brand.name') }}
-          </span>
-          <span class="text-[11px] text-blue-500 font-semibold tracking-wide uppercase">
-            {{ t('brand.tagline') }}
-          </span>
-        </div>
+        <img src="/vela_logo.png" alt="Vela Browser" class="w-9 h-9 rounded-xl" />
+        <span class="hidden sm:block font-display font-bold text-sm text-slate-900 tracking-tight">
+          {{ t('brand.name') }}
+        </span>
       </RouterLink>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-6">
+      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-600">
         <RouterLink
           v-for="item in navItems"
           :key="item.path"
           :to="item.path"
-          :class="`text-sm font-semibold transition-colors cursor-pointer relative py-1 ${
-            route.path === item.path
-              ? 'text-blue-600 font-bold'
-              : 'text-slate-600 hover:text-blue-500'
-          }`"
+          class="px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+          :class="isActive(item) ? 'bg-black/5 text-slate-900' : 'hover:bg-black/5 hover:text-slate-900'"
         >
           {{ item.label }}
-          <span
-            v-if="route.path === item.path"
-            class="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 rounded-full"
-          />
         </RouterLink>
+      </nav>
 
-        <!-- Language toggle -->
-        <div class="flex items-center rounded-xl border border-slate-200 bg-white p-0.5">
+      <div class="flex items-center gap-1.5">
+        <div class="hidden sm:flex items-center rounded-full border border-black/8 p-0.5">
           <button
             v-for="code in langCodes"
             :key="code"
             @click="setLang(code)"
             :aria-pressed="lang === code"
-            class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide transition-colors cursor-pointer"
-            :class="
-              lang === code ? 'bg-blue-600 text-white' : 'text-slate-500 hover:text-slate-900'
-            "
+            class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide transition-colors cursor-pointer"
+            :class="lang === code ? 'bg-slate-900 text-white' : 'text-slate-500 hover:text-slate-900'"
           >
             {{ code }}
           </button>
@@ -63,66 +45,58 @@
           :href="PLAY_STORE_URL"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-brand-gradient hover:brightness-110 transition-all"
+          class="hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-slate-900 text-white text-xs font-bold transition-transform hover:scale-[1.03]"
         >
           <span>{{ t('nav.getApp') }}</span>
           <ArrowUpRight class="w-3.5 h-3.5" />
         </a>
-      </nav>
 
-      <!-- Mobile: language + hamburger -->
-      <div class="flex md:hidden items-center gap-2">
         <button
           @click="toggle()"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700"
+          class="sm:hidden inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-black/8 text-xs font-bold text-slate-700 cursor-pointer"
           aria-label="Toggle language"
         >
-          <Languages class="w-4 h-4 text-blue-500" />
+          <Languages class="w-4 h-4 text-blue-600" />
           {{ lang.toUpperCase() }}
         </button>
         <button
           @click="mobileMenuOpen = !mobileMenuOpen"
-          class="p-2 rounded-xl text-slate-700 hover:bg-slate-100 active:bg-slate-200 transition-colors focus:outline-none"
+          class="md:hidden w-9 h-9 rounded-full text-slate-700 hover:bg-black/5 transition-colors flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           aria-label="Toggle Menu"
+          :aria-expanded="mobileMenuOpen"
         >
-          <X v-if="mobileMenuOpen" class="w-6 h-6" />
-          <Menu v-else class="w-6 h-6" />
+          <X v-if="mobileMenuOpen" class="w-5 h-5" />
+          <Menu v-else class="w-5 h-5" />
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer -->
+    <!-- Mobile drawer: a second pill under the first. -->
     <div
       v-if="mobileMenuOpen"
-      class="md:hidden border-t border-slate-200 bg-white px-4 py-5 animate-fade-up"
+      class="md:hidden mx-auto max-w-3xl mt-2 rounded-3xl bg-white/95 backdrop-blur-xl border border-black/8 shadow-soft p-2 animate-fade-up"
     >
-      <div class="flex flex-col gap-2">
-        <RouterLink
-          v-for="item in navItems"
-          :key="item.path"
-          :to="item.path"
-          :class="`flex items-center justify-between px-4 py-3 rounded-xl text-left font-semibold text-sm transition-colors ${
-            route.path === item.path
-              ? 'bg-blue-50 text-blue-600'
-              : 'text-slate-700 hover:bg-slate-50'
-          }`"
-          @click="mobileMenuOpen = false"
+      <RouterLink
+        v-for="item in navItems"
+        :key="item.path"
+        :to="item.path"
+        class="flex items-center justify-between px-4 py-3 rounded-2xl text-left font-semibold text-sm transition-colors cursor-pointer"
+        :class="isActive(item) ? 'bg-black/5 text-slate-900' : 'text-slate-700 hover:bg-black/5'"
+        @click="mobileMenuOpen = false"
+      >
+        <span>{{ item.label }}</span>
+        <ArrowUpRight v-if="isActive(item)" class="w-4 h-4 text-blue-600" />
+      </RouterLink>
+      <div class="pt-2 mt-1 border-t border-black/5">
+        <a
+          :href="PLAY_STORE_URL"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 w-full h-11 rounded-full bg-slate-900 text-white text-sm font-bold transition-transform hover:scale-[1.02]"
         >
-          <span>{{ item.label }}</span>
-          <span v-if="route.path === item.path" class="w-2 h-2 rounded-full bg-blue-600" />
-        </RouterLink>
-
-        <div class="pt-3 mt-2 border-t border-slate-100">
-          <a
-            :href="PLAY_STORE_URL"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white bg-brand-gradient hover:brightness-110 transition-all"
-          >
-            <span>{{ t('gp.googlePlay') }}</span>
-            <ArrowUpRight class="w-4 h-4" />
-          </a>
-        </div>
+          <span>{{ t('nav.getApp') }}</span>
+          <ArrowUpRight class="w-4 h-4" />
+        </a>
       </div>
     </div>
   </header>
@@ -145,4 +119,9 @@ const navItems = computed(() => [
   { label: t('nav.privacy'), path: '/p/privacy-policy' },
   { label: t('nav.faq'), path: '/#faq' },
 ])
+
+function isActive(item: { path: string }) {
+  if (item.path.includes('#')) return route.path === '/' && route.hash === item.path.slice(1)
+  return route.path === item.path
+}
 </script>

@@ -3,7 +3,12 @@
     :href="PLAY_STORE_URL"
     target="_blank"
     rel="noopener noreferrer"
-    :class="`inline-flex items-center gap-3 px-5 py-3 rounded-2xl transition-all duration-200 active:scale-95 select-none text-white bg-brand-gradient hover:brightness-110 shadow-lg shadow-blue-500/25 ${className}`"  >
+    :class="`inline-flex items-center gap-3 h-12 sm:h-14 pl-5 sm:pl-6 pr-5 sm:pr-6 rounded-full font-display font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] select-none ${
+      light
+        ? 'bg-white text-slate-900 hover:shadow-float'
+        : 'bg-slate-900 text-[#f8f8f8] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.18),0_2px_4px_0_rgba(0,0,0,0.16),0_18px_40px_-10px_rgba(0,0,0,0.34)]'
+    } ${className}`"
+  >
     <div class="w-6 h-6 flex items-center justify-center shrink-0">
       <svg
         width="24"
@@ -31,10 +36,10 @@
       </svg>
     </div>
     <div class="flex flex-col text-left leading-none">
-      <span class="text-[10px] uppercase tracking-wider font-semibold opacity-70">
+      <span class="text-[10px] uppercase tracking-[0.14em] font-semibold opacity-60">
         {{ t('gp.getItOn') }}
       </span>
-      <span class="text-[15px] font-bold tracking-tight mt-0.5">
+      <span class="text-[15px] sm:text-base font-semibold tracking-tight mt-0.5">
         {{ t('gp.googlePlay') }}
       </span>
     </div>
@@ -44,7 +49,7 @@
 <script setup lang="ts">
 import { useI18n, PLAY_STORE_URL } from '../i18n'
 
-defineProps<{ className?: string }>()
+defineProps<{ light?: boolean; className?: string }>()
 
 const { t } = useI18n()
 </script>
