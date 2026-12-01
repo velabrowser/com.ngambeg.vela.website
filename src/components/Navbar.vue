@@ -1,41 +1,38 @@
 <template>
-  <header class="fixed top-4 sm:top-6 inset-x-0 z-50 px-3 sm:px-6">
-    <!-- Floating pill, Dia style: white, blurred, hairline border, soft shadow. -->
-    <div
-      class="mx-auto max-w-3xl h-14 rounded-full bg-white/85 backdrop-blur-xl shadow-soft flex items-center justify-between gap-3 pl-2.5 pr-2"
-    >
+  <header class="fixed top-0 inset-x-0 z-50 nav-blur">
+    <nav class="max-w-6xl mx-auto h-16 px-5 sm:px-8 flex items-center justify-between">
       <RouterLink
         to="/"
-        class="flex items-center gap-2.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full"
+        class="flex items-center gap-2.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
         @click="mobileMenuOpen = false"
       >
-        <img src="/vela_logo.png" alt="Vela Browser" class="w-9 h-9 rounded-xl" />
-        <span class="hidden sm:block font-display font-bold text-sm text-slate-900 tracking-tight">
+        <img src="/vela_logo.png" alt="Vela Browser" class="w-8 h-8 rounded-lg" />
+        <span class="font-display font-bold text-sm tracking-tight text-slate-900">
           {{ t('brand.name') }}
         </span>
       </RouterLink>
 
-      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-600">
+      <div class="hidden md:flex items-center gap-7">
         <RouterLink
           v-for="item in navItems"
           :key="item.path"
           :to="item.path"
-          class="px-3 py-1.5 rounded-full transition-colors cursor-pointer"
-          :class="isActive(item) ? 'bg-black/5 text-slate-900' : 'hover:bg-black/5 hover:text-slate-900'"
+          class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+          :class="isActive(item) && 'text-slate-900'"
         >
           {{ item.label }}
         </RouterLink>
-      </nav>
+      </div>
 
-      <div class="flex items-center gap-1.5">
-        <div class="hidden sm:flex items-center rounded-full bg-slate-900/[0.05] p-0.5">
+      <div class="flex items-center gap-4">
+        <div class="hidden sm:flex items-center gap-2">
           <button
             v-for="code in langCodes"
             :key="code"
             @click="setLang(code)"
             :aria-pressed="lang === code"
-            class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide transition-colors cursor-pointer"
-            :class="lang === code ? 'bg-slate-900 text-white' : 'text-slate-500 hover:text-slate-900'"
+            class="text-[11px] font-bold uppercase tracking-wide transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+            :class="lang === code ? 'text-slate-900' : 'text-slate-400 hover:text-slate-900'"
           >
             {{ code }}
           </button>
@@ -45,7 +42,7 @@
           :href="PLAY_STORE_URL"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-slate-900 text-white text-xs font-bold transition-transform hover:scale-[1.03]"
+          class="hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-slate-900 text-white text-xs font-bold transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           <span>{{ t('nav.getApp') }}</span>
           <ArrowUpRight class="w-3.5 h-3.5" />
@@ -53,15 +50,14 @@
 
         <button
           @click="toggle()"
-          class="sm:hidden inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-slate-900/[0.05] text-xs font-bold text-slate-700 cursor-pointer"
+          class="sm:hidden text-[11px] font-bold uppercase tracking-wide text-slate-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
           aria-label="Toggle language"
         >
-          <Languages class="w-4 h-4 text-blue-600" />
           {{ lang.toUpperCase() }}
         </button>
         <button
           @click="mobileMenuOpen = !mobileMenuOpen"
-          class="md:hidden w-9 h-9 rounded-full text-slate-700 hover:bg-black/5 transition-colors flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          class="md:hidden w-9 h-9 rounded-full text-slate-900 hover:bg-black/5 transition-colors flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           aria-label="Toggle Menu"
           :aria-expanded="mobileMenuOpen"
         >
@@ -69,33 +65,45 @@
           <Menu v-else class="w-5 h-5" />
         </button>
       </div>
-    </div>
+    </nav>
 
-    <!-- Mobile drawer: a second pill under the first. -->
+    <!-- Full-screen mobile menu under the bar. -->
     <div
       v-if="mobileMenuOpen"
-      class="md:hidden mx-auto max-w-3xl mt-2 rounded-3xl bg-white/90 backdrop-blur-xl shadow-soft p-2 animate-fade-up"
+      class="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-white px-5 sm:px-8 pt-6 pb-10 flex flex-col"
     >
       <RouterLink
         v-for="item in navItems"
         :key="item.path"
         :to="item.path"
-        class="flex items-center justify-between px-4 py-3 rounded-2xl text-left font-semibold text-sm transition-colors cursor-pointer"
-        :class="isActive(item) ? 'bg-black/5 text-slate-900' : 'text-slate-700 hover:bg-black/5'"
+        class="flex items-center justify-between font-display text-3xl tracking-tight text-slate-900 py-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
         @click="mobileMenuOpen = false"
       >
         <span>{{ item.label }}</span>
-        <ArrowUpRight v-if="isActive(item)" class="w-4 h-4 text-blue-600" />
+        <ArrowUpRight v-if="isActive(item)" class="w-6 h-6 text-blue-600" />
       </RouterLink>
-      <div class="mt-2">
+
+      <div class="mt-auto flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button
+            v-for="code in langCodes"
+            :key="code"
+            @click="setLang(code)"
+            :aria-pressed="lang === code"
+            class="text-[11px] font-bold uppercase tracking-wide transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+            :class="lang === code ? 'text-slate-900' : 'text-slate-400 hover:text-slate-900'"
+          >
+            {{ code }}
+          </button>
+        </div>
         <a
           :href="PLAY_STORE_URL"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex items-center justify-center gap-2 w-full h-11 rounded-full bg-slate-900 text-white text-sm font-bold transition-transform hover:scale-[1.02]"
+          class="inline-flex items-center gap-1.5 h-11 px-5 rounded-full bg-slate-900 text-white text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           <span>{{ t('nav.getApp') }}</span>
-          <ArrowUpRight class="w-4 h-4" />
+          <ArrowUpRight class="w-3.5 h-3.5" />
         </a>
       </div>
     </div>
@@ -105,7 +113,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { Menu, X, ArrowUpRight, Languages } from 'lucide-vue-next'
+import { Menu, X, ArrowUpRight } from 'lucide-vue-next'
 import { useI18n, PLAY_STORE_URL, type Lang } from '../i18n'
 
 const route = useRoute()

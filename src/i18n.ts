@@ -42,6 +42,8 @@ const messages: Record<Lang, Record<string, string>> = {
 
     'home.hero.eyebrow': 'Vela Browser · Android',
     'home.hero.title': 'A browser that keeps your browsing on your device',
+    'home.hero.title.a': 'A browser that keeps your browsing',
+    'home.hero.title.b': 'on your device.',
     'home.hero.body':
       'A modern web engine, uBlock Origin, encrypted DNS, and a per-tab proxy ship inside the app. There is no account, no ad profile, and no analytics.',
     'home.hero.ctaSecondary': 'See what is inside',
@@ -128,8 +130,14 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.facts.3': 'No analytics',
     'home.facts.4': 'Android 8.0+',
 
-    'home.rows.title': 'Protection, built in',
-    'home.rows.sub': 'These ship with the install. Nothing to enable.',
+    'home.rows.title': 'Everything, inside the app',
+    'home.rows.sub': 'Six screens, all of it included.',
+    'home.slide.hub.title': 'Bookmarks, downloads, torrents',
+    'home.slide.hub.body': 'Every Vela tool in one hub.',
+    'home.slide.privacy.title': 'Private from the first launch',
+    'home.slide.privacy.body': 'HTTPS-only, clear-on-exit, and site permissions.',
+    'home.slide.settings.title': 'Themes, languages, search engines',
+    'home.slide.settings.body': 'Eleven interface languages, light or dark.',
     'home.row.blocking.title': 'Ads and trackers never load',
     'home.row.blocking.body':
       'uBlock Origin ships inside the app and is active on first launch. Filter lists update on their own.',
@@ -323,6 +331,8 @@ const messages: Record<Lang, Record<string, string>> = {
 
     'home.hero.eyebrow': 'Vela Browser · Android',
     'home.hero.title': 'Browser yang menyimpan aktivitas penjelajahanmu di perangkat',
+    'home.hero.title.a': 'Browser yang menyimpan aktivitas penjelajahanmu',
+    'home.hero.title.b': 'di perangkat.',
     'home.hero.body':
       'Mesin web modern, uBlock Origin, DNS terenkripsi, dan proxy per tab sudah ada di dalam aplikasi. Tidak ada akun, tidak ada profil iklan, dan tidak ada analitik.',
     'home.hero.ctaSecondary': 'Lihat isinya',
@@ -409,8 +419,14 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.facts.3': 'Tanpa analitik',
     'home.facts.4': 'Android 8.0+',
 
-    'home.rows.title': 'Perlindungan, sudah di dalam',
-    'home.rows.sub': 'Semua ini ada sejak aplikasi dipasang. Tidak perlu diaktifkan.',
+    'home.rows.title': 'Semuanya, di dalam aplikasi',
+    'home.rows.sub': 'Enam layar, semuanya termasuk.',
+    'home.slide.hub.title': 'Markah, unduhan, torrent',
+    'home.slide.hub.body': 'Semua alat Vela di satu hub.',
+    'home.slide.privacy.title': 'Privat sejak pertama dibuka',
+    'home.slide.privacy.body': 'HTTPS-only, hapus saat keluar, dan izin situs.',
+    'home.slide.settings.title': 'Tema, bahasa, mesin pencari',
+    'home.slide.settings.body': 'Sebelas bahasa antarmuka, terang atau gelap.',
     'home.row.blocking.title': 'Iklan dan pelacak tidak pernah dimuat',
     'home.row.blocking.body':
       'uBlock Origin sudah ada di aplikasi dan aktif sejak pertama dibuka. Daftar filter memperbarui dirinya sendiri.',

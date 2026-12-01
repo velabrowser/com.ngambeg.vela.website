@@ -28,12 +28,24 @@ const shots = [
   '/screenshots/06-settings.webp',
 ]
 
-// Numbered feature story: sticky index on the left, tall panels on the right.
-const rows = [
-  { img: shots[4], title: 'home.row.blocking.title', body: 'home.row.blocking.body' },
-  { img: shots[3], title: 'home.row.dns.title', body: 'home.row.dns.body' },
-  { img: shots[2], title: 'home.row.private.title', body: 'home.row.private.body' },
-]
+const marquee = computed(() =>
+  [
+    'home.row.blocking.title',
+    'home.row.dns.title',
+    'home.slide.privacy.title',
+    'home.more.quickaccess.title',
+    'home.slide.hub.title',
+    'home.more.downloads.title',
+    'home.more.torrents.title',
+    'home.more.addons.title',
+    'home.more.translate.title',
+    'home.more.reader.title',
+    'home.more.autofill.title',
+    'home.more.qr.title',
+    'home.slide.settings.title',
+    'home.more.media.title',
+  ].map(t),
+)
 
 // Bento cards: pill label, one paragraph, illustration fading into the bottom edge.
 const bento = computed(() => [
@@ -99,54 +111,36 @@ function toggleFaq(i: number) {
   openFaq.value = openFaq.value === i ? -1 : i
 }
 
+// Alternating panel tints, Dia style: blue, lavender, cyan.
+const TINTS = [
+  'radial-gradient(120% 90% at 20% 0%, #dbeafe 0%, #eff4ff 60%, #e0f2fe 100%)',
+  'radial-gradient(120% 90% at 50% 0%, #e0e7ff 0%, #eef2ff 60%, #e0f2fe 100%)',
+  'radial-gradient(120% 90% at 80% 0%, #cffafe 0%, #ecfeff 60%, #f0f9ff 100%)',
+]
+
+const slides = computed(() =>
+  [
+    { img: shots[0], title: t('home.more.quickaccess.title'), body: t('home.more.quickaccess.body') },
+    { img: shots[1], title: t('home.slide.hub.title'), body: t('home.slide.hub.body') },
+    { img: shots[2], title: t('home.slide.privacy.title'), body: t('home.slide.privacy.body') },
+    { img: shots[3], title: t('home.row.dns.title'), body: t('home.row.dns.body') },
+    { img: shots[4], title: t('home.row.blocking.title'), body: t('home.row.blocking.body') },
+    { img: shots[5], title: t('home.slide.settings.title'), body: t('home.slide.settings.body') },
+  ].map((row, i) => ({ ...row, bg: TINTS[i % TINTS.length]! })),
+)
+
+// Which panel is in view drives the sticky index on the left.
 const activeRow = ref(0)
 const panelEls = ref<HTMLElement[]>([])
 let io: IntersectionObserver | null = null
-let revealIo: IntersectionObserver | null = null
 
 function scrollToRow(i: number) {
   panelEls.value[i]?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
 
-// Screenshot rail: progress thumb follows scroll; mouse drags the track (touch scrolls natively).
-const rail = ref<HTMLElement | null>(null)
-const railProgress = ref(0)
-let dragging = false
-let dragX = 0
-let dragLeft = 0
-
-function onRailScroll() {
-  const el = rail.value
-  if (!el) return
-  const max = el.scrollWidth - el.clientWidth
-  railProgress.value = max > 0 ? el.scrollLeft / max : 1
-}
-
-function dragStart(e: PointerEvent) {
-  const el = rail.value
-  if (!el || e.pointerType !== 'mouse') return
-  dragging = true
-  dragX = e.clientX
-  dragLeft = el.scrollLeft
-  el.setPointerCapture(e.pointerId)
-  el.classList.add('rail-drag') // snap off while dragging, back on at release
-}
-
-function dragMove(e: PointerEvent) {
-  if (dragging && rail.value) rail.value.scrollLeft = dragLeft - (e.clientX - dragX)
-}
-
-function dragEnd(e: PointerEvent) {
-  if (!dragging || !rail.value) return
-  dragging = false
-  rail.value.classList.remove('rail-drag')
-  rail.value.releasePointerCapture(e.pointerId)
-}
+let revealIo: IntersectionObserver | null = null
 
 onMounted(() => {
-  onRailScroll()
-
-  // Which story panel is in view drives the sticky index on the left.
   io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
@@ -179,84 +173,102 @@ onBeforeUnmount(() => {
 
 <template>
   <div>
-    <!-- 1. Hero: full-bleed brand wash, white type, screenshot card crossing the edge -->
-    <section
-      class="relative overflow-hidden min-h-screen pt-32 sm:pt-40 bg-[linear-gradient(135deg,#2563EB_0%,#1d8fe0_55%,#22D3EE_100%)] text-white"
-    >
+    <!-- 1. Hero: white, left copy, phone collage on the right -->
+    <section class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_50%_at_50%_0%,rgba(255,255,255,0.22),transparent_70%)]"
+        class="absolute right-[-10%] top-[-10%] w-[640px] h-[640px] rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.16),transparent)] pointer-events-none"
       />
 
-      <div class="relative max-w-4xl mx-auto px-6 text-center">
-        <span
-          class="inline-flex items-center gap-2 h-8 px-3.5 rounded-full bg-white/15 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3)] text-xs font-semibold tracking-wide backdrop-blur"
-        >
-          <img src="/vela_logo.png" alt="" class="w-4 h-4 rounded" />
-          {{ t('home.hero.eyebrow') }}
-        </span>
+      <div class="relative max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6">
+          <span class="mono-label text-slate-400 block">{{ t('home.hero.eyebrow') }}</span>
 
-        <h1 class="mt-7 font-display font-semibold text-3xl sm:text-5xl lg:text-[56px] leading-[1.08] tracking-tight text-balance">
-          {{ t('home.hero.title') }}
-        </h1>
-        <p class="mt-5 text-base sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
-          {{ t('home.hero.body') }}
-        </p>
+          <h1 class="mt-5 font-display font-semibold text-[42px] sm:text-6xl lg:text-[72px] leading-[1.02] tracking-tight text-slate-900">
+            {{ t('home.hero.title.a') }}
+            <span class="text-gradient">{{ t('home.hero.title.b') }}</span>
+          </h1>
+          <p class="mt-6 text-base sm:text-lg text-slate-500 max-w-xl leading-relaxed">
+            {{ t('home.hero.body') }}
+          </p>
 
-        <div class="mt-9 flex flex-col items-center gap-4">
-          <GooglePlayButton />
-          <ul class="flex flex-wrap justify-center gap-x-6 gap-y-1.5 text-xs sm:text-sm font-medium text-white/75">
-            <li v-for="n in 4" :key="n" class="inline-flex items-center gap-1.5">
-              <Check class="w-3.5 h-3.5 text-white/80" />
-              {{ t(`home.facts.${n}`) }}
-            </li>
-          </ul>
+          <div class="mt-9 flex flex-col items-start gap-5">
+            <GooglePlayButton />
+            <ul class="flex flex-wrap gap-x-6 gap-y-1.5 text-sm font-medium text-slate-500">
+              <li v-for="n in 4" :key="n" class="inline-flex items-center gap-1.5">
+                <Check class="w-3.5 h-3.5 text-blue-600" />
+                {{ t(`home.facts.${n}`) }}
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
 
-      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 mt-14 sm:mt-20 -mb-24 sm:-mb-32">
-        <div
-          class="reveal w-fit mx-auto rounded-4 sm:rounded-[28px] bg-white p-2 sm:p-3 shadow-[0_2px_4px_rgba(0,0,0,0.06),0_30px_80px_-20px_rgba(11,18,32,0.45)]"
-        >
-          <div class="flex items-center justify-center">
-            <img
-              src="/screenshots/05-content-blocking.webp"
-              alt=""
-              aria-hidden="true"
-              class="hidden sm:block h-[420px] w-auto rounded-3xl -mr-14 shadow-float"
-              width="720"
-              height="1280"
-              loading="eager"
-            />
-            <img
-              src="/screenshots/01-home.webp"
-              :alt="t('home.shots.title')"
-              class="relative z-10 h-[300px] sm:h-[560px] w-auto rounded-3xl"
-              width="720"
-              height="1280"
-              loading="eager"
-            />
-            <img
-              src="/screenshots/04-secure-dns.webp"
-              alt=""
-              aria-hidden="true"
-              class="hidden sm:block h-[420px] w-auto rounded-3xl -ml-14 shadow-float"
-              width="720"
-              height="1280"
-              loading="eager"
-            />
+        <div class="lg:col-span-6">
+          <div class="relative h-[400px] sm:h-[560px]">
+            <div class="phone absolute left-0 sm:left-2 top-10 rotate-[-8deg] shadow-float">
+              <img
+                src="/screenshots/05-content-blocking.webp"
+                alt=""
+                aria-hidden="true"
+                class="h-[300px] sm:h-[420px] w-auto rounded-[30px]"
+                width="720"
+                height="1280"
+                loading="lazy"
+                draggable="false"
+              />
+            </div>
+            <div class="phone absolute right-0 sm:right-2 top-10 rotate-[8deg] shadow-float">
+              <img
+                src="/screenshots/04-secure-dns.webp"
+                alt=""
+                aria-hidden="true"
+                class="h-[300px] sm:h-[420px] w-auto rounded-[30px]"
+                width="720"
+                height="1280"
+                loading="lazy"
+                draggable="false"
+              />
+            </div>
+            <div class="phone absolute left-1/2 -translate-x-1/2 top-0 z-10 shadow-float">
+              <img
+                src="/screenshots/01-home.webp"
+                :alt="t('home.shots.title')"
+                class="h-[360px] sm:h-[520px] w-auto rounded-[30px]"
+                width="720"
+                height="1280"
+                loading="eager"
+                draggable="false"
+              />
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Numbered story: sticky index left, big panels right -->
-    <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6 mt-40 sm:mt-52">
-      <div class="text-center px-4 mb-14 sm:mb-20">
-        <h2 class="reveal font-display font-semibold text-3xl sm:text-4xl leading-tight tracking-tight text-balance max-w-2xl mx-auto">
+    <!-- 2. Marquee strip -->
+    <div aria-hidden="true" class="overflow-hidden py-6">
+      <div class="marquee-track flex w-max">
+        <div v-for="g in 2" :key="g" class="flex shrink-0 items-center gap-10 pr-10">
+          <span
+            v-for="f in marquee"
+            :key="f"
+            class="flex items-center gap-10 whitespace-nowrap font-display text-sm font-medium text-slate-400"
+          >
+            {{ f }}
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-gradient"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Feature story: sticky numbered index left, tinted panels right, scroll-spy -->
+    <section id="features" class="section max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="mb-12 sm:mb-16">
+        <span class="mono-label text-slate-400 block mb-3">01</span>
+        <h2 class="reveal font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900 max-w-3xl">
           {{ t('home.rows.title') }}
         </h2>
-        <p class="mt-3 text-slate-500 text-sm sm:text-base">{{ t('home.rows.sub') }}</p>
+        <p class="mt-4 text-slate-500 text-sm sm:text-base max-w-xl">{{ t('home.rows.sub') }}</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-10">
@@ -264,29 +276,29 @@ onBeforeUnmount(() => {
           <div class="sticky top-28">
             <nav class="flex flex-col" aria-label="Features">
               <button
-                v-for="(row, i) in rows"
+                v-for="(row, i) in slides"
                 :key="row.title"
                 type="button"
-                class="relative text-left px-6 py-5 rounded-2xl transition-all duration-300 cursor-pointer"
-                :class="activeRow === i ? 'bg-slate-900/[0.05]' : 'hover:bg-slate-900/[0.03]'"
+                class="relative text-left pl-6 pr-4 py-4 rounded-2xl transition-all duration-300 cursor-pointer"
+                :class="activeRow === i ? 'bg-white/70 shadow-soft' : 'hover:bg-white/50'"
                 @click="scrollToRow(i)"
               >
                 <span
-                  class="absolute left-0 top-[16%] bottom-[16%] w-[3px] rounded-full transition-all duration-300"
+                  class="absolute left-0 top-[22%] bottom-[22%] w-[3px] rounded-full transition-all duration-300"
                   :class="activeRow === i ? 'bg-brand-gradient' : 'bg-slate-900/10'"
                 />
-                <span class="mono-label block mb-2 transition-colors" :class="activeRow === i ? 'text-slate-900' : 'text-slate-400'">
+                <span class="mono-label block mb-1.5 transition-colors" :class="activeRow === i ? 'text-slate-900' : 'text-slate-400'">
                   0{{ i + 1 }}
                 </span>
                 <span
-                  class="block font-display font-medium text-xl leading-snug tracking-tight transition-colors"
+                  class="block font-display font-medium text-lg leading-snug tracking-tight transition-colors"
                   :class="activeRow === i ? 'text-slate-900' : 'text-slate-400'"
                 >
-                  {{ t(row.title) }}
+                  {{ row.title }}
                 </span>
                 <div class="grid transition-all duration-300" :class="activeRow === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'">
                   <div class="min-h-0 overflow-hidden">
-                    <p class="pt-3 text-sm leading-relaxed text-slate-500 max-w-[32ch]">{{ t(row.body) }}</p>
+                    <p class="pt-2 text-sm leading-relaxed text-slate-500 max-w-[30ch]">{{ row.body }}</p>
                   </div>
                 </div>
               </button>
@@ -296,20 +308,21 @@ onBeforeUnmount(() => {
 
         <div class="lg:col-span-8 flex flex-col gap-6 lg:gap-10">
           <div
-            v-for="(row, i) in rows"
+            v-for="(row, i) in slides"
             :key="row.title"
             :ref="(el) => { if (el) panelEls[i] = el as HTMLElement }"
             :data-index="i"
-            class="reveal min-h-[60vh] flex items-start"
+            class="reveal min-h-[70vh] flex items-center"
           >
             <div class="w-full">
               <div
-                class="rounded-4 lg:rounded-6 overflow-hidden bg-[radial-gradient(120%_90%_at_20%_0%,#eff6ff_0%,#ffffff_55%,#ecfeff_100%)] shadow-soft px-6 sm:px-10 py-10 sm:py-14 flex justify-center"
+                class="rounded-[32px] overflow-hidden shadow-soft px-6 sm:px-10 py-10 sm:py-14 flex justify-center"
+                :style="{ background: row.bg }"
               >
                 <img
                   :src="row.img"
-                  :alt="t(row.title)"
-                  class="h-[480px] sm:h-[600px] w-auto rounded-[20px] shadow-float"
+                  :alt="row.title"
+                  class="h-[420px] sm:h-[560px] w-auto rounded-[24px] shadow-float"
                   width="720"
                   height="1280"
                   loading="lazy"
@@ -317,8 +330,8 @@ onBeforeUnmount(() => {
               </div>
               <div class="lg:hidden px-1 mt-6">
                 <span class="mono-label text-slate-500 block mb-2">0{{ i + 1 }}</span>
-                <h3 class="font-display font-medium text-xl tracking-tight mb-2">{{ t(row.title) }}</h3>
-                <p class="text-sm leading-relaxed text-slate-500 max-w-[40ch]">{{ t(row.body) }}</p>
+                <h3 class="font-display font-medium text-xl tracking-tight mb-2">{{ row.title }}</h3>
+                <p class="text-sm leading-relaxed text-slate-500 max-w-[40ch]">{{ row.body }}</p>
               </div>
             </div>
           </div>
@@ -326,9 +339,16 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 3. Bento: label pill, one line of copy, illustration fading into the edge -->
-    <section class="section max-w-6xl mx-auto px-4 sm:px-6">
-      <h2 class="sr-only">{{ t('home.more.title') }}</h2>
+    <!-- 4. Bento: pill label, one line of copy, illustration fading into the edge -->
+    <section class="section max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="mb-12 sm:mb-16">
+        <span class="mono-label text-slate-400 block mb-3">02</span>
+        <h2 class="reveal font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900 max-w-3xl">
+          {{ t('home.more.title') }}
+        </h2>
+        <p class="mt-4 text-slate-500 text-sm sm:text-base max-w-xl">{{ t('home.more.sub') }}</p>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
         <div
           v-for="card in bento"
@@ -361,52 +381,14 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 4. Screenshot rail -->
-    <section class="section">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 mb-8 text-center">
-        <h2 class="font-display font-semibold text-3xl sm:text-4xl tracking-tight text-balance">{{ t('home.shots.title') }}</h2>
-        <p class="mt-3 text-slate-500 text-sm sm:text-base">{{ t('home.shots.sub') }}</p>
-      </div>
-      <div
-        ref="rail"
-        class="reveal rail-fade overflow-x-auto snap-x snap-mandatory cursor-grab active:cursor-grabbing select-none [scrollbar-width:none] pb-6"
-        tabindex="0"
-        :aria-label="t('home.shots.title')"
-        @scroll="onRailScroll"
-        @pointerdown="dragStart"
-        @pointermove="dragMove"
-        @pointerup="dragEnd"
-        @pointercancel="dragEnd"
-      >
-        <div class="flex gap-4 sm:gap-5 w-max pl-[max(1.5rem,calc((100vw-72rem)/2))]">
-          <div v-for="(shot, i) in shots" :key="shot" class="phone shrink-0 snap-center">
-            <img
-              :src="shot"
-              :alt="`${t('home.shots.title')} ${i + 1}`"
-              class="block h-[340px] sm:h-[440px] w-auto rounded-[30px]"
-              width="720"
-              height="1280"
-              loading="lazy"
-              draggable="false"
-            />
-          </div>
-        </div>
-      </div>
-
-      <!-- Scroll progress: 25% thumb travelling the remaining 75%. -->
-      <div aria-hidden="true" class="relative mx-auto mt-1 h-1 w-24 rounded-full bg-slate-900/10">
-        <div
-          class="absolute left-0 top-0 h-full w-1/4 rounded-full bg-brand-gradient transition-transform duration-150 ease-out"
-          :style="{ transform: `translateX(${railProgress * 300}%)` }"
-        />
-      </div>
-    </section>
-
     <!-- 5. Comparison -->
-    <section class="section max-w-4xl mx-auto px-4 sm:px-6">
-      <h2 class="reveal font-display font-semibold text-3xl sm:text-4xl leading-tight tracking-tight text-balance text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-        {{ t('home.compare.title') }}
-      </h2>
+    <section class="section max-w-4xl mx-auto px-5 sm:px-8">
+      <div class="mb-10 sm:mb-14">
+        <span class="mono-label text-slate-400 block mb-3">03</span>
+        <h2 class="reveal font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900 max-w-3xl">
+          {{ t('home.compare.title') }}
+        </h2>
+      </div>
       <div class="reveal overflow-x-auto">
         <table class="w-full text-sm sm:text-base min-w-[560px] border-separate border-spacing-y-2">
           <thead>
@@ -436,17 +418,16 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 6. Steps -->
-    <section class="section max-w-6xl mx-auto px-4 sm:px-6">
-      <h2 class="reveal font-display font-semibold text-3xl sm:text-4xl leading-tight tracking-tight text-balance text-center max-w-xl mx-auto mb-12 sm:mb-16">
-        {{ t('home.steps.title') }}
-      </h2>
+    <section class="section max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="mb-12 sm:mb-16">
+        <span class="mono-label text-slate-400 block mb-3">04</span>
+        <h2 class="reveal font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900 max-w-3xl">
+          {{ t('home.steps.title') }}
+        </h2>
+      </div>
       <ol class="grid grid-cols-1 sm:grid-cols-3 gap-5">
         <li v-for="(step, i) in steps" :key="i" class="reveal card p-8 sm:p-10">
-          <span
-            class="inline-flex w-12 h-12 rounded-full bg-brand-gradient text-white font-display font-semibold items-center justify-center mb-6 shadow-lg shadow-blue-500/25"
-          >
-            0{{ i + 1 }}
-          </span>
+          <span class="outline-number font-display font-semibold text-[64px] leading-none block mb-6">0{{ i + 1 }}</span>
           <h3 class="font-display font-medium text-2xl tracking-tight mb-3">{{ step.title }}</h3>
           <p class="text-slate-500 leading-relaxed">{{ step.body }}</p>
         </li>
@@ -454,22 +435,23 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 7. Network note + FAQ -->
-    <section id="faq" class="section max-w-3xl mx-auto px-4 sm:px-6">
-      <div class="reveal text-center mb-12 sm:mb-16">
-        <h2 class="font-display font-semibold text-2xl sm:text-3xl leading-tight tracking-tight text-balance mb-4">
+    <section id="faq" class="section max-w-3xl mx-auto px-5 sm:px-8">
+      <div class="mb-12 sm:mb-16">
+        <span class="mono-label text-slate-400 block mb-3">05</span>
+        <h2 class="reveal font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900 max-w-3xl">
           {{ t('home.network.title') }}
         </h2>
-        <p class="text-slate-500 text-sm sm:text-base leading-relaxed">{{ t('home.network.body') }}</p>
-        <p class="text-slate-500 text-sm sm:text-base leading-relaxed mt-3">{{ t('home.network.note') }}</p>
+        <p class="mt-4 text-slate-500 text-sm sm:text-base max-w-xl leading-relaxed">{{ t('home.network.body') }}</p>
+        <p class="mt-3 text-slate-500 text-sm sm:text-base max-w-xl leading-relaxed">{{ t('home.network.note') }}</p>
       </div>
 
-      <h2 class="sr-only">{{ t('home.faq.title') }}</h2>
+      <h3 class="sr-only">{{ t('home.faq.title') }}</h3>
       <div class="reveal space-y-2">
         <div
           v-for="(faq, i) in faqs"
           :key="i"
-          class="rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_24px_-12px_rgba(0,0,0,0.12)] transition-shadow duration-300"
-          :class="openFaq === i ? 'shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_40px_-14px_rgba(0,0,0,0.22)]' : ''"
+          class="rounded-2xl bg-slate-50 transition-shadow duration-300"
+          :class="openFaq === i ? 'bg-white shadow-soft' : ''"
         >
           <button
             class="w-full flex items-center justify-between gap-6 px-6 py-5 text-left font-display font-medium text-base sm:text-lg tracking-tight cursor-pointer"
@@ -491,24 +473,18 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 8. CTA: brand wash again, closing the page the way it opened -->
-    <section
-      class="section relative overflow-hidden bg-[linear-gradient(135deg,#2563EB_0%,#1d8fe0_55%,#22D3EE_100%)] text-white"
-    >
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_100%,rgba(255,255,255,0.18),transparent_70%)]"
-      />
-      <div class="relative max-w-3xl mx-auto px-6 text-center">
-          <h2 class="reveal font-display font-semibold text-3xl sm:text-5xl leading-[1.08] tracking-tight text-balance">
-            {{ t('home.cta.title') }}
-          </h2>
-          <p class="mt-5 text-sm sm:text-base text-white/85 max-w-xl mx-auto leading-relaxed">
-            {{ t('home.cta.body') }}
-          </p>
-          <div class="mt-9 flex justify-center">
-            <GooglePlayButton light />
-          </div>
+    <!-- 8. CTA: brand wash panel, closing the page -->
+    <section class="section px-5 sm:px-8">
+      <div class="reveal max-w-6xl mx-auto rounded-[40px] bg-brand-gradient text-white text-center px-6 py-24 sm:py-32 shadow-float">
+        <h2 class="font-display font-semibold text-4xl sm:text-6xl leading-[1.05] tracking-tight">
+          {{ t('home.cta.title') }}
+        </h2>
+        <p class="mt-5 text-sm sm:text-base text-white/85 max-w-xl mx-auto leading-relaxed">
+          {{ t('home.cta.body') }}
+        </p>
+        <div class="mt-9 flex justify-center">
+          <GooglePlayButton light />
+        </div>
       </div>
     </section>
   </div>

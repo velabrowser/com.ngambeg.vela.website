@@ -11,7 +11,7 @@ useSeoMeta(() => route.path, lang)
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-blue-500 selection:text-white">
+  <div class="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-blue-500 selection:text-white">
     <Navbar />
     <main class="flex-1">
       <RouterView />

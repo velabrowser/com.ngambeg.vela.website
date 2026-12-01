@@ -49,7 +49,8 @@ const sections = computed<Section[]>(() => [
 </script>
 
 <template>
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-10 sm:pb-14">
+  <div class="bg-[radial-gradient(70%_40%_at_85%_0%,rgba(37,99,235,0.08),transparent_70%)]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-16 sm:pb-20">
     <button
       @click="router.push('/')"
       class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors mb-8 cursor-pointer"
@@ -58,15 +59,15 @@ const sections = computed<Section[]>(() => [
       {{ t('legal.back') }}
     </button>
 
-    <div class="font-mono text-xs uppercase tracking-[0.2em] text-blue-600 mb-3">
+    <div class="mono-label text-blue-600 mb-3">
       {{ t('legal.eyebrow') }}
     </div>
-    <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+    <h1 class="font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900 mb-6">
       {{ t('terms.title') }}
     </h1>
 
-    <div class="rounded-2xl bg-white shadow-soft p-4 sm:p-5 mb-8">
-      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+    <div class="rounded-2xl bg-slate-50 p-5 sm:p-6 mb-8">
+      <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
         <strong class="text-slate-900">{{ t('legal.application') }}:</strong> {{ APP_NAME }} &bull;
         <strong class="text-slate-900">{{ t('legal.package') }}:</strong> {{ PACKAGE_NAME }} &bull;
         <strong class="text-slate-900">{{ t('legal.developer') }}:</strong> {{ DEVELOPER_NAME }}
@@ -79,14 +80,14 @@ const sections = computed<Section[]>(() => [
       </p>
     </div>
 
-    <p class="text-slate-600 leading-relaxed mb-10">{{ t('terms.intro') }}</p>
+    <p class="text-slate-500 leading-relaxed mb-10">{{ t('terms.intro') }}</p>
 
     <div class="space-y-8">
       <section v-for="(section, index) in sections" :key="index">
-        <h2 class="text-lg font-bold text-slate-900 mb-2">
+        <h2 class="font-display font-semibold text-xl text-slate-900 mb-2">
           {{ index + 1 }}. {{ section.title }}
         </h2>
-        <p class="text-slate-600 leading-relaxed">{{ section.body }}</p>
+        <p class="text-slate-500 leading-relaxed">{{ section.body }}</p>
         <div v-if="section.links" class="flex flex-wrap gap-x-5 gap-y-2 mt-3">
           <a
             v-for="link in section.links"
@@ -102,6 +103,7 @@ const sections = computed<Section[]>(() => [
           </a>
         </div>
       </section>
+    </div>
     </div>
   </div>
 </template>

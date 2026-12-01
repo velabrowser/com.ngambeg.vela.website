@@ -9,7 +9,7 @@
       </div>
 
       <nav
-        class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-500"
+        class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-500 hover:text-blue-600"
         aria-label="Footer"
       >
         <RouterLink to="/" class="hover:text-blue-600 transition-colors cursor-pointer">

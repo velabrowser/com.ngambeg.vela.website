@@ -6,7 +6,7 @@
   --color-vela-blue: #2563EB;
   --color-vela-cyan: #22D3EE;
   --color-vela-navy: #0B1220;
-  --color-vela-bg: #F8F9FA;
+  --color-vela-bg: #FFFFFF;
   --color-vela-line: #E2E8F0;
   --color-vela-ink: #0F172A;
   --color-vela-muted: #475569;
@@ -14,7 +14,7 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-vela-bg);
+  background-color: #FFFFFF;
   color: var(--color-vela-ink);
   overflow-x: hidden;
 }
@@ -26,6 +26,19 @@ body {
 
 .bg-brand-gradient {
   background-image: linear-gradient(135deg, #2563eb, #22d3ee);
+}
+
+.text-gradient {
+  background-image: linear-gradient(100deg, #2563EB 0%, #22D3EE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Big outlined numerals ("01", "02"). */
+.outline-number {
+  -webkit-text-stroke: 1.5px #0B1220;
+  color: transparent;
 }
 
 /* Soft surface: gradient wash + shadow, no border. Lifts on hover. */
@@ -72,6 +85,13 @@ body {
     0 18px 40px -10px rgba(0, 0, 0, 0.28);
 }
 
+/* Sticky nav: frosted white, needs a semi-transparent page behind it. */
+.nav-blur {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 /* Image anchored to a card bottom, fading out instead of a hard edge. */
 .fade-bottom {
   -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
@@ -88,14 +108,17 @@ body {
     0 18px 40px -10px rgba(0, 0, 0, 0.28);
 }
 
-/* Screenshot rail: edges dissolve into the page instead of a hard cut. */
-.rail-fade {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+/* Marquee: content is duplicated once in the template, so -50% loops seamlessly. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: vela-marquee 40s linear infinite;
 }
 
-.rail-drag {
-  scroll-snap-type: none;
+@keyframes vela-marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Small mono index / label, the "01" style. */
@@ -128,6 +151,9 @@ body {
   .reveal {
     opacity: 1;
     transform: none;
+    animation: none;
+  }
+  .marquee-track {
     animation: none;
   }
   .card,
