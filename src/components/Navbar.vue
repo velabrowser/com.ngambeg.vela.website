@@ -1,6 +1,6 @@
 <template>
   <header class="fixed top-0 inset-x-0 z-50 nav-blur">
-    <nav class="max-w-6xl mx-auto h-16 px-5 sm:px-8 flex items-center justify-between">
+    <nav class="max-w-6xl mx-auto h-16 lg:h-[72px] px-5 sm:px-8 flex items-center justify-between">
       <RouterLink
         to="/"
         class="flex items-center gap-2.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
@@ -69,7 +69,7 @@
             :key="code"
             @click="setLang(code)"
             :aria-pressed="lang === code"
-            class="text-[11px] font-bold uppercase tracking-wide transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+            class="text-xs font-bold uppercase tracking-wide transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
             :class="lang === code ? 'text-slate-900' : 'text-slate-400 hover:text-slate-900'"
           >
             {{ code }}
@@ -80,15 +80,15 @@
           :href="PLAY_STORE_URL"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-slate-900 text-white text-xs font-bold transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          class="hidden sm:inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-slate-900 text-white text-sm font-bold transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           <span>{{ t('nav.getApp') }}</span>
-          <ArrowUpRight class="w-3.5 h-3.5" />
+          <ArrowUpRight class="w-4 h-4" />
         </a>
 
         <button
           @click="toggle()"
-          class="sm:hidden text-[11px] font-bold uppercase tracking-wide text-slate-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+          class="sm:hidden text-xs font-bold uppercase tracking-wide text-slate-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
           aria-label="Toggle language"
         >
           {{ lang.toUpperCase() }}
@@ -145,7 +145,7 @@
             :key="code"
             @click="setLang(code)"
             :aria-pressed="lang === code"
-            class="text-[11px] font-bold uppercase tracking-wide transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+            class="text-xs font-bold uppercase tracking-wide transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
             :class="lang === code ? 'text-slate-900' : 'text-slate-400 hover:text-slate-900'"
           >
             {{ code }}

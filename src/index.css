@@ -19,6 +19,20 @@ body {
   overflow-x: hidden;
 }
 
+/* Laptop reading scale: body and nav step up, mobile keeps its sizes. */
+@media (min-width: 1024px) {
+  :root {
+    --text-sm: 1rem;
+    --text-sm--line-height: 1.5;
+    --text-base: 1.0625rem;
+    --text-base--line-height: 1.6;
+  }
+  .mono-label {
+    font-size: 12px;
+    line-height: 18px;
+  }
+}
+
 .font-display {
   font-family: var(--font-display);
   letter-spacing: -0.02em;

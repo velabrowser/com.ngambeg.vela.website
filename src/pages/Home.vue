@@ -154,7 +154,7 @@ onBeforeUnmount(() => {
         <div class="lg:col-span-6">
           <span class="mono-label text-slate-400 block">{{ t('home.hero.eyebrow') }}</span>
 
-          <h1 class="mt-5 font-display font-semibold text-[42px] sm:text-6xl lg:text-[72px] leading-[1.02] tracking-tight text-slate-900">
+          <h1 class="mt-5 font-display font-semibold text-[42px] sm:text-6xl lg:text-[56px] xl:text-[64px] leading-[1.02] tracking-tight text-slate-900">
             {{ t('home.hero.title.a') }}
             <span class="text-gradient">{{ t('home.hero.title.b') }}</span>
           </h1>
