@@ -66,18 +66,35 @@ const sections = computed<Section[]>(() => [
       {{ t('terms.title') }}
     </h1>
 
-    <div class="rounded-2xl bg-slate-50 p-5 sm:p-6 mb-8">
-      <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
-        <strong class="text-slate-900">{{ t('legal.application') }}:</strong> {{ APP_NAME }} &bull;
-        <strong class="text-slate-900">{{ t('legal.package') }}:</strong> {{ PACKAGE_NAME }} &bull;
-        <strong class="text-slate-900">{{ t('legal.developer') }}:</strong> {{ DEVELOPER_NAME }}
-        (ngambeg.com) &bull;
-        <strong class="text-slate-900">{{ t('legal.updated') }}:</strong> {{ LAST_UPDATED }} &bull;
-        <strong class="text-slate-900">{{ t('legal.contact') }}:</strong>
-        <a :href="`mailto:${SUPPORT_EMAIL}`" class="text-blue-600 underline font-medium">{{
-          SUPPORT_EMAIL
-        }}</a>
-      </p>
+    <div class="rounded-2xl bg-slate-50 p-5 sm:p-6 mb-8 sm:mb-10">
+      <dl class="space-y-1.5 text-xs sm:text-sm">
+        <div class="flex flex-wrap gap-x-2">
+          <dt class="font-semibold text-slate-500">{{ t('legal.application') }}:</dt>
+          <dd class="text-slate-900 break-words">{{ APP_NAME }}</dd>
+        </div>
+        <div class="flex flex-wrap gap-x-2">
+          <dt class="font-semibold text-slate-500">{{ t('legal.package') }}:</dt>
+          <dd class="text-slate-900 break-all">{{ PACKAGE_NAME }}</dd>
+        </div>
+        <div class="flex flex-wrap gap-x-2">
+          <dt class="font-semibold text-slate-500">{{ t('legal.developer') }}:</dt>
+          <dd class="text-slate-900">{{ DEVELOPER_NAME }}</dd>
+        </div>
+        <div class="flex flex-wrap gap-x-2">
+          <dt class="font-semibold text-slate-500">{{ t('legal.updated') }}:</dt>
+          <dd class="text-slate-900">{{ LAST_UPDATED }}</dd>
+        </div>
+        <div class="flex flex-wrap gap-x-2">
+          <dt class="font-semibold text-slate-500">{{ t('legal.contact') }}:</dt>
+          <dd>
+            <a
+              :href="`mailto:${SUPPORT_EMAIL}`"
+              class="text-blue-700 underline font-medium rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >{{ SUPPORT_EMAIL }}</a
+            >
+          </dd>
+        </div>
+      </dl>
     </div>
 
     <p class="text-slate-500 leading-relaxed mb-10">{{ t('terms.intro') }}</p>
