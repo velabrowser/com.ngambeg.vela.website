@@ -1,3 +1,5 @@
+domains:
+  - vela
 secured: true
 container:
   port: 3000
