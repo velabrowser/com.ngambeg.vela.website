@@ -14,15 +14,15 @@
     "lucide-vue-next": "latest",
     "tailwind-merge": "^3.7.3",
     "vue": "^3.5.47",
-    "vue-router": "^4.6.5"
+    "vue-router": "^5.6.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "@vitejs/plugin-vue": "^5.2.4",
+    "@vitejs/plugin-vue": "^6.1.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "~5.6.3",
-    "vite": "^6.4.6",
-    "vue-tsc": "^2.2.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vue-tsc": "^3.4.0",
     "wrangler": "^4.171.0"
   }
 }
