@@ -31,7 +31,7 @@ const messages: Record<Lang, Record<string, string>> = {
     'nav.home': 'Home',
     'nav.privacy': 'Privacy Policy',
     'nav.terms': 'Terms of Service',
-    'nav.getApp': 'Get App',
+    'nav.getApp': 'Get the app',
 
     'brand.name': 'Vela Browser',
     'brand.tagline': 'Privacy-first Android browser',
@@ -327,7 +327,7 @@ const messages: Record<Lang, Record<string, string>> = {
     'nav.home': 'Beranda',
     'nav.privacy': 'Kebijakan Privasi',
     'nav.terms': 'Syarat & Ketentuan',
-    'nav.getApp': 'Unduh App',
+    'nav.getApp': 'Dapatkan aplikasi',
 
     'brand.name': 'Vela Browser',
     'brand.tagline': 'Browser Android yang mengutamakan privasi',
