@@ -64,7 +64,7 @@ const sections = computed<Section[]>(() => [
 
 <template>
   <div class="bg-[radial-gradient(70%_40%_at_85%_0%,rgba(37,99,235,0.08),transparent_70%)]">
-    <div class="px-4 sm:px-6 pt-28 sm:pt-32 pb-16 sm:pb-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-16 sm:pb-20">
     <button
       @click="router.push('/')"
       class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors mb-8 cursor-pointer"
