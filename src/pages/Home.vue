@@ -394,10 +394,50 @@ onBeforeUnmount(() => {
       </ol>
     </section>
 
-    <!-- 6. Network note + FAQ -->
+    <!-- 6. Tablet -->
+    <section class="section max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-5">
+          <span class="mono-label text-slate-400 block mb-3">05</span>
+          <h2 class="reveal font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900">
+            {{ t('home.tablet.title') }}
+          </h2>
+          <p class="mt-4 text-slate-500 text-sm sm:text-base max-w-xl leading-relaxed">
+            {{ t('home.tablet.body') }}
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-6">
+          <div class="phone rounded-[24px] shadow-float">
+            <img
+              src="/screenshots/tablet/01-home.webp"
+              alt=""
+              class="block w-full rounded-[24px]"
+              width="800"
+              height="1280"
+              loading="lazy"
+              draggable="false"
+            />
+          </div>
+          <div class="phone rounded-[24px] shadow-float">
+            <img
+              src="/screenshots/tablet/02-hub.webp"
+              alt=""
+              class="block w-full rounded-[24px]"
+              width="800"
+              height="1280"
+              loading="lazy"
+              draggable="false"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Network note + FAQ -->
     <section id="faq" class="section max-w-3xl mx-auto px-5 sm:px-8">
       <div class="mb-12 sm:mb-16">
-        <span class="mono-label text-slate-400 block mb-3">05</span>
+        <span class="mono-label text-slate-400 block mb-3">06</span>
         <h2 class="reveal font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900 max-w-3xl">
           {{ t('home.network.title') }}
         </h2>

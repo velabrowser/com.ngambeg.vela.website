@@ -83,6 +83,9 @@ const messages: Record<Lang, Record<string, string>> = {
       'Save logins, addresses, and payment methods and fill forms on websites. Everything stays in the app private storage on your device.',
 
     'home.network.eyebrow': 'Network privacy',
+    'home.tablet.title': 'The same calm, on a tablet',
+    'home.tablet.body':
+      'Home and Hub reflow to the wider screen. The same blocks, more room around them.',
     'home.network.title': 'What leaves your device, and what does not',
     'home.network.body':
       'Two features shape how Vela talks to the network. Both are optional and under your control.',
@@ -379,6 +382,9 @@ const messages: Record<Lang, Record<string, string>> = {
       'Simpan login, alamat, dan metode pembayaran lalu isi formulir di situs web. Semuanya tetap di penyimpanan privat aplikasi di perangkatmu.',
 
     'home.network.eyebrow': 'Privasi jaringan',
+    'home.tablet.title': 'Nuansa yang sama, di tablet',
+    'home.tablet.body':
+      'Home dan Hub menyesuaikan layar lebar. Blok yang sama, dengan ruang yang lebih lega.',
     'home.network.title': 'Apa yang keluar dari perangkatmu, dan apa yang tidak',
     'home.network.body':
       'Dua fitur menentukan cara Vela berkomunikasi dengan jaringan. Keduanya opsional dan bisa kamu atur.',
