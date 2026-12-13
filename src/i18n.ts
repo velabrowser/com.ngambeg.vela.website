@@ -225,6 +225,7 @@ const messages: Record<Lang, Record<string, string>> = {
       'Vela runs on Android 8.0 and later. Content blocking, encrypted DNS, and private tabs work from the first launch.',
 
     'footer.home': 'Home',
+    'footer.contact': 'Contact',
     'footer.play': 'Google Play',
     'footer.website': 'ngambeg.com',
     'footer.rights': 'All rights reserved.',
@@ -528,6 +529,7 @@ const messages: Record<Lang, Record<string, string>> = {
       'Vela berjalan di Android 8.0 dan setelahnya. Pemblokiran konten, DNS terenkripsi, dan tab privat aktif sejak pertama dibuka.',
 
     'footer.home': 'Beranda',
+    'footer.contact': 'Kontak',
     'footer.play': 'Google Play',
     'footer.website': 'ngambeg.com',
     'footer.rights': 'Seluruh hak dilindungi.',
