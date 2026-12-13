@@ -2,6 +2,8 @@
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { Check, X, Plus } from 'lucide-vue-next'
 import GooglePlayButton from '../components/GooglePlayButton.vue'
+import BrowserWindowOrnament from '../components/BrowserWindowOrnament.vue'
+import CompassRingOrnament from '../components/CompassRingOrnament.vue'
 import { useI18n } from '../i18n'
 
 const { t } = useI18n()
@@ -150,6 +152,9 @@ onBeforeUnmount(() => {
         aria-hidden="true"
         class="absolute right-[-10%] top-[-10%] w-[640px] h-[640px] rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.16),transparent)] pointer-events-none"
       />
+      <BrowserWindowOrnament
+        class="absolute top-24 right-5 sm:right-8 w-20 sm:w-24 text-vela-blue opacity-45 pointer-events-none hidden sm:block"
+      />
 
       <div class="relative max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6">
@@ -217,8 +222,11 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 2. Feature story: sticky numbered index left, tinted panels right, scroll-spy -->
-    <section id="features" class="section max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="mb-12 sm:mb-16">
+    <section id="features" class="section relative overflow-x-clip max-w-6xl mx-auto px-5 sm:px-8">
+      <CompassRingOrnament
+        class="absolute top-6 right-5 sm:right-8 w-20 sm:w-24 text-vela-blue opacity-45 pointer-events-none hidden sm:block"
+      />
+      <div class="relative mb-12 sm:mb-16">
         <span class="mono-label text-slate-400 block mb-3">01</span>
         <h2 class="reveal font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900 max-w-3xl">
           {{ t('home.rows.title') }}
@@ -226,7 +234,7 @@ onBeforeUnmount(() => {
         <p class="mt-4 text-slate-500 text-sm sm:text-base max-w-xl">{{ t('home.rows.sub') }}</p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-10">
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-x-10">
         <div class="hidden lg:block lg:col-span-4">
           <div class="sticky top-28">
             <nav class="flex flex-col" aria-label="Features">
@@ -296,8 +304,11 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 3. Bento: pill label, one line of copy, illustration fading into the edge -->
-    <section class="section max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="mb-12 sm:mb-16">
+    <section class="section relative overflow-x-clip max-w-6xl mx-auto px-5 sm:px-8">
+      <BrowserWindowOrnament
+        class="absolute top-6 right-5 sm:right-8 w-20 sm:w-24 text-vela-blue opacity-45 pointer-events-none hidden sm:block"
+      />
+      <div class="relative mb-12 sm:mb-16">
         <span class="mono-label text-slate-400 block mb-3">02</span>
         <h2 class="reveal font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900 max-w-3xl">
           {{ t('home.more.title') }}
@@ -305,7 +316,7 @@ onBeforeUnmount(() => {
         <p class="mt-4 text-slate-500 text-sm sm:text-base max-w-xl">{{ t('home.more.sub') }}</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+      <div class="relative grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
         <div
           v-for="card in bento"
           :key="card.title"
@@ -324,7 +335,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <div class="relative mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         <div
           v-for="item in rest"
           :key="item.title"
@@ -344,14 +355,17 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 4. Comparison -->
-    <section class="section max-w-4xl mx-auto px-5 sm:px-8">
-      <div class="mb-10 sm:mb-14">
+    <section class="section relative overflow-x-clip max-w-4xl mx-auto px-5 sm:px-8">
+      <CompassRingOrnament
+        class="absolute top-6 right-5 sm:right-8 w-20 sm:w-24 text-vela-blue opacity-45 pointer-events-none hidden sm:block"
+      />
+      <div class="relative mb-10 sm:mb-14">
         <span class="mono-label text-slate-400 block mb-3">03</span>
         <h2 class="reveal font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900 max-w-3xl">
           {{ t('home.compare.title') }}
         </h2>
       </div>
-      <div class="reveal overflow-x-auto">
+      <div class="reveal relative overflow-x-auto">
         <table class="w-full text-sm sm:text-base min-w-[560px] border-separate border-spacing-y-2">
           <thead>
             <tr class="text-left">
@@ -380,14 +394,17 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 5. Steps -->
-    <section class="section max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="mb-12 sm:mb-16">
+    <section class="section relative overflow-x-clip max-w-6xl mx-auto px-5 sm:px-8">
+      <BrowserWindowOrnament
+        class="absolute top-6 right-5 sm:right-8 w-20 sm:w-24 text-vela-blue opacity-45 pointer-events-none hidden sm:block"
+      />
+      <div class="relative mb-12 sm:mb-16">
         <span class="mono-label text-slate-400 block mb-3">04</span>
         <h2 class="reveal font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900 max-w-3xl">
           {{ t('home.steps.title') }}
         </h2>
       </div>
-      <ol class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      <ol class="relative grid grid-cols-1 sm:grid-cols-3 gap-5">
         <li v-for="(step, i) in steps" :key="i" class="reveal card p-8 sm:p-10">
           <span class="outline-number font-display font-semibold text-[64px] leading-none block mb-6">0{{ i + 1 }}</span>
           <h3 class="font-display font-medium text-2xl tracking-tight mb-3">{{ step.title }}</h3>
@@ -397,8 +414,11 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 6. Tablet -->
-    <section class="section max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <section class="section relative overflow-x-clip max-w-6xl mx-auto px-5 sm:px-8">
+      <CompassRingOrnament
+        class="absolute top-6 right-5 sm:right-8 w-20 sm:w-24 text-vela-blue opacity-45 pointer-events-none hidden sm:block"
+      />
+      <div class="relative grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <div class="lg:col-span-5">
           <span class="mono-label text-slate-400 block mb-3">05</span>
           <h2 class="reveal font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900">
@@ -439,8 +459,11 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 7. Network note + FAQ -->
-    <section id="faq" class="section max-w-3xl mx-auto px-5 sm:px-8">
-      <div class="mb-12 sm:mb-16">
+    <section id="faq" class="section relative overflow-x-clip max-w-3xl mx-auto px-5 sm:px-8">
+      <BrowserWindowOrnament
+        class="absolute top-6 right-5 sm:right-8 w-20 sm:w-24 text-vela-blue opacity-45 pointer-events-none hidden sm:block"
+      />
+      <div class="relative mb-12 sm:mb-16">
         <span class="mono-label text-slate-400 block mb-3">06</span>
         <h2 class="reveal font-display font-semibold text-4xl sm:text-5xl leading-[1.05] tracking-tight text-slate-900 max-w-3xl">
           {{ t('home.network.title') }}
@@ -450,7 +473,7 @@ onBeforeUnmount(() => {
       </div>
 
       <h3 class="sr-only">{{ t('home.faq.title') }}</h3>
-      <div class="reveal space-y-2">
+      <div class="reveal relative space-y-2">
         <div
           v-for="(faq, i) in faqs"
           :key="i"
@@ -478,8 +501,11 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 7. CTA: brand wash panel, closing the page -->
-    <section class="section bg-brand-gradient text-white text-center px-6">
-      <div class="reveal max-w-2xl mx-auto">
+    <section class="section relative overflow-x-clip bg-brand-gradient text-white text-center px-6">
+      <CompassRingOrnament
+        class="absolute top-6 right-5 sm:right-8 w-20 sm:w-24 text-white opacity-60 pointer-events-none hidden sm:block"
+      />
+      <div class="reveal relative max-w-2xl mx-auto">
         <h2 class="font-display font-semibold text-4xl sm:text-6xl leading-[1.05] tracking-tight">
           {{ t('home.cta.title') }}
         </h2>
