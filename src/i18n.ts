@@ -216,6 +216,9 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.faq.4.q': 'What does the in-browser proxy do?',
     'home.faq.4.a':
       'It routes browser traffic through an HTTP, HTTPS, SOCKS4, or SOCKS5 proxy you configure. It never touches device-wide network settings and never disconnects a VPN app.',
+    'home.faq.5.q': 'How do I contact support?',
+    'home.faq.5.a':
+      'Email support@ngambeg.com or use our Google Play developer page. That is also where you can request deletion of information you sent us by email.',
 
     'home.cta.title': 'Free on Android',
     'home.cta.body':
@@ -515,6 +518,9 @@ const messages: Record<Lang, Record<string, string>> = {
     'home.faq.4.q': 'Apa yang dilakukan proxy dalam browser?',
     'home.faq.4.a':
       'Ia mengarahkan lalu lintas browser melalui proxy HTTP, HTTPS, SOCKS4, atau SOCKS5 yang kamu atur. Tidak mengubah pengaturan jaringan perangkat dan tidak memutus aplikasi VPN.',
+    'home.faq.5.q': 'Bagaimana cara menghubungi dukungan?',
+    'home.faq.5.a':
+      'Email support@ngambeg.com atau gunakan halaman developer Google Play kami. Di alamat yang sama kamu juga bisa meminta penghapusan informasi yang kamu kirim lewat email.',
 
     'home.cta.title': 'Gratis di Android',
     'home.cta.body':

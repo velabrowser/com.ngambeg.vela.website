@@ -49,7 +49,7 @@
               class="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               @click="appsOpen = false"
             >
-              <img :src="app.icon" alt="" class="w-9 h-9 rounded-xl shrink-0" width="36" height="36" />
+              <img :src="app.icon" alt="" class="w-9 h-9 rounded-xl shrink-0" width="36" height="36" loading="lazy" decoding="async" />
               <span class="min-w-0">
                 <span class="flex items-center gap-1 font-semibold text-sm text-slate-900">
                   {{ app.name }}
@@ -132,7 +132,7 @@
           class="flex items-center gap-3 py-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
           @click="mobileMenuOpen = false"
         >
-          <img :src="app.icon" alt="" class="w-9 h-9 rounded-xl shrink-0" width="36" height="36" />
+          <img :src="app.icon" alt="" class="w-9 h-9 rounded-xl shrink-0" width="36" height="36" loading="lazy" decoding="async" />
           <span class="font-display font-medium text-lg tracking-tight text-slate-900">{{ app.name }}</span>
           <ArrowUpRight class="w-4 h-4 text-slate-400 ml-auto" />
         </a>

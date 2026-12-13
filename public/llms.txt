@@ -11,3 +11,18 @@
 - [Vela Uncensored Web Browser](https://vela.ngambeg.com/id): Vela Browser adalah browser Android yang mengutamakan privasi dengan uBlock Origin bawaan, DNS terenkripsi, proxy dalam browser, unduhan, dan torrent dengan persetujuan.
 - [Kebijakan Privasi](https://vela.ngambeg.com/id/p/privacy-policy): Bagaimana Vela Browser menangani informasi. Data penjelajahan tetap di perangkatmu. Tanpa akun, tanpa SDK iklan, dan tanpa analitik pihak ketiga.
 - [Syarat & Ketentuan](https://vela.ngambeg.com/id/p/terms-of-service): Syarat yang mengatur penggunaan Vela Browser, browser Android yang mengutamakan privasi dari Ngambeg Cyber Media.
+
+## Facts
+- Platform: Android
+- Price: Free
+- Publisher: Ngambeg Cyber Media (https://ngambeg.com/)
+- Google Play: https://play.google.com/store/apps/details?id=com.ngambeg.vela
+- Languages: English, Bahasa Indonesia
+- Advertising/data: No advertising SDKs and no third-party analytics; bookmarks, history, tabs, downloads, and settings stay on your device.
+- Key features:
+  - uBlock Origin
+  - Encrypted DNS
+  - Private tabs
+  - Quick-access home
+  - Download manager
+  - Page translation

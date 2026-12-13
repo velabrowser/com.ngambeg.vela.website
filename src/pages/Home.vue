@@ -72,6 +72,7 @@ const faqs = computed(() => [
   { q: t('home.faq.2.q'), a: t('home.faq.2.a') },
   { q: t('home.faq.3.q'), a: t('home.faq.3.a') },
   { q: t('home.faq.4.q'), a: t('home.faq.4.a') },
+  { q: t('home.faq.5.q'), a: t('home.faq.5.a') },
 ])
 
 /* ---- behaviour ----------------------------------------------------------- */
@@ -280,6 +281,7 @@ onBeforeUnmount(() => {
                   width="720"
                   height="1280"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div class="lg:hidden px-1 mt-6">
@@ -317,7 +319,7 @@ onBeforeUnmount(() => {
             <p class="text-base sm:text-lg leading-relaxed text-slate-500 max-w-[38ch]">{{ card.body }}</p>
           </div>
           <div class="mt-auto px-8 pt-2 fade-bottom">
-            <img :src="card.ill" alt="" class="mx-auto w-56 sm:w-72" width="240" height="240" loading="lazy" />
+            <img :src="card.ill" alt="" class="mx-auto w-56 sm:w-72" width="240" height="240" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -335,7 +337,7 @@ onBeforeUnmount(() => {
             <p class="text-sm leading-relaxed text-slate-500">{{ item.body }}</p>
           </div>
           <div class="mt-auto px-6 pt-2 fade-bottom">
-            <img :src="item.ill" alt="" class="mx-auto w-36 sm:w-44" width="240" height="240" loading="lazy" />
+            <img :src="item.ill" alt="" class="mx-auto w-36 sm:w-44" width="240" height="240" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -416,6 +418,7 @@ onBeforeUnmount(() => {
               width="800"
               height="1280"
               loading="lazy"
+              decoding="async"
               draggable="false"
             />
           </div>
@@ -427,6 +430,7 @@ onBeforeUnmount(() => {
               width="800"
               height="1280"
               loading="lazy"
+              decoding="async"
               draggable="false"
             />
           </div>
