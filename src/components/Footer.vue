@@ -11,19 +11,19 @@
       <nav class="flex flex-col items-center gap-3" aria-label="Footer">
         <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-500">
           <RouterLink
-            to="/"
+            :to="localizedPath('/')"
             class="hover:text-blue-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
           >
             {{ t('footer.home') }}
           </RouterLink>
           <RouterLink
-            to="/p/privacy-policy"
+            :to="localizedPath('/p/privacy-policy')"
             class="hover:text-blue-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
           >
             {{ t('nav.privacy') }}
           </RouterLink>
           <RouterLink
-            to="/p/terms-of-service"
+            :to="localizedPath('/p/terms-of-service')"
             class="hover:text-blue-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
           >
             {{ t('nav.terms') }}
@@ -66,6 +66,7 @@
 <script setup lang="ts">
 import {
   useI18n,
+  localizedPath,
   PLAY_STORE_URL,
   SUPPORT_EMAIL,
   DEVELOPER_URL,

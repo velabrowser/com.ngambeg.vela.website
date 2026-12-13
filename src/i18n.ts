@@ -632,7 +632,7 @@ watch(
   },
 )
 
-function setLang(next: Lang) {
+export function setLang(next: Lang) {
   lang.value = next === 'id' ? 'id' : 'en'
 }
 
@@ -644,9 +644,19 @@ function t(key: string): string {
   return messages[lang.value][key] ?? messages.en[key] ?? key
 }
 
-export function applyStoredLang() {
-  const stored = window.localStorage.getItem(STORAGE_KEY)
-  if (stored === 'id' || stored === 'en') setLang(stored)
+export function localeFromPath(path: string): Lang {
+  return path === '/id' || path.startsWith('/id/') ? 'id' : 'en'
+}
+
+export function stripLocalePrefix(path: string): string {
+  if (path === '/id') return '/'
+  return path.startsWith('/id/') ? path.slice(3) : path
+}
+
+export function localizedPath(path: string): string {
+  if (lang.value !== 'id') return path
+  if (path === '/id' || path.startsWith('/id/')) return path
+  return path === '/' ? '/id' : `/id${path}`
 }
 
 export function useI18n() {
@@ -690,10 +700,11 @@ export function useSeoMeta(path: MaybeRefOrGetter<string>, activeLang: MaybeRefO
     ([rawPath, currentLang]) => {
       if (typeof document === 'undefined') return
       const normalized = rawPath.replace(/\/+$/, '') || '/'
-      const key = ROUTE_SEO_KEYS[normalized] || 'home'
+      const basePath = normalized === '/id' ? '/' : normalized.startsWith('/id/') ? normalized.slice(3) : normalized
+      const key = ROUTE_SEO_KEYS[basePath] || 'home'
       const title = messages[currentLang][`seo.${key}.title`]
       const description = messages[currentLang][`seo.${key}.desc`]
-      const url = `${SITE_URL}${normalized === '/' ? '/' : normalized}`
+      const url = `${currentLang === 'id' ? (basePath === '/' ? '/id' : `/id${basePath}`) : basePath}`
 
       document.title = title
       setMetaByName('description', description)

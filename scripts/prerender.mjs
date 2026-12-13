@@ -11,18 +11,39 @@ const serverEntry = resolve(root, 'dist-server/entry-server.js');
 const routes = [
   {
     "path": "/",
-    "title": "Vela Browser - Privacy-first Android Browser",
+    "lang": "en",
+    "title": "Vela Uncensored Web Browser - Privacy-first Android Browser",
     "description": "Vela Browser is a privacy-first Android browser with built-in uBlock Origin, encrypted DNS, an in-browser proxy, downloads, and consent-gated torrents."
   },
   {
+    "path": "/id",
+    "lang": "id",
+    "title": "Vela Uncensored Web Browser - Browser Android yang Mengutamakan Privasi",
+    "description": "Vela Browser adalah browser Android yang mengutamakan privasi dengan uBlock Origin bawaan, DNS terenkripsi, proxy dalam browser, unduhan, dan torrent dengan persetujuan."
+  },
+  {
     "path": "/p/privacy-policy",
+    "lang": "en",
     "title": "Privacy Policy - Vela Browser",
     "description": "How Vela Browser handles information. Browsing data stays on your device. No accounts, no advertising SDKs, and no third-party analytics."
   },
   {
+    "path": "/id/p/privacy-policy",
+    "lang": "id",
+    "title": "Kebijakan Privasi - Vela Browser",
+    "description": "Bagaimana Vela Browser menangani informasi. Data penjelajahan tetap di perangkatmu. Tanpa akun, tanpa SDK iklan, dan tanpa analitik pihak ketiga."
+  },
+  {
     "path": "/p/terms-of-service",
+    "lang": "en",
     "title": "Terms of Service - Vela Browser",
     "description": "The terms that govern your use of Vela Browser, a privacy-first Android browser published by Ngambeg Cyber Media."
+  },
+  {
+    "path": "/id/p/terms-of-service",
+    "lang": "id",
+    "title": "Syarat & Ketentuan - Vela Browser",
+    "description": "Syarat yang mengatur penggunaan Vela Browser, browser Android yang mengutamakan privasi dari Ngambeg Cyber Media."
   }
 ];
 
@@ -78,6 +99,16 @@ function buildHtml({ title, description, path }) {
     `<meta name="twitter:description" content="${description}" />`,
   );
 
+  const basePath = path === '/id' ? '/' : path.startsWith('/id/') ? path.slice(3) : path
+  const enUrl = `${SITE_URL}${basePath}`
+  const idUrl = `${SITE_URL}${basePath === '/' ? '/id' : `/id${basePath}`}`
+  html = html.replace(/(<link rel="canonical[^>]*>)/, `$1
+    <link rel="alternate" hreflang="en" href="${enUrl}" />
+    <link rel="alternate" hreflang="id" href="${idUrl}" />
+    <link rel="alternate" hreflang="x-default" href="${enUrl}" />`)
+  if (path === '/id' || path.startsWith('/id/')) {
+    html = html.replace(/<html lang="[^"]*"/, '<html lang="id"')
+  }
   return html;
 }
 

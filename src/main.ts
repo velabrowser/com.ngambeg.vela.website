@@ -1,15 +1,24 @@
+import { watch } from 'vue'
 import { createApp } from './app'
-import { applyStoredLang } from './i18n'
+import { localeFromPath, localizedPath, stripLocalePrefix, useI18n } from './i18n'
 import './index.css'
 
 const { app, router } = createApp()
+const { lang, setLang } = useI18n()
 
-// Mount setelah router siap agar route awal terbaca benar saat hydration
-// (nav aktif & RouterView cocok dengan HTML prerender).
 router.isReady().then(() => {
+  // Locale mengikuti URL agar render pertama cocok dengan HTML prerender
+  // (EN untuk path biasa, ID untuk /id/...).
+  setLang(localeFromPath(router.currentRoute.value.path))
   app.mount('#app')
 
-  // Locale tersimpan diterapkan setelah mount: render pertama harus sama
-  // dengan HTML prerender (en) agar hydration tidak mismatch.
-  applyStoredLang()
+  // Toggle bahasa menavigasi ke URL lokal yang setara.
+  watch(lang, () => {
+    const current = router.currentRoute.value.path
+    const target = localizedPath(stripLocalePrefix(current))
+    if (target !== current) router.push(target)
+  })
+  router.afterEach((to) => {
+    setLang(localeFromPath(to.path))
+  })
 })

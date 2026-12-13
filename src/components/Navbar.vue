@@ -2,7 +2,7 @@
   <header class="fixed top-0 inset-x-0 z-50 nav-blur">
     <nav class="max-w-6xl mx-auto h-16 lg:h-[72px] px-5 sm:px-8 flex items-center justify-between">
       <RouterLink
-        to="/"
+        :to="localizedPath('/')"
         class="flex items-center gap-2.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
         @click="mobileMenuOpen = false"
       >
@@ -16,7 +16,7 @@
         <RouterLink
           v-for="item in navItems"
           :key="item.path"
-          :to="item.path"
+          :to="localizedPath(item.path)"
           class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
           :class="isActive(item) && 'text-slate-900'"
         >
@@ -113,7 +113,7 @@
       <RouterLink
         v-for="item in navItems"
         :key="item.path"
-        :to="item.path"
+        :to="localizedPath(item.path)"
         class="flex items-center justify-between font-display text-3xl tracking-tight text-slate-900 py-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
         @click="mobileMenuOpen = false"
       >
@@ -169,7 +169,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-vue-next'
-import { useI18n, PLAY_STORE_URL, type Lang } from '../i18n'
+import { useI18n, localizedPath, stripLocalePrefix, PLAY_STORE_URL, type Lang } from '../i18n'
 
 const route = useRoute()
 const { t, lang, setLang, toggle } = useI18n()
@@ -223,7 +223,7 @@ onBeforeUnmount(() => {
 const navItems = computed(() => [{ label: t('nav.features'), path: '/#features' }])
 
 function isActive(item: { path: string }) {
-  if (item.path.includes('#')) return route.path === '/' && route.hash === item.path.slice(1)
-  return route.path === item.path
+  if (item.path.includes('#')) return stripLocalePrefix(route.path) === '/' && route.hash === item.path.slice(1)
+  return stripLocalePrefix(route.path) === stripLocalePrefix(item.path)
 }
 </script>
