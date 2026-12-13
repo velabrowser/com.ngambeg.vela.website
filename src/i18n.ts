@@ -228,6 +228,7 @@ const messages: Record<Lang, Record<string, string>> = {
     'footer.play': 'Google Play',
     'footer.website': 'ngambeg.com',
     'footer.rights': 'All rights reserved.',
+    'footer.moreFrom': 'More from Ngambeg',
 
     'legal.eyebrow': 'Legal',
     'legal.back': 'Back to home',
@@ -530,6 +531,7 @@ const messages: Record<Lang, Record<string, string>> = {
     'footer.play': 'Google Play',
     'footer.website': 'ngambeg.com',
     'footer.rights': 'Seluruh hak dilindungi.',
+    'footer.moreFrom': 'Produk Ngambeg lainnya',
 
     'legal.eyebrow': 'Legal',
     'legal.back': 'Kembali ke beranda',

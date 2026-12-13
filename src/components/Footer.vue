@@ -56,6 +56,22 @@
         </div>
       </nav>
 
+      <div class="flex flex-col items-center gap-2">
+        <span class="text-xs font-medium text-slate-500">{{ t('footer.moreFrom') }}</span>
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-slate-400">
+          <a
+            v-for="p in MORE_FROM"
+            :key="p.url"
+            :href="p.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-blue-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
+          >
+            {{ p.name }}
+          </a>
+        </div>
+      </div>
+
       <p class="text-xs text-slate-400">
         &copy; 2026 {{ DEVELOPER_NAME }} (ngambeg.com). {{ t('footer.rights') }}
       </p>
@@ -74,4 +90,24 @@ import {
 } from '../i18n'
 
 const { t } = useI18n()
+
+const MORE_FROM = [
+  { name: 'Alarm', url: 'https://alarm.ngambeg.com' },
+  { name: 'AI Merah Putih', url: 'https://aimerahputih.ngambeg.com' },
+  { name: 'BlockIQ Puzzle', url: 'https://blockiqpuzzle.ngambeg.com' },
+  { name: 'Bounce Ball', url: 'https://bounce.ngambeg.com' },
+  { name: 'Compound Interest Calculator', url: 'https://compoundinterestcalculator.ngambeg.com' },
+  { name: 'Financial Toolkit', url: 'https://financialtoolkit.ngambeg.com' },
+  { name: 'Gabut', url: 'https://games.ngambeg.com' },
+  { name: 'InternetMeter', url: 'https://internetmeter.ngambeg.com' },
+  { name: 'Orange Novel', url: 'https://orangenovel.ngambeg.com' },
+  { name: 'PDF Toolkit', url: 'https://pdftoolkit.ngambeg.com' },
+  { name: 'Pejuang CPNS', url: 'https://pejuangcpns.ngambeg.com' },
+  { name: 'Psikotes', url: 'https://psikotes.ngambeg.com' },
+  { name: 'Sawit Run', url: 'https://sawitrun.ngambeg.com' },
+  { name: 'Seberapa Indonesia Kamu', url: 'https://seberapaindonesia.ngambeg.com' },
+  { name: 'SmashFest', url: 'https://smashfest.ngambeg.com' },
+  { name: 'WetonKu', url: 'https://wetonku.ngambeg.com' },
+  { name: 'Zombie Defense', url: 'https://zombie.ngambeg.com' },
+]
 </script>

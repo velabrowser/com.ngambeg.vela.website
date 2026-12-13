@@ -26,3 +26,4 @@
   - Quick-access home
   - Download manager
   - Page translation
+- Pricing: https://vela.ngambeg.com/pricing.md
