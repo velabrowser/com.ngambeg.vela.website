@@ -18,7 +18,7 @@ export const LAST_UPDATED = 'October 3, 2026'
 
 const messages: Record<Lang, Record<string, string>> = {
   en: {
-    'seo.home.title': 'Vela Browser - Privacy-first Android Browser',
+    'seo.home.title': 'Vela Uncensored Web Browser - Privacy-first Android Browser',
     'seo.home.desc':
       'Vela Browser is a privacy-first Android browser with built-in uBlock Origin, encrypted DNS, an in-browser proxy, downloads, and consent-gated torrents.',
     'seo.privacy.title': 'Privacy Policy - Vela Browser',
@@ -317,7 +317,7 @@ const messages: Record<Lang, Record<string, string>> = {
   },
 
   id: {
-    'seo.home.title': 'Vela Browser - Browser Android yang Mengutamakan Privasi',
+    'seo.home.title': 'Vela Uncensored Web Browser - Browser Android yang Mengutamakan Privasi',
     'seo.home.desc':
       'Vela Browser adalah browser Android yang mengutamakan privasi dengan uBlock Origin bawaan, DNS terenkripsi, proxy dalam browser, unduhan, dan torrent dengan persetujuan.',
     'seo.privacy.title': 'Kebijakan Privasi - Vela Browser',
