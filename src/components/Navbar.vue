@@ -40,7 +40,7 @@
           <div
             v-if="openPanel === panel.key"
             :id="`catalog-${panel.key}-panel`"
-            class="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[min(880px,94vw)] max-h-[70vh] overflow-y-auto rounded-2xl bg-white shadow-float p-4"
+            class="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[min(72rem,94vw)] max-h-[70vh] overflow-y-auto rounded-2xl bg-white shadow-float p-4"
           >
             <div v-if="panel.items.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
               <a
