@@ -38,9 +38,9 @@ Available routes:
 
 | Route | Page |
 | --- | --- |
-| `/` | Landing page |
-| `/p/privacy-policy` | Privacy Policy |
-| `/p/terms-of-service` | Terms of Service |
+| `/en` | Landing page (canonical EN; `/id` for Indonesian) |
+| `/en/p/privacy-policy` | Privacy Policy |
+| `/en/p/terms-of-service` | Terms of Service |
 
 The `/p/...` paths match `LegalDocuments.kt` in the Android app, so links opened
 from the app resolve correctly.

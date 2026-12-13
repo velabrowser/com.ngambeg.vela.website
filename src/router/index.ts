@@ -6,10 +6,12 @@ import TermsOfService from '../pages/TermsOfService.vue'
 export function createAppRouter(history: RouterHistory) {
   return createRouter({
     history,
+  // Skema URL bahasa: rute dasar EN berprefix /en/...; cerminan /id/... ditambahkan di app.ts.
+  // Path lama tanpa prefix ('/', '/p/...') bukan rute SPA, hanya stub redirect hasil prerender.
   routes: [
-    { path: '/', component: Home },
-    { path: '/p/privacy-policy', component: PrivacyPolicy },
-    { path: '/p/terms-of-service', component: TermsOfService },
+    { path: '/en', component: Home },
+    { path: '/en/p/privacy-policy', component: PrivacyPolicy },
+    { path: '/en/p/terms-of-service', component: TermsOfService },
   ],
   scrollBehavior(to) {
     if (to.hash) return { el: to.hash, behavior: 'smooth' }

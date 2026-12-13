@@ -284,7 +284,7 @@ const messages: Record<Lang, Record<string, string>> = {
       'Data stored on your device stays until you delete it in the app or uninstall Vela. To request deletion of information you sent us by email, contact support@ngambeg.com. You can also clear history, cookies, cache, and site data from within the browser at any time.',
     'privacy.s10Title': 'Changes to This Privacy Policy',
     'privacy.s10Body':
-      'We may update this policy from time to time. Changes appear on this page (https://vela.ngambeg.com/p/privacy-policy) with a new "Last updated" date.',
+      'We may update this policy from time to time. Changes appear on this page (https://vela.ngambeg.com/en/p/privacy-policy) with a new "Last updated" date.',
     'privacy.s11Title': 'Contact',
     'privacy.s11Body':
       'Questions about this policy? Email support@ngambeg.com or use our Google Play developer page.',
@@ -591,7 +591,7 @@ const messages: Record<Lang, Record<string, string>> = {
       'Data yang tersimpan di perangkatmu tetap ada sampai kamu menghapusnya di aplikasi atau menghapus Vela. Untuk meminta penghapusan informasi yang kamu kirim lewat email, hubungi support@ngambeg.com. Kamu juga dapat menghapus riwayat, cookie, cache, dan data situs dari dalam browser kapan saja.',
     'privacy.s10Title': 'Perubahan Kebijakan Privasi Ini',
     'privacy.s10Body':
-      'Kami dapat memperbarui kebijakan ini dari waktu ke waktu. Perubahan ditampilkan di halaman ini (https://vela.ngambeg.com/p/privacy-policy) dengan tanggal "Terakhir diperbarui" yang baru.',
+      'Kami dapat memperbarui kebijakan ini dari waktu ke waktu. Perubahan ditampilkan di halaman ini (https://vela.ngambeg.com/id/p/privacy-policy) dengan tanggal "Terakhir diperbarui" yang baru.',
     'privacy.s11Title': 'Kontak',
     'privacy.s11Body':
       'Ada pertanyaan tentang kebijakan ini? Email support@ngambeg.com atau gunakan halaman developer Google Play kami.',
@@ -660,19 +660,26 @@ function t(key: string): string {
   return messages[lang.value][key] ?? messages.en[key] ?? key
 }
 
+// Skema URL bahasa: URL kanonis selalu berprefix bahasa ('/en/...' untuk EN, '/id/...' untuk ID).
+// Path tanpa prefix adalah path dasar ('/', '/p/...'); path lama seperti itu bukan route SPA,
+// melainkan stub redirect hasil prerender. Tanpa prefix, locale jatuh ke 'en'.
 export function localeFromPath(path: string): Lang {
-  return path === '/id' || path.startsWith('/id/') ? 'id' : 'en'
+  if (path === '/id' || path.startsWith('/id/')) return 'id'
+  if (path === '/en' || path.startsWith('/en/')) return 'en'
+  return 'en'
 }
 
 export function stripLocalePrefix(path: string): string {
-  if (path === '/id') return '/'
-  return path.startsWith('/id/') ? path.slice(3) : path
+  if (path === '/en' || path === '/id') return '/'
+  if (path.startsWith('/en/') || path.startsWith('/id/')) return path.slice(3)
+  return path
 }
 
 export function localizedPath(path: string): string {
-  if (lang.value !== 'id') return path
-  if (path === '/id' || path.startsWith('/id/')) return path
-  return path === '/' ? '/id' : `/id${path}`
+  // Input path dasar (boleh sudah berprefix bahasa mana pun); hasil selalu berprefix bahasa aktif.
+  const base = stripLocalePrefix(path)
+  const prefix = lang.value === 'id' ? '/id' : '/en'
+  return base === '/' ? prefix : `${prefix}${base}`
 }
 
 export function useI18n() {
@@ -716,11 +723,13 @@ export function useSeoMeta(path: MaybeRefOrGetter<string>, activeLang: MaybeRefO
     ([rawPath, currentLang]) => {
       if (typeof document === 'undefined') return
       const normalized = rawPath.replace(/\/+$/, '') || '/'
-      const basePath = normalized === '/id' ? '/' : normalized.startsWith('/id/') ? normalized.slice(3) : normalized
+      // Path dasar tanpa prefix bahasa; canonical dibangun ulang dengan prefix bahasa aktif (/en atau /id).
+      const basePath = stripLocalePrefix(normalized)
       const key = ROUTE_SEO_KEYS[basePath] || 'home'
       const title = messages[currentLang][`seo.${key}.title`]
       const description = messages[currentLang][`seo.${key}.desc`]
-      const url = `${currentLang === 'id' ? (basePath === '/' ? '/id' : `/id${basePath}`) : basePath}`
+      const prefix = currentLang === 'id' ? '/id' : '/en'
+      const url = basePath === '/' ? prefix : `${prefix}${basePath}`
 
       document.title = title
       setMetaByName('description', description)

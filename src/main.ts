@@ -8,7 +8,7 @@ const { lang, setLang } = useI18n()
 
 router.isReady().then(() => {
   // Locale mengikuti URL agar render pertama cocok dengan HTML prerender
-  // (EN untuk path biasa, ID untuk /id/...).
+  // (EN untuk /en/..., ID untuk /id/...; path lama tanpa prefix adalah stub redirect, bukan SPA).
   setLang(localeFromPath(router.currentRoute.value.path))
   app.mount('#app')
 
