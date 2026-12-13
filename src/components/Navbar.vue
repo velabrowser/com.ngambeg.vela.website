@@ -38,24 +38,44 @@
 
           <div
             v-if="appsOpen"
-            class="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-80 rounded-2xl bg-white shadow-float p-2"
+            class="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[340px] max-h-[70vh] overflow-y-auto rounded-2xl bg-white shadow-float p-2"
           >
+            <template v-if="groups.length">
+              <div v-for="group in groups" :key="group.label">
+                <span class="mono-label block px-3 pt-2 pb-1 text-slate-400">{{ group.label }}</span>
+                <a
+                  v-for="item in group.items"
+                  :key="item.url"
+                  :href="item.url"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  @click="appsOpen = false"
+                >
+                  <img v-if="item.icon" :src="item.icon" alt="" class="w-9 h-9 rounded-xl shrink-0" width="36" height="36" loading="lazy" decoding="async" />
+                  <span class="min-w-0">
+                    <span class="flex items-center gap-1 font-semibold text-sm text-slate-900">
+                      {{ item.name }}
+                      <ArrowUpRight class="w-3 h-3 text-slate-400" />
+                    </span>
+                    <span v-if="desc(item)" class="block text-xs leading-relaxed text-slate-500 mt-0.5">{{ desc(item) }}</span>
+                  </span>
+                </a>
+              </div>
+            </template>
             <a
-              v-for="app in apps"
-              :key="app.url"
-              :href="app.url"
+              v-else
+              :href="FALLBACK_ITEM.url"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
               class="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               @click="appsOpen = false"
             >
-              <img :src="app.icon" alt="" class="w-9 h-9 rounded-xl shrink-0" width="36" height="36" loading="lazy" decoding="async" />
               <span class="min-w-0">
                 <span class="flex items-center gap-1 font-semibold text-sm text-slate-900">
-                  {{ app.name }}
+                  {{ FALLBACK_ITEM.name }}
                   <ArrowUpRight class="w-3 h-3 text-slate-400" />
                 </span>
-                <span class="block text-xs leading-relaxed text-slate-500 mt-0.5">{{ app.body }}</span>
               </span>
             </a>
           </div>
@@ -122,18 +142,33 @@
       </RouterLink>
 
       <div class="mt-6">
-        <span class="mono-label text-slate-400 block mb-1">{{ t('nav.apps') }}</span>
+        <template v-if="groups.length">
+          <div v-for="group in groups" :key="group.label" class="mt-4 first:mt-0">
+            <span class="mono-label text-slate-400 block mb-1">{{ group.label }}</span>
+            <a
+              v-for="item in group.items"
+              :key="item.url"
+              :href="item.url"
+              target="_blank"
+              rel="noopener"
+              class="flex items-center gap-3 py-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
+              @click="mobileMenuOpen = false"
+            >
+              <img v-if="item.icon" :src="item.icon" alt="" class="w-9 h-9 rounded-xl shrink-0" width="36" height="36" loading="lazy" decoding="async" />
+              <span class="font-display font-medium text-lg tracking-tight text-slate-900">{{ item.name }}</span>
+              <ArrowUpRight class="w-4 h-4 text-slate-400 ml-auto" />
+            </a>
+          </div>
+        </template>
         <a
-          v-for="app in apps"
-          :key="app.url"
-          :href="app.url"
+          v-else
+          :href="FALLBACK_ITEM.url"
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noopener"
           class="flex items-center gap-3 py-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
           @click="mobileMenuOpen = false"
         >
-          <img :src="app.icon" alt="" class="w-9 h-9 rounded-xl shrink-0" width="36" height="36" loading="lazy" decoding="async" />
-          <span class="font-display font-medium text-lg tracking-tight text-slate-900">{{ app.name }}</span>
+          <span class="font-display font-medium text-lg tracking-tight text-slate-900">{{ FALLBACK_ITEM.name }}</span>
           <ArrowUpRight class="w-4 h-4 text-slate-400 ml-auto" />
         </a>
       </div>
@@ -177,26 +212,60 @@ const { t, lang, setLang, toggle } = useI18n()
 const mobileMenuOpen = ref(false)
 const langCodes: Lang[] = ['en', 'id']
 
-const apps = computed(() => [
-  {
-    name: t('apps.wetonku.name'),
-    body: t('apps.wetonku.body'),
-    icon: '/apps/wetonku.png',
-    url: 'https://wetonku.ngambeg.com',
-  },
-  {
-    name: t('apps.pejuangcpns.name'),
-    body: t('apps.pejuangcpns.body'),
-    icon: '/apps/pejuangcpns.png',
-    url: 'https://pejuangcpns.ngambeg.com',
-  },
-  {
-    name: t('apps.compound.name'),
-    body: t('apps.compound.body'),
-    icon: '/apps/compound-interest.png',
-    url: 'https://compoundinterestcalculator.ngambeg.com',
-  },
-])
+interface CatalogItem {
+  name: string
+  url: string
+  icon: string
+  description?: Partial<Record<Lang, string>>
+}
+
+interface Catalog {
+  apps: CatalogItem[]
+  games: CatalogItem[]
+}
+
+const catalog = ref<Catalog>({ apps: [], games: [] })
+const FALLBACK_ITEM: CatalogItem = { name: 'Ngambeg Cyber Media', url: 'https://www.ngambeg.com', icon: '' }
+
+function isValidItem(v: unknown): v is CatalogItem {
+  if (!v || typeof v !== 'object') return false
+  const item = v as CatalogItem
+  if (typeof item.name !== 'string' || !item.name || typeof item.url !== 'string' || !item.url) return false
+  try {
+    return new URL(item.url).hostname !== 'vela.ngambeg.com'
+  } catch {
+    return false
+  }
+}
+
+let catalogPromise: Promise<Catalog> | null = null
+function loadCatalog(): Promise<Catalog> {
+  catalogPromise ??= (async () => {
+    try {
+      const res = await fetch('https://www.ngambeg.com/catalog.json')
+      if (!res.ok) throw new Error(String(res.status))
+      const data = (await res.json()) as Partial<Catalog>
+      return {
+        apps: Array.isArray(data.apps) ? data.apps.filter(isValidItem) : [],
+        games: Array.isArray(data.games) ? data.games.filter(isValidItem) : [],
+      }
+    } catch {
+      return { apps: [], games: [] }
+    }
+  })()
+  return catalogPromise
+}
+
+const groups = computed(() =>
+  [
+    { label: t('nav.apps'), items: catalog.value.apps },
+    { label: t('nav.games'), items: catalog.value.games },
+  ].filter((g) => g.items.length > 0),
+)
+
+function desc(item: CatalogItem) {
+  return item.description?.[lang.value] || item.description?.en || ''
+}
 
 // Dropdown closes on outside click and Escape; both listeners stay scoped to it.
 const appsOpen = ref(false)
@@ -211,6 +280,9 @@ function onKeydown(e: KeyboardEvent) {
 }
 
 onMounted(() => {
+  void loadCatalog().then((c) => {
+    catalog.value = c
+  })
   document.addEventListener('pointerdown', onPointerDown)
   window.addEventListener('keydown', onKeydown)
 })

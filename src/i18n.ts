@@ -128,6 +128,7 @@ const messages: Record<Lang, Record<string, string>> = {
     'nav.download': 'Download',
 
     'nav.apps': 'Apps',
+    'nav.games': 'Games',
     'apps.wetonku.name': 'WetonKu',
     'apps.wetonku.body': 'Javanese weton, primbon, and calendar, offline.',
     'apps.pejuangcpns.name': 'Pejuang CPNS',
@@ -432,6 +433,7 @@ const messages: Record<Lang, Record<string, string>> = {
     'nav.download': 'Unduh',
 
     'nav.apps': 'Aplikasi',
+    'nav.games': 'Game',
     'apps.wetonku.name': 'WetonKu',
     'apps.wetonku.body': 'Weton, primbon, dan kalender Jawa, offline.',
     'apps.pejuangcpns.name': 'Pejuang CPNS',
