@@ -617,10 +617,8 @@ const messages: Record<Lang, Record<string, string>> = {
 }
 
 function detectLang(): Lang {
-  if (typeof window === 'undefined') return 'en'
-  const stored = window.localStorage.getItem(STORAGE_KEY)
-  if (stored === 'id' || stored === 'en') return stored
-  // Default to English for first-time visitors.
+  // Always 'en' at init: first client render must match prerendered HTML (en).
+  // Stored locale is applied after mount via applyStoredLang() in main.ts.
   return 'en'
 }
 
@@ -632,7 +630,6 @@ watch(
     if (typeof document !== 'undefined') document.documentElement.lang = value
     if (typeof window !== 'undefined') window.localStorage.setItem(STORAGE_KEY, value)
   },
-  { immediate: true },
 )
 
 function setLang(next: Lang) {
@@ -645,6 +642,11 @@ function toggle() {
 
 function t(key: string): string {
   return messages[lang.value][key] ?? messages.en[key] ?? key
+}
+
+export function applyStoredLang() {
+  const stored = window.localStorage.getItem(STORAGE_KEY)
+  if (stored === 'id' || stored === 'en') setLang(stored)
 }
 
 export function useI18n() {
@@ -679,13 +681,14 @@ const ROUTE_SEO_KEYS: Record<string, string> = {
 /**
  * Keeps the document title, description, canonical and social meta tags in sync
  * with the active route and language. The crawler-facing values are produced at
- * build time by scripts/seo.mjs; this handles client-side navigation and the
+ * build time by scripts/prerender.mjs; this handles client-side navigation and the
  * language toggle.
  */
 export function useSeoMeta(path: MaybeRefOrGetter<string>, activeLang: MaybeRefOrGetter<Lang>) {
   watch(
     () => [toValue(path), toValue(activeLang)] as const,
     ([rawPath, currentLang]) => {
+      if (typeof document === 'undefined') return
       const normalized = rawPath.replace(/\/+$/, '') || '/'
       const key = ROUTE_SEO_KEYS[normalized] || 'home'
       const title = messages[currentLang][`seo.${key}.title`]

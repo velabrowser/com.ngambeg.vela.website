@@ -42,7 +42,49 @@
       content="A privacy-first Android browser with built-in uBlock Origin, encrypted DNS, and an in-browser proxy."
     />
     <meta name="twitter:image" content="https://vela.ngambeg.com/vela_logo.png" />
-  </head>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ngambeg.com/#organization",
+      "name": "Ngambeg Cyber Media",
+      "url": "https://ngambeg.com/",
+      "logo": "https://ngambeg.com/ngambeg_logo.png",
+      "email": "support@ngambeg.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vela.ngambeg.com/#website",
+      "url": "https://vela.ngambeg.com/",
+      "name": "Vela Browser",
+      "publisher": {
+        "@id": "https://ngambeg.com/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://vela.ngambeg.com/#app",
+      "name": "Vela Browser",
+      "url": "https://vela.ngambeg.com/",
+      "description": "Vela Browser is a privacy-first Android browser with built-in uBlock Origin, encrypted DNS, an in-browser proxy, downloads, and consent-gated torrents.",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Android",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://ngambeg.com/#organization"
+      },
+      "image": "https://vela.ngambeg.com/vela_logo.png"
+    }
+  ]
+}
+</script>
+</head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-cyan-500 selection:text-white">
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -6,23 +6,28 @@ const SITE_URL = 'https://vela.ngambeg.com';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = resolve(root, 'dist');
 const templatePath = resolve(distDir, 'index.html');
+const serverEntry = resolve(root, 'dist-server/entry-server.js');
 
 const routes = [
   {
-    path: '/p/privacy-policy',
-    title: 'Privacy Policy - Vela Browser',
-    description:
-      'How Vela Browser handles information. Browsing data stays on your device. No accounts, no advertising SDKs, and no third-party analytics.',
+    "path": "/",
+    "title": "Vela Browser - Privacy-first Android Browser",
+    "description": "Vela Browser is a privacy-first Android browser with built-in uBlock Origin, encrypted DNS, an in-browser proxy, downloads, and consent-gated torrents."
   },
   {
-    path: '/p/terms-of-service',
-    title: 'Terms of Service - Vela Browser',
-    description:
-      'The terms that govern your use of Vela Browser, a privacy-first Android browser published by Ngambeg Cyber Media.',
+    "path": "/p/privacy-policy",
+    "title": "Privacy Policy - Vela Browser",
+    "description": "How Vela Browser handles information. Browsing data stays on your device. No accounts, no advertising SDKs, and no third-party analytics."
   },
+  {
+    "path": "/p/terms-of-service",
+    "title": "Terms of Service - Vela Browser",
+    "description": "The terms that govern your use of Vela Browser, a privacy-first Android browser published by Ngambeg Cyber Media."
+  }
 ];
 
 const template = readFileSync(templatePath, 'utf8');
+const { render } = await import(serverEntry);
 
 function replaceTag(html, pattern, replacement) {
   if (!pattern.test(html)) {
@@ -33,6 +38,7 @@ function replaceTag(html, pattern, replacement) {
 
 function buildHtml({ title, description, path }) {
   const url = `${SITE_URL}${path}`;
+
   let html = template;
 
   html = replaceTag(html, /<title>[\s\S]*?<\/title>/, `<title>${title}</title>`);
@@ -76,8 +82,17 @@ function buildHtml({ title, description, path }) {
 }
 
 for (const route of routes) {
-  const outDir = resolve(distDir, route.path.replace(/^\//, ''));
-  mkdirSync(outDir, { recursive: true });
-  writeFileSync(resolve(outDir, 'index.html'), buildHtml(route), 'utf8');
-  console.log(`seo: wrote ${route.path}/index.html`);
+  const appHtml = await render(route.path);
+  let html = buildHtml(route);
+  html = replaceTag(html, /<div id="app"><\/div>/, `<div id="app">${appHtml}</div>`);
+
+  const outPath =
+    route.path === '/'
+      ? templatePath
+      : resolve(distDir, route.path.replace(/^\//, ''), 'index.html');
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, html, 'utf8');
+  console.log(`prerender: wrote ${route.path}`);
 }
+
+rmSync(resolve(root, 'dist-server'), { recursive: true, force: true });

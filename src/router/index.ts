@@ -1,10 +1,11 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, type RouterHistory } from 'vue-router'
 import Home from '../pages/Home.vue'
 import PrivacyPolicy from '../pages/PrivacyPolicy.vue'
 import TermsOfService from '../pages/TermsOfService.vue'
 
-const router = createRouter({
-  history: createWebHistory(),
+export function createAppRouter(history: RouterHistory) {
+  return createRouter({
+    history,
   routes: [
     { path: '/', component: Home },
     { path: '/p/privacy-policy', component: PrivacyPolicy },
@@ -16,4 +17,4 @@ const router = createRouter({
   },
 })
 
-export default router
+}

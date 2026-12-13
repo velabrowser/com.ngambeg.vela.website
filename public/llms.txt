@@ -1,0 +1,8 @@
+# Vela Browser
+
+> Vela Browser is a privacy-first Android browser with built-in uBlock Origin, encrypted DNS, an in-browser proxy, downloads, and consent-gated torrents.
+
+## Pages
+- [Vela Browser](https://vela.ngambeg.com/): Vela Browser is a privacy-first Android browser with built-in uBlock Origin, encrypted DNS, an in-browser proxy, downloads, and consent-gated torrents.
+- [Privacy Policy](https://vela.ngambeg.com/p/privacy-policy): How Vela Browser handles information. Browsing data stays on your device. No accounts, no advertising SDKs, and no third-party analytics.
+- [Terms of Service](https://vela.ngambeg.com/p/terms-of-service): The terms that govern your use of Vela Browser, a privacy-first Android browser published by Ngambeg Cyber Media.
