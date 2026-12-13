@@ -36,56 +36,58 @@
             {{ panel.label }}
             <ChevronDown class="w-3.5 h-3.5 transition-transform duration-200" :class="openPanel === panel.key && 'rotate-180'" />
           </button>
+        </div>
+      </div>
 
-          <div
-            v-if="openPanel === panel.key"
-            :id="`catalog-${panel.key}-panel`"
-            class="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[min(72rem,94vw)] max-h-[70vh] overflow-y-auto rounded-2xl bg-white shadow-float p-4"
-          >
-            <div v-if="panel.items.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-              <a
-                v-for="item in panel.items"
-                :key="item.url"
-                :href="item.url"
-                target="_blank"
-                rel="noopener"
-                class="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                @click="openPanel = null"
-              >
-                <img v-if="item.icon" :src="item.icon" alt="" class="w-10 h-10 rounded-xl shrink-0" width="40" height="40" loading="lazy" decoding="async" />
-                <span class="min-w-0">
-                  <span class="flex flex-wrap items-center gap-1.5 font-semibold text-sm text-slate-900">
-                    {{ item.name }}
-                    <span
-                      class="rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none"
-                      :class="isPublished(item) ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'"
-                    >
-                      {{ isPublished(item) ? t('catalog.published') : t('catalog.unpublished') }}
-                    </span>
-                    <ArrowUpRight class="w-3 h-3 text-slate-400" />
-                  </span>
-                  <span v-if="desc(item)" class="block text-xs leading-relaxed text-slate-500 mt-0.5 line-clamp-2">{{ desc(item) }}</span>
-                </span>
-              </a>
-            </div>
+      <template v-for="panel in panels" :key="`mega-${panel.key}`">
+        <div
+          v-if="openPanel === panel.key"
+          :id="`catalog-${panel.key}-panel`"
+          class="absolute inset-x-0 top-full mt-3 w-auto max-h-[70vh] overflow-y-auto rounded-2xl bg-white shadow-float p-4"
+        >
+          <div v-if="panel.items.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
             <a
-              v-else
-              :href="FALLBACK_ITEM.url"
+              v-for="item in panel.items"
+              :key="item.url"
+              :href="item.url"
               target="_blank"
               rel="noopener"
               class="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               @click="openPanel = null"
             >
+              <img v-if="item.icon" :src="item.icon" alt="" class="w-10 h-10 rounded-xl shrink-0" width="40" height="40" loading="lazy" decoding="async" />
               <span class="min-w-0">
-                <span class="flex items-center gap-1 font-semibold text-sm text-slate-900">
-                  {{ FALLBACK_ITEM.name }}
+                <span class="flex flex-wrap items-center gap-1.5 font-semibold text-sm text-slate-900">
+                  {{ item.name }}
+                  <span
+                    class="rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none"
+                    :class="isPublished(item) ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'"
+                  >
+                    {{ isPublished(item) ? t('catalog.published') : t('catalog.unpublished') }}
+                  </span>
                   <ArrowUpRight class="w-3 h-3 text-slate-400" />
                 </span>
+                <span v-if="desc(item)" class="block text-xs leading-relaxed text-slate-500 mt-0.5 line-clamp-2">{{ desc(item) }}</span>
               </span>
             </a>
           </div>
+          <a
+            v-else
+            :href="FALLBACK_ITEM.url"
+            target="_blank"
+            rel="noopener"
+            class="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            @click="openPanel = null"
+          >
+            <span class="min-w-0">
+              <span class="flex items-center gap-1 font-semibold text-sm text-slate-900">
+                {{ FALLBACK_ITEM.name }}
+                <ArrowUpRight class="w-3 h-3 text-slate-400" />
+              </span>
+            </span>
+          </a>
         </div>
-      </div>
+      </template>
 
       <div class="flex items-center gap-4">
         <div class="hidden sm:flex items-center gap-2">
