@@ -129,6 +129,8 @@ const messages: Record<Lang, Record<string, string>> = {
 
     'nav.apps': 'Apps',
     'nav.games': 'Games',
+    'catalog.published': 'On Google Play',
+    'catalog.unpublished': 'Not yet on Play',
     'apps.wetonku.name': 'WetonKu',
     'apps.wetonku.body': 'Javanese weton, primbon, and calendar, offline.',
     'apps.pejuangcpns.name': 'Pejuang CPNS',
@@ -434,6 +436,8 @@ const messages: Record<Lang, Record<string, string>> = {
 
     'nav.apps': 'Aplikasi',
     'nav.games': 'Game',
+    'catalog.published': 'Di Google Play',
+    'catalog.unpublished': 'Belum di Play',
     'apps.wetonku.name': 'WetonKu',
     'apps.wetonku.body': 'Weton, primbon, dan kalender Jawa, offline.',
     'apps.pejuangcpns.name': 'Pejuang CPNS',

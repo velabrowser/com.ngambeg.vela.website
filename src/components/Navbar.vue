@@ -1,6 +1,6 @@
 <template>
-  <header class="fixed top-0 inset-x-0 z-50 nav-blur">
-    <nav class="max-w-6xl mx-auto h-16 lg:h-[72px] px-5 sm:px-8 flex items-center justify-between">
+  <header ref="navRoot" class="fixed top-0 inset-x-0 z-50 nav-blur">
+    <nav class="relative max-w-6xl mx-auto h-16 lg:h-[72px] px-5 sm:px-8 flex items-center justify-between">
       <RouterLink
         :to="localizedPath('/')"
         class="flex items-center gap-2.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
@@ -23,53 +23,58 @@
           {{ item.label }}
         </RouterLink>
 
-        <div ref="appsRef" class="relative">
+        <div v-for="panel in panels" :key="panel.key">
           <button
             type="button"
             class="flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
-            :class="appsOpen && 'text-slate-900'"
-            :aria-expanded="appsOpen"
+            :class="openPanel === panel.key && 'text-slate-900'"
+            :aria-expanded="openPanel === panel.key"
+            :aria-controls="`catalog-${panel.key}-panel`"
             aria-haspopup="true"
-            @click="appsOpen = !appsOpen"
+            @click="togglePanel(panel.key)"
           >
-            {{ t('nav.apps') }}
-            <ChevronDown class="w-3.5 h-3.5 transition-transform duration-200" :class="appsOpen && 'rotate-180'" />
+            {{ panel.label }}
+            <ChevronDown class="w-3.5 h-3.5 transition-transform duration-200" :class="openPanel === panel.key && 'rotate-180'" />
           </button>
 
           <div
-            v-if="appsOpen"
-            class="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[340px] max-h-[70vh] overflow-y-auto rounded-2xl bg-white shadow-float p-2"
+            v-if="openPanel === panel.key"
+            :id="`catalog-${panel.key}-panel`"
+            class="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[min(880px,94vw)] max-h-[70vh] overflow-y-auto rounded-2xl bg-white shadow-float p-4"
           >
-            <template v-if="groups.length">
-              <div v-for="group in groups" :key="group.label">
-                <span class="mono-label block px-3 pt-2 pb-1 text-slate-400">{{ group.label }}</span>
-                <a
-                  v-for="item in group.items"
-                  :key="item.url"
-                  :href="item.url"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                  @click="appsOpen = false"
-                >
-                  <img v-if="item.icon" :src="item.icon" alt="" class="w-9 h-9 rounded-xl shrink-0" width="36" height="36" loading="lazy" decoding="async" />
-                  <span class="min-w-0">
-                    <span class="flex items-center gap-1 font-semibold text-sm text-slate-900">
-                      {{ item.name }}
-                      <ArrowUpRight class="w-3 h-3 text-slate-400" />
+            <div v-if="panel.items.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              <a
+                v-for="item in panel.items"
+                :key="item.url"
+                :href="item.url"
+                target="_blank"
+                rel="noopener"
+                class="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                @click="openPanel = null"
+              >
+                <img v-if="item.icon" :src="item.icon" alt="" class="w-10 h-10 rounded-xl shrink-0" width="40" height="40" loading="lazy" decoding="async" />
+                <span class="min-w-0">
+                  <span class="flex flex-wrap items-center gap-1.5 font-semibold text-sm text-slate-900">
+                    {{ item.name }}
+                    <span
+                      class="rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none"
+                      :class="isPublished(item) ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'"
+                    >
+                      {{ isPublished(item) ? t('catalog.published') : t('catalog.unpublished') }}
                     </span>
-                    <span v-if="desc(item)" class="block text-xs leading-relaxed text-slate-500 mt-0.5">{{ desc(item) }}</span>
+                    <ArrowUpRight class="w-3 h-3 text-slate-400" />
                   </span>
-                </a>
-              </div>
-            </template>
+                  <span v-if="desc(item)" class="block text-xs leading-relaxed text-slate-500 mt-0.5 line-clamp-2">{{ desc(item) }}</span>
+                </span>
+              </a>
+            </div>
             <a
               v-else
               :href="FALLBACK_ITEM.url"
               target="_blank"
               rel="noopener"
               class="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-              @click="appsOpen = false"
+              @click="openPanel = null"
             >
               <span class="min-w-0">
                 <span class="flex items-center gap-1 font-semibold text-sm text-slate-900">
@@ -142,11 +147,11 @@
       </RouterLink>
 
       <div class="mt-6">
-        <template v-if="groups.length">
-          <div v-for="group in groups" :key="group.label" class="mt-4 first:mt-0">
-            <span class="mono-label text-slate-400 block mb-1">{{ group.label }}</span>
+        <div v-for="panel in panels" :key="panel.key" class="mt-4 first:mt-0">
+          <span class="mono-label text-slate-400 block mb-1">{{ panel.label }}</span>
+          <template v-if="panel.items.length">
             <a
-              v-for="item in group.items"
+              v-for="item in panel.items"
               :key="item.url"
               :href="item.url"
               target="_blank"
@@ -154,23 +159,31 @@
               class="flex items-center gap-3 py-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
               @click="mobileMenuOpen = false"
             >
-              <img v-if="item.icon" :src="item.icon" alt="" class="w-9 h-9 rounded-xl shrink-0" width="36" height="36" loading="lazy" decoding="async" />
-              <span class="font-display font-medium text-lg tracking-tight text-slate-900">{{ item.name }}</span>
-              <ArrowUpRight class="w-4 h-4 text-slate-400 ml-auto" />
+              <img v-if="item.icon" :src="item.icon" alt="" class="w-10 h-10 rounded-xl shrink-0" width="40" height="40" loading="lazy" decoding="async" />
+              <span class="flex flex-wrap items-center gap-2 font-display font-medium text-lg tracking-tight text-slate-900">
+                {{ item.name }}
+                <span
+                  class="rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none"
+                  :class="isPublished(item) ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'"
+                >
+                  {{ isPublished(item) ? t('catalog.published') : t('catalog.unpublished') }}
+                </span>
+              </span>
+              <ArrowUpRight class="w-4 h-4 text-slate-400 ml-auto shrink-0" />
             </a>
-          </div>
-        </template>
-        <a
-          v-else
-          :href="FALLBACK_ITEM.url"
-          target="_blank"
-          rel="noopener"
-          class="flex items-center gap-3 py-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
-          @click="mobileMenuOpen = false"
-        >
-          <span class="font-display font-medium text-lg tracking-tight text-slate-900">{{ FALLBACK_ITEM.name }}</span>
-          <ArrowUpRight class="w-4 h-4 text-slate-400 ml-auto" />
-        </a>
+          </template>
+          <a
+            v-else
+            :href="FALLBACK_ITEM.url"
+            target="_blank"
+            rel="noopener"
+            class="flex items-center gap-3 py-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
+            @click="mobileMenuOpen = false"
+          >
+            <span class="font-display font-medium text-lg tracking-tight text-slate-900">{{ FALLBACK_ITEM.name }}</span>
+            <ArrowUpRight class="w-4 h-4 text-slate-400 ml-auto" />
+          </a>
+        </div>
       </div>
 
       <div class="mt-auto flex items-center justify-between gap-4">
@@ -217,6 +230,8 @@ interface CatalogItem {
   url: string
   icon: string
   description?: Partial<Record<Lang, string>>
+  published?: boolean
+  playUrl?: string
 }
 
 interface Catalog {
@@ -256,27 +271,33 @@ function loadCatalog(): Promise<Catalog> {
   return catalogPromise
 }
 
-const groups = computed(() =>
-  [
-    { label: t('nav.apps'), items: catalog.value.apps },
-    { label: t('nav.games'), items: catalog.value.games },
-  ].filter((g) => g.items.length > 0),
-)
+const panels = computed(() => [
+  { key: 'apps' as const, label: t('nav.apps'), items: catalog.value.apps },
+  { key: 'games' as const, label: t('nav.games'), items: catalog.value.games },
+])
 
 function desc(item: CatalogItem) {
   return item.description?.[lang.value] || item.description?.en || ''
 }
 
-// Dropdown closes on outside click and Escape; both listeners stay scoped to it.
-const appsOpen = ref(false)
-const appsRef = ref<HTMLElement | null>(null)
+function isPublished(item: CatalogItem) {
+  return Boolean(item.published || item.playUrl)
+}
+
+// Mega panels close on outside click and Escape; both listeners stay scoped to them.
+const openPanel = ref<'apps' | 'games' | null>(null)
+const navRoot = ref<HTMLElement | null>(null)
+
+function togglePanel(key: 'apps' | 'games') {
+  openPanel.value = openPanel.value === key ? null : key
+}
 
 function onPointerDown(e: PointerEvent) {
-  if (appsOpen.value && !appsRef.value?.contains(e.target as Node)) appsOpen.value = false
+  if (openPanel.value && !navRoot.value?.contains(e.target as Node)) openPanel.value = null
 }
 
 function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape') appsOpen.value = false
+  if (e.key === 'Escape') openPanel.value = null
 }
 
 onMounted(() => {
