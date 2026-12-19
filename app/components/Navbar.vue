@@ -1,8 +1,8 @@
 <template>
   <header ref="navRoot" class="fixed top-0 inset-x-0 z-50 nav-blur">
     <nav class="relative max-w-6xl mx-auto h-16 lg:h-[72px] px-5 sm:px-8 flex items-center justify-between">
-      <RouterLink
-        :to="localizedPath('/')"
+      <NuxtLink
+        :to="localePath('/')"
         class="flex items-center gap-2.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
         @click="mobileMenuOpen = false"
       >
@@ -10,18 +10,18 @@
         <span class="font-display font-bold text-sm tracking-tight text-slate-900">
           {{ t('brand.name') }}
         </span>
-      </RouterLink>
+      </NuxtLink>
 
       <div class="hidden md:flex items-center gap-7">
-        <RouterLink
+        <NuxtLink
           v-for="item in navItems"
           :key="item.path"
-          :to="localizedPath(item.path)"
+          :to="localePath(item.path)"
           class="text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
           :class="isActive(item) && 'text-slate-900'"
         >
           {{ item.label }}
-        </RouterLink>
+        </NuxtLink>
 
         <div v-for="panel in panels" :key="panel.key">
           <button
@@ -95,9 +95,9 @@
             v-for="code in langCodes"
             :key="code"
             @click="setLang(code)"
-            :aria-pressed="lang === code"
+            :aria-pressed="locale === code"
             class="text-xs font-bold uppercase tracking-wide transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
-            :class="lang === code ? 'text-slate-900' : 'text-slate-400 hover:text-slate-900'"
+            :class="locale === code ? 'text-slate-900' : 'text-slate-400 hover:text-slate-900'"
           >
             {{ code }}
           </button>
@@ -114,11 +114,11 @@
         </a>
 
         <button
-          @click="toggle()"
+          @click="setLang(locale === 'id' ? 'en' : 'id')"
           class="sm:hidden text-xs font-bold uppercase tracking-wide text-slate-900 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
           aria-label="Toggle language"
         >
-          {{ lang.toUpperCase() }}
+          {{ locale.toUpperCase() }}
         </button>
         <button
           @click="mobileMenuOpen = !mobileMenuOpen"
@@ -137,16 +137,16 @@
       v-if="mobileMenuOpen"
       class="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-white px-5 sm:px-8 pt-6 pb-10 flex flex-col overflow-y-auto"
     >
-      <RouterLink
+      <NuxtLink
         v-for="item in navItems"
         :key="item.path"
-        :to="localizedPath(item.path)"
+        :to="localePath(item.path)"
         class="flex items-center justify-between font-display text-3xl tracking-tight text-slate-900 py-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
         @click="mobileMenuOpen = false"
       >
         <span>{{ item.label }}</span>
         <ArrowUpRight v-if="isActive(item)" class="w-6 h-6 text-blue-600" />
-      </RouterLink>
+      </NuxtLink>
 
       <div class="mt-6">
         <div v-for="panel in panels" :key="panel.key" class="mt-4 first:mt-0">
@@ -194,9 +194,9 @@
             v-for="code in langCodes"
             :key="code"
             @click="setLang(code)"
-            :aria-pressed="lang === code"
+            :aria-pressed="locale === code"
             class="text-xs font-bold uppercase tracking-wide transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
-            :class="lang === code ? 'text-slate-900' : 'text-slate-400 hover:text-slate-900'"
+            :class="locale === code ? 'text-slate-900' : 'text-slate-400 hover:text-slate-900'"
           >
             {{ code }}
           </button>
@@ -217,21 +217,26 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
 import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-vue-next'
-import { useI18n, localizedPath, stripLocalePrefix, PLAY_STORE_URL, type Lang } from '../i18n'
+import { PLAY_STORE_URL } from '~/utils/site'
 
 const route = useRoute()
-const { t, lang, setLang, toggle } = useI18n()
+const { t, locale } = useI18n()
+const localePath = useLocalePath()
+const switchLocalePath = useSwitchLocalePath()
 
 const mobileMenuOpen = ref(false)
-const langCodes: Lang[] = ['en', 'id']
+const langCodes = ['en', 'id'] as const
+
+function setLang(code: (typeof langCodes)[number]) {
+  navigateTo(switchLocalePath(code))
+}
 
 interface CatalogItem {
   name: string
   url: string
   icon: string
-  description?: Partial<Record<Lang, string>>
+  description?: Partial<Record<'en' | 'id', string>>
   published?: boolean
   playUrl?: string
 }
@@ -279,7 +284,7 @@ const panels = computed(() => [
 ])
 
 function desc(item: CatalogItem) {
-  return item.description?.[lang.value] || item.description?.en || ''
+  return item.description?.[locale.value as 'en' | 'id'] || item.description?.en || ''
 }
 
 function isPublished(item: CatalogItem) {
@@ -318,7 +323,7 @@ onBeforeUnmount(() => {
 const navItems = computed(() => [{ label: t('nav.features'), path: '/#features' }])
 
 function isActive(item: { path: string }) {
-  if (item.path.includes('#')) return stripLocalePrefix(route.path) === '/' && route.hash === item.path.slice(1)
-  return stripLocalePrefix(route.path) === stripLocalePrefix(item.path)
+  if (item.path.includes('#')) return route.path === localePath('/') && route.hash === item.path.slice(1)
+  return route.path === localePath(item.path)
 }
 </script>

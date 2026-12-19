@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { Check, X, Plus } from 'lucide-vue-next'
-import GooglePlayButton from '../components/GooglePlayButton.vue'
-import BrowserWindowOrnament from '../components/BrowserWindowOrnament.vue'
-import CompassRingOrnament from '../components/CompassRingOrnament.vue'
-import { useI18n } from '../i18n'
+import GooglePlayButton from '~/components/GooglePlayButton.vue'
+import BrowserWindowOrnament from '~/components/BrowserWindowOrnament.vue'
+import CompassRingOrnament from '~/components/CompassRingOrnament.vue'
 
 const { t } = useI18n()
+usePageSeo('home')
 
 /* ---- data ---------------------------------------------------------------- */
 

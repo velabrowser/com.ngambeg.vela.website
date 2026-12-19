@@ -1,8 +1,8 @@
 node_modules/
-dist/
+.nuxt/
+.output/
 .wrangler/
 .env
 .env.*
 *.log
 .DS_Store
-dist-server/

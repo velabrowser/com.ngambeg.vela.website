@@ -47,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import { useI18n, PLAY_STORE_URL } from '../i18n'
+import { PLAY_STORE_URL } from '~/utils/site'
 
 defineProps<{ light?: boolean; className?: string }>()
 

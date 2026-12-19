@@ -1,17 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useRouter } from 'vue-router'
 import { ArrowLeft, ExternalLink, Mail } from 'lucide-vue-next'
 import {
-  useI18n,
-  localizedPath,
   APP_NAME,
   PACKAGE_NAME,
   DEVELOPER_NAME,
   SUPPORT_EMAIL,
   PLAY_DEVELOPER_URL,
   LAST_UPDATED,
-} from '../i18n'
+} from '~/utils/site'
 
 interface SectionLink {
   href: string
@@ -25,8 +22,9 @@ interface Section {
   links?: SectionLink[]
 }
 
-const router = useRouter()
+const localePath = useLocalePath()
 const { t } = useI18n()
+usePageSeo('terms')
 
 const sections = computed<Section[]>(() => [
   { title: t('terms.s1Title'), body: t('terms.s1Body') },
@@ -53,7 +51,7 @@ const sections = computed<Section[]>(() => [
   <div class="bg-[radial-gradient(70%_40%_at_85%_0%,rgba(37,99,235,0.08),transparent_70%)]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-16 sm:pb-20">
     <button
-      @click="router.push(localizedPath('/'))"
+      @click="navigateTo(localePath('/'))"
       class="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors mb-8 cursor-pointer"
     >
       <ArrowLeft class="w-4 h-4" />

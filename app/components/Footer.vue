@@ -10,24 +10,24 @@
 
       <nav class="flex flex-col items-center gap-3" aria-label="Footer">
         <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-slate-500">
-          <RouterLink
-            :to="localizedPath('/')"
+          <NuxtLink
+            :to="localePath('/')"
             class="hover:text-blue-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
           >
             {{ t('footer.home') }}
-          </RouterLink>
-          <RouterLink
-            :to="localizedPath('/p/privacy-policy')"
+          </NuxtLink>
+          <NuxtLink
+            :to="localePath('/p/privacy-policy')"
             class="hover:text-blue-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
           >
             {{ t('nav.privacy') }}
-          </RouterLink>
-          <RouterLink
-            :to="localizedPath('/p/terms-of-service')"
+          </NuxtLink>
+          <NuxtLink
+            :to="localePath('/p/terms-of-service')"
             class="hover:text-blue-600 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
           >
             {{ t('nav.terms') }}
-          </RouterLink>
+          </NuxtLink>
           <a
             href="https://www.ngambeg.com/p/contact"
             target="_blank"
@@ -47,7 +47,8 @@
 </template>
 
 <script setup lang="ts">
-import { useI18n, localizedPath, DEVELOPER_NAME } from '../i18n'
+import { DEVELOPER_NAME } from '~/utils/site'
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 </script>

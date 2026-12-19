@@ -1,63 +1,75 @@
 # Vela Browser Website
 
 Marketing site and legal pages for **Vela Browser** (`com.ngambeg.vela`), a
-privacy-first Android browser. Built with Vue 3 + TypeScript + Vite + Tailwind CSS
-v4 and deployed as a **Cloudflare Worker** with static assets.
+privacy-first Android browser. Built with Nuxt 4 + TypeScript + Tailwind CSS v4
+and deployed as a **Cloudflare Worker** with server-side rendering (SSR) through
+Nitro.
 
 ## Stack
 
-- Vue 3 + TypeScript + Vite 6
+- Nuxt 4 (Vue 3, Nitro SSR) + TypeScript
 - Tailwind CSS v4 via `@tailwindcss/vite`
 - `lucide-vue-next` icons
-- Client-side routing with `vue-router`
-- Cloudflare Workers Static Assets (`wrangler`)
+- Bilingual UI (English / Indonesian) with `@nuxtjs/i18n`, URL-prefixed
+  (`/en/...`, `/id/...`)
+- Cloudflare Workers (`wrangler`)
 
 ## Requirements
 
-- Node.js 22 or newer
-- npm 10 or newer
+- [Bun](https://bun.sh) 1.4 or newer
 - A Cloudflare account (only for deploying)
 
 ## Install
 
-```powershell
-npm install
+```sh
+bun install
 ```
+
+`postinstall` runs `nuxt prepare`, which generates the Nuxt types in `.nuxt/`.
 
 ## Run Locally
 
 Start the dev server with hot reload:
 
-```powershell
-npm run dev
+```sh
+bun run dev
 ```
 
-Vite prints a local URL (default <http://localhost:5173>). Open it in a browser.
+Nuxt prints a local URL (default <http://localhost:3000>). Open it in a browser.
 
-Available routes:
+Every page exists in both languages, English under `/en` and Indonesian under
+`/id`:
 
 | Route | Page |
 | --- | --- |
-| `/en` | Landing page (canonical EN; `/id` for Indonesian) |
-| `/en/p/privacy-policy` | Privacy Policy |
-| `/en/p/terms-of-service` | Terms of Service |
+| `/en`, `/id` | Landing page |
+| `/en/p/privacy-policy`, `/id/p/privacy-policy` | Privacy Policy |
+| `/en/p/terms-of-service`, `/id/p/terms-of-service` | Terms of Service |
 
 The `/p/...` paths match `LegalDocuments.kt` in the Android app, so links opened
-from the app resolve correctly.
+from the app resolve correctly. Unprefixed paths redirect to the matching
+language, detected from the `vela-lang` cookie, then the browser language, then
+English.
 
 ## Build
 
-```powershell
-npm run build
+```sh
+bun run build
 ```
 
-Output goes to `dist/` (`index.html`, hashed assets under `assets/`,
-`vela_logo.png`, and `_headers`).
+The SSR Worker and its static assets go to `.output/` (`.output/server` for the
+Nitro server, `.output/public` for assets).
 
-Preview the production build locally:
+Preview the production build locally with the Workers runtime:
 
-```powershell
-npm run preview
+```sh
+bun run preview
+```
+
+Type-check the Vue SFCs and app TypeScript (no emit):
+
+```sh
+bun run typecheck
 ```
 
 ## Deploy to Cloudflare Workers
@@ -67,31 +79,33 @@ The Worker config lives in `wrangler.jsonc`:
 ```jsonc
 {
   "name": "vela-browser",
+  "main": "./.output/server/index.mjs",
   "compatibility_date": "2026-09-13",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
-    "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "directory": "./.output/public/",
+    "binding": "ASSETS"
   }
 }
 ```
 
-`not_found_handling: single-page-application` makes unknown paths fall back to
-`index.html`, so client-side routes work on refresh.
+The Worker runs the Nuxt SSR server and serves the built assets from the
+`ASSETS` binding.
 
 ### Manual deploy
 
 Authenticate once, then build and deploy:
 
-```powershell
-npx wrangler login
-npm run deploy
+```sh
+bunx wrangler login
+bun run deploy
 ```
 
-`npm run deploy` runs `vue-tsc --noEmit && vite build` first, then `wrangler deploy`. To validate the
+`bun run deploy` runs `nuxt build` first, then `wrangler deploy`. To validate the
 config without uploading:
 
-```powershell
-npx wrangler deploy --dry-run
+```sh
+bunx wrangler deploy --dry-run
 ```
 
 ### Automated deploy (GitHub Actions)
@@ -101,10 +115,8 @@ that touches the site, and can also be triggered manually from the Actions tab.
 
 Add these repository secrets under `Settings > Secrets and variables > Actions`:
 
-- `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare account ID (32-character hex).
-- `CLOUDFLARE_API_TOKEN` — an API token with the Worker permissions listed below.
-- `CLOUDFLARE_PROJECT_NAME` — *(optional)* Worker name to deploy to. Defaults to
-  `vela-browser` when the secret is not set.
+- `CLOUDFLARE_ACCOUNT_ID` - your Cloudflare account ID (32-character hex).
+- `CLOUDFLARE_API_TOKEN` - an API token with the Worker permissions listed below.
 
 #### Creating the API token
 
@@ -121,15 +133,14 @@ these permissions:
 `Account Settings > Read` and `User Details > Read` let Wrangler validate the
 token and resolve the account ID.
 
-A token scoped only to **Cloudflare Pages** will not work — deploying a Worker
+A token scoped only to **Cloudflare Pages** will not work - deploying a Worker
 fails with `Authentication error [code: 10000]`.
 
 Set the secrets from the CLI if you prefer:
 
-```powershell
+```sh
 gh secret set CLOUDFLARE_ACCOUNT_ID --repo velabrowser/com.ngambeg.vela.website
 gh secret set CLOUDFLARE_API_TOKEN --repo velabrowser/com.ngambeg.vela.website
-gh secret set CLOUDFLARE_PROJECT_NAME --repo velabrowser/com.ngambeg.vela.website --body "vela-browser"
 ```
 
 #### Troubleshooting
@@ -156,55 +167,85 @@ Domains & Routes`). No code change is required.
 
 ```text
 .
-├─ index.html                      # HTML entry, meta tags, fonts
-├─ vite.config.ts                  # Vue + Tailwind plugins
-├─ tsconfig.json                   # TypeScript config
+├─ nuxt.config.ts                  # Nuxt, i18n, Tailwind, Nitro (Cloudflare) config
+├─ tsconfig.json                   # Extends the generated .nuxt/tsconfig.json
 ├─ wrangler.jsonc                  # Cloudflare Worker config
-├─ scripts/
-│  └─ seo.mjs                      # Per-route title/canonical for /p/ pages
-├─ public/
-│  ├─ vela_logo.png                # App logo (also favicon)
-│  └─ _headers                     # Security and cache headers
-├─ src/
-│  ├─ main.ts                      # Vue entry
-│  ├─ App.vue                      # Root layout
-│  ├─ env.d.ts                     # Vite/Vue type shims
-│  ├─ index.css                    # Theme tokens, glass utilities
-│  ├─ i18n.ts                      # EN/ID messages + SEO meta
-│  ├─ router/
-│  │  └─ index.ts                  # vue-router routes
+├─ i18n/
+│  ├─ messages.ts                  # Bilingual message catalog (flat keys)
+│  └─ i18n.config.ts               # vue-i18n config, expands the flat keys
+├─ app/
+│  ├─ app.vue                      # Shell: Navbar + NuxtPage + Footer, head/SEO
+│  ├─ assets/css/main.css          # Theme tokens and utilities
 │  ├─ components/
 │  │  ├─ Navbar.vue
 │  │  ├─ Footer.vue
-│  │  └─ GooglePlayButton.vue
-│  └─ pages/
-│     ├─ Home.vue                  # Landing page
-│     ├─ PrivacyPolicy.vue
-│     └─ TermsOfService.vue
+│  │  ├─ GooglePlayButton.vue
+│  │  ├─ BrowserWindowOrnament.vue
+│  │  └─ CompassRingOrnament.vue
+│  ├─ composables/
+│  │  └─ usePageSeo.ts             # Per-page title/description/canonical/social tags
+│  ├─ pages/
+│  │  ├─ index.vue                 # Landing page
+│  │  ├─ p/
+│  │  │  ├─ privacy-policy.vue
+│  │  │  └─ terms-of-service.vue
+│  │  └─ [...slug].vue             # Unknown paths redirect to the locale home
+│  └─ utils/
+│     └─ site.ts                   # Site URL, app/package names, Play Store, support email
+├─ scripts/
+│  └─ generate-illustrations.mjs   # Regenerates the SVG illustrations in public/
+├─ public/
+│  ├─ vela_logo.png                # App logo (also favicon)
+│  ├─ illustrations/               # Section illustrations
+│  ├─ screenshots/                 # Phone and tablet screenshots
+│  ├─ ads.txt, app-ads.txt          # AdMob publisher records
+│  ├─ robots.txt                   # Crawler rules + sitemap reference
+│  ├─ sitemap.xml                  # Route sitemap
+│  ├─ llms.txt, pricing.md         # Machine-readable summaries
+│  └─ _headers                     # Security and cache headers for static assets
 └─ .github/workflows/deploy-worker.yml
 ```
 
+## SEO
+
+- **Server-side rendering** - every page is rendered by Nuxt on the Worker, so
+  crawlers and social scrapers get the full body content, `<title>`,
+  description, canonical, hreflang and Open Graph tags without running
+  JavaScript.
+- **Per-page metadata** - `usePageSeo()` sets the title, description, canonical,
+  Open Graph and Twitter tags from `i18n/messages.ts` for the active page and
+  language; `app.vue` adds `<html lang>`, the `en` / `id` / `x-default`
+  hreflang alternates, and the `Organization` + `WebSite` + `SoftwareApplication`
+  JSON-LD.
+- **Language URLs** - `@nuxtjs/i18n` serves every page at `/en/...` and
+  `/id/...` and redirects unprefixed paths using the `vela-lang` cookie or the
+  browser language.
+- **`robots.txt` + `sitemap.xml`** - served from `public/`.
+- **Canonical host** - all absolute URLs use `https://vela.ngambeg.com`. Update
+  `SITE_URL` in `app/utils/site.ts` (and the URLs in `robots.txt` and
+  `sitemap.xml`) if the domain changes.
+
 ## Updating Content
 
-- **Play Store link** — the URL is defined as `PLAY_STORE_URL` in `src/i18n.ts`
-  and imported by the Navbar, Footer, and Google Play button. Update it in one
-  place if the package ID changes.
-- **Features and copy** — all UI strings (home, nav, footer, legal) live in
-  `src/i18n.ts` under `messages.en` and `messages.id`. Edit both languages.
-- **Language** — the EN/ID toggle is in the Navbar. The choice is stored under
-  the `vela-lang` localStorage key, and English is the default.
-- **Brand colors** — the palette is defined in the `@theme` block in
-  `src/index.css` (`--color-vela-navy`, `--color-vela-cyan`, `--color-vela-blue`,
-  plus the `--color-primary-*` scale).
-- **Logo** — replace `public/vela_logo.png`. The source file is
+- **Play Store link** - defined as `PLAY_STORE_URL` in `app/utils/site.ts`; the
+  components import it from there.
+- **Copy / translations** - edit the `en` and `id` objects in `i18n/messages.ts`.
+- **Language** - the EN/ID toggle is in the Navbar. The choice is stored in the
+  `vela-lang` cookie, and English is the default.
+- **Brand colors** - the palette is defined in the `@theme` block in
+  `app/assets/css/main.css` (`--color-vela-blue`, `--color-vela-cyan`,
+  `--color-vela-navy`, plus the slate scale).
+- **Logo** - replace `public/vela_logo.png`. The source file is
   `assets/branding/vela_logo.png` in the `vela-browser` Android repository.
-- **Legal text** — the sections live in `src/i18n.ts` (`privacy.*` and
-  `terms.*`) and render in `src/pages/PrivacyPolicy.vue` /
-  `src/pages/TermsOfService.vue`. Bump `LAST_UPDATED` when the text changes.
-- **Per-route SEO** — `scripts/seo.mjs` writes a static `index.html` for each
-  legal route so the title and canonical stay correct for crawlers.
+- **Legal text** - the sections live in `i18n/messages.ts` (`privacy.*` and
+  `terms.*`) and render in `app/pages/p/privacy-policy.vue` /
+  `app/pages/p/terms-of-service.vue`. Bump `LAST_UPDATED` in
+  `app/utils/site.ts` when the text changes.
+- **Illustrations** - regenerate the SVGs in `public/illustrations/` with
+  `bun scripts/generate-illustrations.mjs`.
 
 ## Notes
 
-- `dist/` and `node_modules/` are gitignored.
-- This site does not serve `app-ads.txt` because the app has no advertising SDK.
+- `.output/`, `.nuxt/` and `node_modules/` are gitignored.
+- `public/_headers` covers static assets only; HTML security headers come from
+  the `routeRules` block in `nuxt.config.ts`.
