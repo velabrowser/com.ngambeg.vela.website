@@ -40,7 +40,7 @@
       </nav>
 
       <p class="text-xs text-slate-400">
-        &copy; 2026 {{ DEVELOPER_NAME }}. {{ t('footer.rights') }}
+        &copy; 2026 <a href="https://ngambeg.com" title="Ngambeg Cyber Media">{{ DEVELOPER_NAME }}</a>. {{ t('footer.rights') }}
       </p>
     </div>
   </footer>
