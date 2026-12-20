@@ -227,8 +227,12 @@ const switchLocalePath = useSwitchLocalePath()
 
 const mobileMenuOpen = ref(false)
 const langCodes = ['en', 'id'] as const
+const langCookie = useCookie('vela-lang', { maxAge: 60 * 60 * 24 * 365, path: '/', sameSite: 'lax' })
 
 function setLang(code: (typeof langCodes)[number]) {
+  // Halaman konten kini statis (tanpa set-cookie dari server), jadi preferensi
+  // bahasa ditulis sendiri saat toggle.
+  langCookie.value = code
   navigateTo(switchLocalePath(code))
 }
 

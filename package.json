@@ -13,10 +13,8 @@
   },
   "dependencies": {
     "@nuxtjs/i18n": "^10.8.0",
-    "clsx": "^2.1.1",
     "lucide-vue-next": "latest",
     "nuxt": "^4.7.1",
-    "tailwind-merge": "^3.7.3",
     "vue": "^3.5.47"
   },
   "devDependencies": {

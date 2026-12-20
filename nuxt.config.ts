@@ -1,5 +1,8 @@
 import tailwindcss from '@tailwindcss/vite'
 
+/** HTML halaman konten: cache browser pendek, stale-while-revalidate di proxy. */
+const HTML_CACHE = { 'cache-control': 'public, max-age=300, stale-while-revalidate=86400' }
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-09-13',
   devtools: { enabled: false },
@@ -23,12 +26,16 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/png', href: '/vela_logo.png' },
         { rel: 'apple-touch-icon', href: '/vela_logo.png' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        // Font self-hosted: preload hanya body font, sisanya swap saat dipakai.
         {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap',
+          rel: 'preload',
+          as: 'font',
+          type: 'font/woff2',
+          href: '/fonts/roboto.woff2',
+          crossorigin: '',
         },
+        // LCP hero image.
+        { rel: 'preload', as: 'image', href: '/screenshots/01-home.webp', fetchpriority: 'high' },
       ],
     },
   },
@@ -64,16 +71,18 @@ export default defineNuxtConfig({
   devServer: { host: '0.0.0.0', port: 3000 },
 
   routeRules: {
-    // HTML is rendered by the Worker, so security headers come from Nitro
-    // (public/_headers only covers static assets).
-    '/**': {
-      headers: {
-        'x-content-type-options': 'nosniff',
-        'x-frame-options': 'DENY',
-        'referrer-policy': 'strict-origin-when-cross-origin',
-        'permissions-policy': 'geolocation=(), microphone=(), camera=()',
-      },
-    },
+    // Halaman konten statis: dirender saat build dan disajikan langsung dari edge
+    // Cloudflare, tanpa memanggil Worker. Cache pendek agar konten baru saat deploy
+    // cepat terlihat. Header keamanan untuk aset ini ada di public/_headers.
+    '/en': { prerender: true, headers: HTML_CACHE },
+    '/id': { prerender: true, headers: HTML_CACHE },
+    '/en/p/**': { prerender: true, headers: HTML_CACHE },
+    '/id/p/**': { prerender: true, headers: HTML_CACHE },
+  },
+
+  experimental: {
+    // Pisahkan payload dari HTML agar bisa di-cache terpisah.
+    payloadExtraction: true,
   },
 
   nitro: {

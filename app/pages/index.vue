@@ -213,6 +213,7 @@ onBeforeUnmount(() => {
                 width="720"
                 height="1280"
                 loading="eager"
+                fetchpriority="high"
                 draggable="false"
               />
             </div>
